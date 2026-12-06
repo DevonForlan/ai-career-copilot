@@ -1,0 +1,49 @@
+# ---- Secrets: never commit (even though the repo is private) ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+tokens/
+*.token.json
+credentials*.json
+client_secret*.json
+
+# ---- Private career data: real resume, work history, confidential notes ----
+# Only redacted / synthetic fixtures belong in git. See docs/architecture/SECURITY_DESIGN.md
+private/
+data/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+exports/
+linkedin_export*/
+Basic_LinkedInDataExport*/
+
+# ---- Generated output ----
+output/
+poc/output/
+*.pdf
+*.docx
+!examples/**/*.pdf
+!examples/**/*.docx
+
+# ---- Python ----
+__pycache__/
+*.pyc
+.venv*/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# ---- Tools / OS ----
+.claude/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+*.log
