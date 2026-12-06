@@ -1,0 +1,70 @@
+# Data Model
+
+> 唯一真實來源：[`copilot/schema.sql`](../../copilot/schema.sql)。修改資料表時兩份文件一起改。
+
+## 1. 原則
+
+- **原始紀錄 + SQL View**：統計（技能需求、技能缺口、求職漏斗）用 view 即時計算，不維護彙總表（`v_skill_demand`, `v_skill_gap`, `v_application_funnel`）。
+- **證據隨資料走**：KB 條目有 `evidence_source` + `verification`；JD 事實有 `evidence`（JD 原句）+ `extractor`；匹配報告保存每個維度的證據 JSON。
+- **可見度旗標在資料層強制**：`kb_item` 有 CHECK 約束：`confidential`/`secret` 的資料不可能被標成 `allowed_for_resume/public/llm`（已有測試）。
+- **外部輸入標記不可信**：`job.description`、`source.text` 只當資料使用，永不拼接進 system prompt。
+- **對外動作只有一張表**：`outbox`（冪等鍵 UNIQUE）。
+
+## 2. ER 概覽
+
+```mermaid
+erDiagram
+  kb_item ||--o{ kb_item : parent
+  kb_item ||--o{ user_skill : evidence
+  company ||--o{ job : "name (soft)"
+  job ||--o{ job_fact : has
+  job ||--|| job_match : scored
+  job ||--o{ application : "applied to"
+  application ||--o{ application_event : history
+  post ||--o{ post_source : cites
+  source ||--o{ post_source : cited_by
+  post ||--o{ post_metric : measured
+  post ||--o{ outbox : "published via"
+```
+
+## 3. 資料表說明
+
+| 表 | 用途 | 關鍵欄位 / 約束 |
+|---|---|---|
+| `kb_item` | 個人職涯知識庫（經歷、專案、成就、故事、證照、寫作樣本、學習紀錄…） | `kind`、`body`(JSON)、`verification`、`confidentiality`、`allowed_for_*`、`retention`；CHECK 防止機密被標為可分享 |
+| `user_skill` | 使用者技能（canonical 名稱、程度、證據） | `level ∈ expert/proficient/working/learning`；與 JD 用同一份技能詞彙（`copilot/jobs/parse.py: SKILLS`） |
+| `company` | 目標/封鎖公司、ATS 與 board token | `status ∈ target/neutral/blocked` |
+| `job` | 標準化職缺 | `UNIQUE(source, source_job_id)` 使重抓冪等；`fingerprint` 跨來源去重；`raw` 保留原始 JSON 以便重新解析 |
+| `job_fact` | JD 結構化事實 | `fact_type`、`value`、`evidence`（逐字 JD 片段）、`extractor`（`rules:v1` / `llm:<model>`） |
+| `job_match` | 匹配結果 | `rubric_version`、`score`（程式計算）、`hard_fail`、`report`(JSON) |
+| `application` / `application_event` | 求職追蹤 | 13 種狀態；`application_event.dedup_key UNIQUE`（同一封 Email 處理兩次不重複） |
+| `source` | 內容研究來源 | `url` 正規化 UNIQUE、`source_class`、`reliability 1–5`、`published_at`、`content_hash` |
+| `post` / `post_source` | 文章與其引用來源 | `state`（12 態）、`brief`(JSON)、`review`(JSON)、`approved_at` + `approved_hash` |
+| `workflow_event` | 所有狀態轉換的稽核軌跡 | `actor ∈ human/system/llm:<model>` |
+| `post_metric` | 文章成效（手動或 CSV） | `source ∈ manual/csv/api`；LinkedIn 個人帳號無 analytics API |
+| `outbox` | 對外動作 | `idempotency_key UNIQUE`、6 種狀態（含 `needs_reconcile`）、`attempts`、`next_attempt_at` |
+| `llm_audit` | 每次外部 LLM 呼叫 | 只存 payload 的 sha256，不存內容；`redactions`、`blocked` |
+
+## 4. 資料分級（Confidentiality）
+
+| 等級 | 例子 | 可進 git？ | 可送外部 LLM？ | 可上履歷/公開文章？ |
+|---|---|---|---|---|
+| `public` | 已發表文章、公開 JD、公開官方文件 | ✅ | ✅（含免費層） | ✅ |
+| `personal` | 技能清單、職涯目標、去識別化經歷 | ❌（只在 private/ 或 DB） | ✅（付費/不訓練的 API） | 依旗標 |
+| `private` | 完整履歷、薪資期望、聯絡人資料 | ❌ | 僅限明確允許的用途 | 依旗標 |
+| `confidential` | 客戶名稱、內部架構、主機名、Log | ❌ | ❌（EgressGate 阻擋） | ❌（DB CHECK 阻擋） |
+| `secret` | 密碼、API key、OAuth token | ❌ | ❌ | ❌；token 以 Fernet 加密，金鑰在 Windows Credential Manager |
+
+## 5. 保存期限
+
+- 第三方聯絡人（Recruiter / Hiring Manager）：最後互動後 12 個月刪除或匿名化（見 SECURITY_COMPLIANCE_RESEARCH §2）。
+- 職缺：`closed_at` 後 180 天只保留 `job_fact` 統計所需欄位（description 清空）。
+- `llm_audit`：保留 1 年。
+- 備份：每日 30 份滾動。
+
+## 6. Phase 1 待補
+
+- `contact` / `interaction`（Networking CRM，欄位見 NETWORKING_RESEARCH）
+- `learning_item`、`interview_story`（可先用 `kb_item.kind` 承載）
+- `oauth_token`（加密欄位）
+- FTS5 虛擬表：`kb_fts`、`source_fts`、`job_fts`

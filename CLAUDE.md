@@ -16,12 +16,16 @@ AI Career Copilot — a single-user personal career system (LinkedIn technical c
 
 Update `docs/CURRENT_STATE.md`, `docs/OPEN_ITEMS.md`, `docs/DECISION_LOG.md` (if decisions were made) → run `python -m pytest -q` → commit → push → comment on the relevant GitHub issue with what changed, test results, and the commit SHA.
 
+## Layout
+
+`copilot/` package (schema.sql is the data-model source of truth — keep `docs/architecture/DATA_MODEL.md` in sync), `poc/run_all.py` end-to-end runner, `tests/` (synthetic fixtures + real public job samples), `docs/` (research, architecture, product). Set `PYTHONUTF8=1` in any .bat / scheduled task (cp950 console issue).
+
 ## Technical boundaries (see DECISION_LOG for rationale)
 
 - Python 3.12+, FastAPI, SQLite via stdlib `sqlite3` with hand-written SQL (FTS5 for full-text). No ORM.
 - UI: server-rendered Jinja2 templates + HTMX + plain CSS. No React/Vue/Next.js, no JS build pipeline.
 - Workflows: plain Python state machines persisted in SQLite. No LangGraph/CrewAI/AutoGen unless a DECISION_LOG entry says otherwise.
-- LLM, search, image and job-source access go through provider interfaces in `src/copilot/providers/`; every provider has a `mock` implementation so tests never hit the network.
+- LLM, search, image and job-source access go through provider interfaces in `copilot/providers/`; every provider has a `mock` implementation so tests never hit the network.
 - Scheduling: Windows Task Scheduler invoking CLI commands (no Celery/Redis). Must run on native Windows without WSL/Docker.
 - Dependencies: `requirements.txt` only.
 

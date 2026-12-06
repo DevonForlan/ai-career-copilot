@@ -73,7 +73,7 @@
 
 ## 3. 結論
 
-- 36 個端點確認可用；Reddit、Uber、LinkedIn Eng、The Batch、MongoDB docs/changelog 無可用 feed。
+- 第 1 節共 39 列（arXiv RSS 一列含 3 個分類，合計 41 個端點）確認回 200 且為有效 feed/API；Reddit、Uber、LinkedIn Eng、The Batch、MongoDB docs/changelog 無可用 feed。
 - MongoDB 官方技術變更（Server / Atlas release notes）**沒有** RSS — 這正是一級來源中最重要的一類，需要一個「頁面 diff」型 collector（抓 HTML → 抽主內容 → 正規化 → hash 比對 → 有變更才產生 topic candidate）。
 - GitHub `releases.atom` 對 Kafka / Debezium / MongoDB driver 都穩定，可作為「版本事件」觸發器。
 - 原始探測輸出保存在本機 scratchpad（未納入版控）；設定檔版本見 `examples/sources.example.yaml`。

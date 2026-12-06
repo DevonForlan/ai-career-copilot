@@ -6,7 +6,7 @@
 
 ## 狀態
 
-**Phase 0（研究與架構）** — 詳見 [`docs/CURRENT_STATE.md`](docs/CURRENT_STATE.md)。
+**Phase 0（研究、架構、PoC）完成，待審閱** — 詳見 [`docs/CURRENT_STATE.md`](docs/CURRENT_STATE.md)。
 
 ## 文件導覽
 
@@ -26,8 +26,8 @@
 docs/               產品、研究、架構文件
   research/         Phase 0 研究報告（每份含來源與驗證狀態）
   architecture/     系統設計
-src/copilot/        應用程式原始碼（Phase 1 起）
-poc/                Phase 0 可執行 PoC
+copilot/            應用程式原始碼（Phase 0 PoC 核心，Phase 1 起擴充 UI/CLI）
+poc/                Phase 0 端到端 PoC runner
 tests/              pytest 測試；tests/fixtures/ 只放合成或去識別化資料
 examples/           PoC 產出範例
 research/           研究證據（evidence/、sources/、benchmarks/）
@@ -43,7 +43,9 @@ python -m venv .venv
 pip install -r requirements.txt
 python -m pytest -q
 python -m poc.run_all          # 以 mock / fixtures 跑全部 PoC，不呼叫任何付費或對外寫入 API
+python -m poc.run_all --live --board greenhouse:mongodb   # 另外唯讀抓取真實公開職缺
 ```
+Windows 主控台若為 cp950，請先 `set PYTHONUTF8=1`。
 
 ## 合規底線
 

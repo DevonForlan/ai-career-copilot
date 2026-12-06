@@ -1,0 +1,367 @@
+# Module A — topic discovery source registry (example)
+# URLs probed 2026-12-06; see research/benchmarks/feed_probe.md for HTTP status evidence.
+# Fields:
+#   name, url, type (rss | atom | api | html_diff), primary_or_secondary,
+#   reliability (1-5) + reliability_rationale, pillars (tags), plus optional
+#   filter_keywords, poll_interval_hours, enabled, notes.
+# Reliability rubric (see docs/research/CONTENT_AUTOMATION_RESEARCH.md §4):
+#   5 = canonical first-party technical record (release notes, official changelog, upstream repo)
+#   4 = first-party engineering write-up by the org that built/operates the system
+#   3 = reputable vendor/editorial source with technical review, but marketing incentive
+#   2 = aggregator / newsletter / news re-reporting (discovery only, must trace to primary)
+#   1 = community discussion / social signal (trend signal only, never cited as fact)
+# Pillars: mongodb | data_engineering | streaming_cdc | databases | ai_llm | retrieval_search | sre_observability | career
+
+defaults:
+  poll_interval_hours: 24
+  user_agent: "ai-career-copilot/0.1 (personal research; feed reader)"
+  timeout_seconds: 30
+  enabled: true
+
+sources:
+  # ---------- Primary: MongoDB ----------
+  - name: MongoDB Blog
+    url: https://www.mongodb.com/company/blog/rss
+    type: rss
+    primary_or_secondary: primary
+    reliability: 4
+    reliability_rationale: "First-party vendor blog; authoritative for product announcements, but mixes marketing/customer stories. Technical claims should still be checked against docs."
+    pillars: [mongodb, databases, ai_llm]
+    notes: "/blog/rss 301-redirects here."
+
+  - name: MongoDB Server Release Notes (index)
+    url: https://www.mongodb.com/docs/manual/release-notes/
+    type: html_diff
+    primary_or_secondary: primary
+    reliability: 5
+    reliability_rationale: "Canonical behavior/compat changes per server version. No feed exists; detect changes by main-content hash diff."
+    pillars: [mongodb, databases]
+    poll_interval_hours: 24
+
+  - name: MongoDB Atlas Changelog
+    url: https://www.mongodb.com/docs/atlas/release-notes/changelog/
+    type: html_diff
+    primary_or_secondary: primary
+    reliability: 5
+    reliability_rationale: "Canonical record of Atlas feature changes. No feed; HTML diff."
+    pillars: [mongodb]
+    poll_interval_hours: 24
+
+  - name: GitHub releases mongodb/mongo
+    url: https://github.com/mongodb/mongo/releases.atom
+    type: atom
+    primary_or_secondary: primary
+    reliability: 5
+    reliability_rationale: "Upstream source repo; version events are factual. Entries are sparse -> use as trigger, read details from release notes."
+    pillars: [mongodb]
+    notes: "Filter out -rc tags unless tracking previews."
+
+  - name: GitHub releases mongodb/mongo-python-driver
+    url: https://github.com/mongodb/mongo-python-driver/releases.atom
+    type: atom
+    primary_or_secondary: primary
+    reliability: 5
+    reliability_rationale: "Upstream driver repo release notes."
+    pillars: [mongodb]
+    poll_interval_hours: 48
+
+  # ---------- Primary: streaming / CDC ----------
+  - name: GitHub releases apache/kafka
+    url: https://github.com/apache/kafka/releases.atom
+    type: atom
+    primary_or_secondary: primary
+    reliability: 5
+    reliability_rationale: "Upstream Apache repo; factual version events."
+    pillars: [streaming_cdc, data_engineering]
+
+  - name: GitHub releases debezium/debezium
+    url: https://github.com/debezium/debezium/releases.atom
+    type: atom
+    primary_or_secondary: primary
+    reliability: 5
+    reliability_rationale: "Upstream repo."
+    pillars: [streaming_cdc, mongodb]
+
+  - name: Debezium Blog
+    url: https://debezium.io/feed.xml
+    type: atom
+    primary_or_secondary: primary
+    reliability: 5
+    reliability_rationale: "Maintainers' own release announcements and design posts."
+    pillars: [streaming_cdc]
+
+  - name: Confluent Blog
+    url: https://www.confluent.io/rss.xml
+    type: rss
+    primary_or_secondary: primary
+    reliability: 3
+    reliability_rationale: "Kafka experts and first-party for Confluent products, but strong commercial incentive; Apache Kafka facts should be checked against kafka.apache.org docs."
+    pillars: [streaming_cdc, data_engineering]
+
+  # ---------- Primary: engineering blogs (first-party experience reports) ----------
+  - name: Netflix Tech Blog
+    url: https://netflixtechblog.com/feed
+    type: rss
+    primary_or_secondary: primary
+    reliability: 4
+    reliability_rationale: "First-party engineering write-ups of systems they operate; numbers are self-reported."
+    pillars: [data_engineering, sre_observability, databases]
+
+  - name: Shopify Engineering
+    url: https://shopify.engineering/blog.atom
+    type: atom
+    primary_or_secondary: primary
+    reliability: 4
+    reliability_rationale: "First-party engineering."
+    pillars: [data_engineering, databases]
+
+  - name: Pinterest Engineering
+    url: https://medium.com/feed/pinterest-engineering
+    type: rss
+    primary_or_secondary: primary
+    reliability: 4
+    reliability_rationale: "First-party engineering (Medium; last 10 posts only)."
+    pillars: [data_engineering, retrieval_search]
+
+  - name: Airbnb Engineering
+    url: https://medium.com/feed/airbnb-engineering
+    type: rss
+    primary_or_secondary: primary
+    reliability: 4
+    reliability_rationale: "First-party engineering (Medium)."
+    pillars: [data_engineering]
+
+  - name: Discord Blog
+    url: https://discord.com/blog/rss.xml
+    type: rss
+    primary_or_secondary: primary
+    reliability: 4
+    reliability_rationale: "First-party, but whole-company blog; engineering posts are a minority."
+    pillars: [databases, sre_observability]
+    filter_keywords: [engineering, database, scylla, cassandra, rust, infrastructure, storage]
+
+  - name: Stripe Blog
+    url: https://stripe.com/blog/feed.rss
+    type: rss
+    primary_or_secondary: primary
+    reliability: 4
+    reliability_rationale: "First-party; mostly product, occasional deep engineering."
+    pillars: [databases, sre_observability]
+    filter_keywords: [engineering, database, migration, reliability, infrastructure]
+
+  - name: Datadog Engineering
+    url: https://www.datadoghq.com/blog/engineering/index.xml
+    type: rss
+    primary_or_secondary: primary
+    reliability: 4
+    reliability_rationale: "First-party engineering category feed."
+    pillars: [sre_observability, data_engineering]
+
+  - name: Meta Engineering
+    url: https://engineering.fb.com/feed/
+    type: rss
+    primary_or_secondary: primary
+    reliability: 4
+    reliability_rationale: "First-party engineering."
+    pillars: [databases, ai_llm, data_engineering]
+
+  - name: Dropbox Tech
+    url: https://dropbox.tech/feed
+    type: rss
+    primary_or_secondary: primary
+    reliability: 4
+    reliability_rationale: "First-party engineering."
+    pillars: [databases, sre_observability]
+    poll_interval_hours: 72
+
+  - name: Slack Engineering
+    url: https://slack.engineering/feed/
+    type: rss
+    primary_or_secondary: primary
+    reliability: 4
+    reliability_rationale: "First-party engineering; low frequency."
+    pillars: [sre_observability, databases]
+    poll_interval_hours: 168
+
+  - name: Cloudflare Blog
+    url: https://blog.cloudflare.com/rss/
+    type: rss
+    primary_or_secondary: primary
+    reliability: 4
+    reliability_rationale: "First-party, often very technical; product announcements mixed in."
+    pillars: [sre_observability, databases, ai_llm]
+
+  - name: Databricks Blog
+    url: https://www.databricks.com/feed
+    type: rss
+    primary_or_secondary: primary
+    reliability: 3
+    reliability_rationale: "First-party for Databricks/Delta/Spark, vendor incentive."
+    pillars: [data_engineering, ai_llm]
+
+  - name: Hugging Face Blog
+    url: https://huggingface.co/blog/feed.xml
+    type: rss
+    primary_or_secondary: primary
+    reliability: 4
+    reliability_rationale: "First-party for HF libraries/models; community posts mixed in."
+    pillars: [ai_llm, retrieval_search]
+
+  - name: OpenAI News
+    url: https://openai.com/news/rss.xml
+    type: rss
+    primary_or_secondary: primary
+    reliability: 4
+    reliability_rationale: "First-party announcements; benchmark claims are self-reported."
+    pillars: [ai_llm]
+
+  # ---------- Primary: research ----------
+  - name: arXiv API cs.DB
+    url: "https://export.arxiv.org/api/query?search_query=cat:cs.DB&sortBy=submittedDate&sortOrder=descending&max_results=50"
+    type: api
+    primary_or_secondary: primary
+    reliability: 3
+    reliability_rationale: "Primary research text, but preprints are not peer reviewed; claims are authors' own."
+    pillars: [databases]
+    notes: "Throttle to >=3s between calls (arXiv API guidance). On Windows curl needs --ssl-no-revoke."
+
+  - name: arXiv RSS cs.IR
+    url: https://rss.arxiv.org/rss/cs.IR
+    type: rss
+    primary_or_secondary: primary
+    reliability: 3
+    reliability_rationale: "Preprints (not peer reviewed). Empty on weekends by design."
+    pillars: [retrieval_search, ai_llm]
+
+  - name: arXiv RSS cs.CL
+    url: https://rss.arxiv.org/rss/cs.CL
+    type: rss
+    primary_or_secondary: primary
+    reliability: 3
+    reliability_rationale: "Preprints; very high volume -> needs strict keyword filter (e.g., retrieval, RAG, vector, database, SQL)."
+    pillars: [ai_llm]
+    filter_keywords: [retrieval, RAG, vector, database, SQL, embedding, agent]
+
+  # ---------- Secondary: aggregators / newsletters / news ----------
+  - name: Hacker News Algolia (mongodb)
+    url: "https://hn.algolia.com/api/v1/search_by_date?query=mongodb&tags=story&hitsPerPage=50"
+    type: api
+    primary_or_secondary: secondary
+    reliability: 1
+    reliability_rationale: "Community signal of interest; link target must be fetched and evaluated on its own."
+    pillars: [mongodb]
+    poll_interval_hours: 12
+
+  - name: Hacker News Algolia (kafka OR cdc OR "data engineering")
+    url: "https://hn.algolia.com/api/v1/search_by_date?query=kafka&tags=story&hitsPerPage=50"
+    type: api
+    primary_or_secondary: secondary
+    reliability: 1
+    reliability_rationale: "Community signal only."
+    pillars: [streaming_cdc, data_engineering]
+
+  - name: InfoQ
+    url: https://feed.infoq.com/
+    type: rss
+    primary_or_secondary: secondary
+    reliability: 3
+    reliability_rationale: "Editorial tech news with practitioner authors; re-reports primary sources."
+    pillars: [data_engineering, databases, sre_observability, ai_llm]
+
+  - name: The New Stack
+    url: https://thenewstack.io/feed/
+    type: rss
+    primary_or_secondary: secondary
+    reliability: 2
+    reliability_rationale: "Tech news; frequent sponsored content."
+    pillars: [data_engineering, ai_llm]
+    enabled: false
+
+  - name: Data Engineering Weekly
+    url: https://www.dataengineeringweekly.com/feed
+    type: rss
+    primary_or_secondary: secondary
+    reliability: 2
+    reliability_rationale: "Curated newsletter; good discovery, but each linked item must be traced to its primary."
+    pillars: [data_engineering]
+    poll_interval_hours: 168
+
+  - name: TLDR Data
+    url: https://tldr.tech/api/rss/data
+    type: rss
+    primary_or_secondary: secondary
+    reliability: 2
+    reliability_rationale: "Short summaries of others' content; discovery only."
+    pillars: [data_engineering]
+
+  - name: TLDR AI
+    url: https://tldr.tech/api/rss/ai
+    type: rss
+    primary_or_secondary: secondary
+    reliability: 2
+    reliability_rationale: "Short summaries; discovery only."
+    pillars: [ai_llm]
+
+  - name: Seattle Data Guy
+    url: https://seattledataguy.substack.com/feed
+    type: rss
+    primary_or_secondary: secondary
+    reliability: 2
+    reliability_rationale: "Practitioner opinion newsletter."
+    pillars: [data_engineering, career]
+    poll_interval_hours: 168
+
+  - name: ByteByteGo
+    url: https://blog.bytebytego.com/feed
+    type: rss
+    primary_or_secondary: secondary
+    reliability: 2
+    reliability_rationale: "Popular explainers; simplifications; also a style/format benchmark rather than a fact source."
+    pillars: [databases, data_engineering]
+    enabled: false
+
+  # ---------- Not available / manual only (kept for documentation) ----------
+  - name: Reddit r/mongodb
+    url: https://www.reddit.com/r/mongodb/
+    type: api
+    primary_or_secondary: secondary
+    reliability: 1
+    reliability_rationale: "Community signal. Anonymous .rss/.json returned 404/403/429 on 2026-12-06; Data API requires approval since 2025-11 (UNVERIFIED from primary)."
+    pillars: [mongodb]
+    enabled: false
+
+  - name: Reddit r/dataengineering
+    url: https://www.reddit.com/r/dataengineering/
+    type: api
+    primary_or_secondary: secondary
+    reliability: 1
+    reliability_rationale: "Same as above."
+    pillars: [data_engineering, career]
+    enabled: false
+
+  - name: Uber Engineering
+    url: https://www.uber.com/blog/engineering/
+    type: html_diff
+    primary_or_secondary: primary
+    reliability: 4
+    reliability_rationale: "First-party engineering, but RSS returns HTTP 406 to non-browser clients. Do not spoof; read manually or discover via HN/newsletters."
+    pillars: [data_engineering, databases]
+    enabled: false
+
+  - name: LinkedIn Engineering
+    url: https://www.linkedin.com/blog/engineering
+    type: html_diff
+    primary_or_secondary: primary
+    reliability: 4
+    reliability_rationale: "First-party (Kafka originated here), but no feed found and project rule forbids automated access to linkedin.com. Manual reading only."
+    pillars: [streaming_cdc, data_engineering]
+    enabled: false
+
+  - name: The Batch (DeepLearning.AI)
+    url: https://www.deeplearning.ai/the-batch/
+    type: html_diff
+    primary_or_secondary: secondary
+    reliability: 2
+    reliability_rationale: "Curated AI newsletter; feed endpoints 404. Email subscription/manual."
+    pillars: [ai_llm]
+    enabled: false

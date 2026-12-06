@@ -1,0 +1,63 @@
+# Acceptance Criteria
+
+格式：`AC-<phase>.<n>` — Given / When / Then。標 ✅ 者已有 Phase 0 自動化測試覆蓋（測試名稱見括號）。
+
+## 跨階段（永遠適用）
+
+| ID | 條件 |
+|---|---|
+| AC-X.1 ✅ | Given 一段含客戶名（denylist）、私有 IP、連線字串或 API key 的文字，When 送往外部 LLM，Then 呼叫被阻擋、provider 未收到任何請求、`llm_audit` 記錄 `blocked=1`（`test_egress_gate_blocks_and_audits`） |
+| AC-X.2 ✅ | Given provider 上限為 `public`，When 送出 `personal` 等級資料，Then 阻擋（`test_provider_data_level_ceiling`） |
+| AC-X.3 ✅ | Given KB 條目為 `confidential`，When 嘗試標為 allowed_for_llm/resume/public，Then DB 拒絕（`test_schema_invariant_confidential_never_shareable`） |
+| AC-X.4 | `git ls-files` 中不存在 `private/`、`data/`、`*.db`、`.env`；CI 檢查 |
+| AC-X.5 | 所有 pytest 不需網路與金鑰即可通過 |
+
+## Phase 1 — Foundation & KB
+| ID | 條件 |
+|---|---|
+| AC-1.1 | `start.bat` 啟動後 `http://127.0.0.1:8000` 可開啟 Dashboard；從區網其他裝置無法連線 |
+| AC-1.2 | 匯入官方 LinkedIn 匯出 zip 後，Positions/Skills/Education/Certifications 轉為 KB 條目，預設 `confidentiality=private`、`verification=self_reported`、allowed_* = 0 |
+| AC-1.3 | API key 與 Fernet 金鑰只存在 Windows Credential Manager；`data/copilot.db` 中 token 欄位為密文 |
+| AC-1.4 | `copilot db backup` 產生的檔案可還原且 `PRAGMA integrity_check = ok`、各表筆數一致 |
+| AC-1.5 | 嘗試 commit 含 `sk-ant-…` 字串的檔案時 pre-commit 阻擋 |
+
+## Phase 2 — Jobs
+| ID | 條件 |
+|---|---|
+| AC-2.1 ✅ | 同一批職缺 upsert 兩次，`job` 筆數不變（`test_upsert_idempotent`） |
+| AC-2.2 ✅ | 同一職缺出現在兩個來源時只保留一筆（`test_cross_source_dedup`） |
+| AC-2.3 ✅ | 簽證判定只會是 4 種狀態；沒有明確語句時為 `NOT_SPECIFIED` 且無證據；不得因公司規模推論（`test_visa_four_states`） |
+| AC-2.4 ✅ | 每個 JD 事實都有逐字存在於 JD 的證據；LLM 事實若證據不存在則丟棄（`test_llm_fact_evidence_must_exist`） |
+| AC-2.5 ✅ | 匹配報告各維度權重和為 1、分數 0–100、明確「不贊助」為 hard fail、缺少技能列入「不得宣稱」（`test_match_is_explainable_and_ranks_sensibly`） |
+| AC-2.6 | 人工標註 50 筆職缺：簽證判定 CONFIRMED_* 的 precision = 100%；必要技能抽取 recall ≥ 80% |
+| AC-2.7 | 排程連續 7 天成功；任一來源失敗不影響其他來源；失敗在 Dashboard 可見 |
+
+## Phase 3 — Content
+| ID | 條件 |
+|---|---|
+| AC-3.1 ✅ | Brief 中每條 claim 的 quote 逐字存在於指定來源；捏造或被注入的 claim 被丟棄並列於 `rejected`（`test_brief_drops_unverifiable_quotes`） |
+| AC-3.2 ✅ | Review 偵測：未解析引用、未引用的數字/版本句、未對應 verified KB 的第一人稱經歷宣稱、機密、原創性超標（`test_review_bad_draft_fails_every_check`） |
+| AC-3.3 ✅ | 機器不能核准；核准後編輯即失效（`test_workflow_approval_gate`） |
+| AC-3.4 ✅ | 技術圖由同一 spec 產生 SVG/Mermaid/DOT；圖中元件未在文中提及時標示（`test_diagram_*`） |
+| AC-3.5 | 草稿 ≤ 3000 字元；附 References、Hashtags、建議配圖、建議發布時間、查核報告 |
+| AC-3.6 | 從選題到可核准草稿，使用者實測 ≤ 90 分鐘（3 篇平均） |
+
+## Phase 4 — Publishing
+| ID | 條件 |
+|---|---|
+| AC-4.1 ✅ | 未核准文章無法進入 outbox（`test_unapproved_post_cannot_be_enqueued`） |
+| AC-4.2 ✅ | 同一核准文字重複 enqueue/重跑只會送出一次（`test_enqueue_is_idempotent_and_publish_succeeds`） |
+| AC-4.3 ✅ | 429 依 Retry-After 延後重試（`test_429_backoff_then_success`）；其他 4xx 永久失敗（`test_permanent_4xx`） |
+| AC-4.4 ✅ | 逾時進入 `needs_reconcile`，永不自動重試，人工確認後才結案（`test_timeout_goes_to_reconcile_not_retry`） |
+| AC-4.5 ✅ | enqueue 後修改文字 → 不送出（`test_edit_after_enqueue_blocks_send`） |
+| AC-4.6 | 真實環境：使用者授權後成功發布 1 篇文字貼文與 1 篇圖片貼文，`external_id` 已記錄（需使用者本人操作） |
+| AC-4.7 | Token 到期前 7 天 Dashboard 提醒 |
+
+## Phase 5 — Application
+| ID | 條件 |
+|---|---|
+| AC-5.1 ✅ | Tailored 履歷不含 confidential / unverified 條目，且列出排除原因（`test_tailor_respects_truthfulness_and_confidentiality`） |
+| AC-5.2 ✅ | LLM 改寫若新增數字或技能則被拒（`test_rewrite_guard`） |
+| AC-5.3 ✅ | DOCX 為單欄、標準標題、無表格/圖片（`test_docx_written`） |
+| AC-5.4 | PDF 可由常見 ATS 解析器正確抽出文字（以 2 種開源解析器驗證） |
+| AC-5.5 ✅ | Email 狀態更新冪等且單調（`test_email_status_updates_are_idempotent_and_monotonic`） |

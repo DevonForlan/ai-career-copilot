@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-06T09:40:41Z",
+  "run_at": "2026-12-06T09:51:28Z",
   "jobs": {
     "fetched": 4,
     "after_dedup": 3,
@@ -192,7 +192,7 @@
         "status": "ok",
         "jobs": 432,
         "relevant": 75,
-        "latency_s": 2.26,
+        "latency_s": 1.1,
         "top5_vs_synthetic_persona": [
           [
             79.0,
@@ -200,22 +200,22 @@
             "Singapore"
           ],
           [
-            78.8,
+            72.8,
             "Senior Software Engineer, AI Builder Experience (ABX)",
             "Gurugram"
           ],
           [
-            74.5,
+            68.5,
             "Manager, Solutions Architecture",
             "Gurugram"
           ],
           [
-            74.5,
+            68.5,
             "Manager, Solutions Architecture",
             "Bengaluru"
           ],
           [
-            74.0,
+            68.0,
             "Manager, IT Support",
             "New York City"
           ]
@@ -227,7 +227,7 @@
         "status": "ok",
         "jobs": 366,
         "relevant": 39,
-        "latency_s": 1.83,
+        "latency_s": 1.35,
         "top5_vs_synthetic_persona": [
           [
             66.0,
@@ -262,7 +262,7 @@
         "status": "ok",
         "jobs": 28,
         "relevant": 2,
-        "latency_s": 0.27,
+        "latency_s": 0.37,
         "top5_vs_synthetic_persona": [
           [
             56.7,
@@ -282,7 +282,7 @@
         "status": "ok",
         "jobs": 110,
         "relevant": 11,
-        "latency_s": 1.71,
+        "latency_s": 1.62,
         "top5_vs_synthetic_persona": [
           [
             71.5,
