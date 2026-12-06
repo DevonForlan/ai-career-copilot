@@ -1,0 +1,10 @@
+flowchart LR
+    src["Source DB"]
+    cdc["CDC"]
+    k[["Kafka"]]
+    sink["Sink"]
+    m[("MongoDB")]
+    src -->|"commit log"| cdc
+    cdc -->|"change events"| k
+    k -->|"at-least-once"| sink
+    sink -->|"upsert by PK"| m

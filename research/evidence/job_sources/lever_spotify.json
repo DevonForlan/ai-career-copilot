@@ -1,0 +1,49 @@
+{
+ "source": "https://api.lever.co/v0/postings/spotify?mode=json",
+ "accessed": "2026-12-06",
+ "http_status": 200,
+ "total_jobs": 110,
+ "note": "Trimmed public postings; descriptions truncated to 1500 chars",
+ "jobs": [
+  {
+   "additionalPlain": "Spotify is an equal opportunity employer. You are welcome at Spotify for who you are, no matter where you come from, what you look like, or what’s playing in your headphones. Our platform is for everyone, and so is our workplace. The more voices we have represented and amplified in our business, the more we will all thrive, contribute, and be forward-thinking! So bring us your personal experience, your perspectives, and your background. It’s in our differences that we will find the power to keep revolutionizing the way the world listens.\n \nAt Spotify, we are passionate about inclusivity and making sure our entire recruitment process is accessible to everyone. We have ways to request reasonable accommodations during the interview process and help assist in what you need. If you need accommodations at any stage of the application or interview process, please let us know - we’re here to support you in any way we can.\n \n",
+   "additional": "<div><span style=\"font-size: 11pt;\">Spotify is an equal opportunity employer. You are welcome at Spotify for who you are, no matter where you come from, what you look like, or what’s playing in your headphones. Our platform is for everyone, and so is our workplace. The more voices we have represented and amplified in our business, the more we will all thrive, contribute, and be forward-thinking! So bring us your personal experience, your perspectives, and your background. It’s in our differences that we will find the power to keep revolutionizing the way the world listens.</span></div>\n<div>&nbsp;</div>\n<div><span style=\"font-size: 11pt;\">At Spotify, we are passionate about inclusivity and making sure our entire recruitment process is accessible to everyone. We have ways to request reasonable accommodations during the interview process and help assist in what you need. If you need accommodations at any stage of the application or interview process, please let us know - we’re here to support you in any way we can.</span></div>\n<div>&nbsp;</div>",
+   "categories": {
+    "commitment": "Permanent",
+    "department": "Engineering",
+    "location": "London",
+    "team": "Platform",
+    "allLocations": [
+     "London"
+    ]
+   },
+   "createdAt": 1786547169753,
+   "descriptionPlain": "The Platform team creates the technology that enables Spotify to learn quickly and scale easily, enabling rapid growth in our users and our business around the globe. Spanning many disciplines, we work to make the business work; creating the infrastructure, tooling, frameworks, and capabilities needed to welcome a billion customers.\nThe Data Platform team develops and maintains the infrastructure that supports Spotify’s data ecosystem. Within Data Platform, the Data Collection product area builds infrastructure that makes it easier to collect and consume data at scale. You’ll join a team focused on making user behaviour data seamless and reliable for data teams across Spotify.\n",
+   "description": "<div>\n<p>The Platform team creates the technology that enables Spotify to learn quickly and scale easily, enabling rapid growth in our users and our business around the globe. Spanning many disciplines, we work to make the business work; creating the infrastructure, tooling, frameworks, and capabilities needed to welcome a billion customers.</p>\n<p>The Data Platform team develops and maintains the infrastructure that supports Spotify’s data ecosystem. Within Data Platform, the Data Collection product area builds infrastructure that makes it easier to collect and consume data at scale. You’ll join a team focused on making user behaviour data seamless and reliable for data teams across Spotify.</p>\n</div>",
+   "id": "204f6cd7-98a3-4360-87e3-8876adf087da",
+   "lists": [
+    {
+     "text": "What You'll Do",
+     "content": "<div>\n\n<li>Collaborate with product and engineering teams to build and support critical data infrastructure and datasets.</li>\n<li>Build systems that collect and process user behaviour data at scale.</li>\n<li>Help power Spotify’s personalization and recommendation systems, as well as the tools teams use to build and test new features.</li>\n<li>Design and evolve data architectures that support high data volumes and a broad range of internal users.</li>\n<li>Improve the reliability, scalability, and usability of our data infrastructure.</li>\n<li>Work across disciplines to solve complex data challenges and make an impact across Spotify.</li>\n\n</div>"
+    },
+    {
+     "text": "Who You Are ",
+     "content": "<div>\n\n<li>You are an experienced Data Engineer, and proficient in backend development using Java.</li>\n<li>You are comfortable working with large-scale datasets using SQL and platforms such as BigQuery.</li>\n<li>You have experience with JVM-based data processing frameworks such as Flink, Beam, Dataflow, or Spark.</li>\n<li>You are familiar with DevOps practices, cloud infrastructure, containerized applications, and Kubernetes fundamentals.</li>\n<li>You have experience with data modeling and schema design.</li>\n<li>You care about high-quality code and engineering practices such as continuous delivery and automated testing.</li>\n<li>You value experimentation, iterative development, and collaborative software development practices.</li>\n<li>You are comfortable navigating ambiguity and open-en...[truncated]"
+    },
+    {
+     "text": "Where You'll Be ",
+     "content": "\n<li data-section-id=\"37qzku\" data-start=\"106\" data-end=\"136\">This role is based in London</li>\n<li data-section-id=\"6jv9yi\" data-start=\"137\" data-end=\"287\">We offer you the flexibility to work where you work best! There will be some in person meetings, but still allows for flexibility to work from home.</li>\n"
+    }
+   ],
+   "text": "Senior Data Engineer - Data Platform",
+   "country": "GB",
+   "workplaceType": "hybrid",
+   "opening": "",
+   "openingPlain": "",
+   "descriptionBody": "<div>\n<p>The Platform team creates the technology that enables Spotify to learn quickly and scale easily, enabling rapid growth in our users and our business around the globe. Spanning many disciplines, we work to make the business work; creating the infrastructure, tooling, frameworks, and capabilities needed to welcome a billion customers.</p>\n<p>The Data Platform team develops and maintains the infrastructure that supports Spotify&rsquo;s data ecosystem. Within Data Platform, the Data Collection product area builds infrastructure that makes it easier to collect and consume data at scale. You&rsquo;ll join a team focused on making user behaviour data seamless and reliable for data teams across Spotify.</p>\n</div>",
+   "descriptionBodyPlain": "The Platform team creates the technology that enables Spotify to learn quickly and scale easily, enabling rapid growth in our users and our business around the globe. Spanning many disciplines, we work to make the business work; creating the infrastructure, tooling, frameworks, and capabilities needed to welcome a billion customers.\nThe Data Platform team develops and maintains the infrastructure that supports Spotify’s data ecosystem. Within Data Platform, the Data Collection product area builds infrastructure that makes it easier to collect and consume data at scale. You’ll join a team focused on making user behaviour data seamless and reliable for data teams across Spotify.\n",
+   "hostedUrl": "https://jobs.lever.co/spotify/204f6cd7-98a3-4360-87e3-8876adf087da",
+   "applyUrl": "https://jobs.lever.co/spotify/204f6cd7-98a3-4360-87e3-8876adf087da/apply"
+  }
+ ]
+}

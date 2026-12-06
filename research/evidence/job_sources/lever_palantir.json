@@ -1,0 +1,196 @@
+{
+ "source": "https://api.lever.co/v0/postings/palantir?mode=json",
+ "accessed": "2026-12-06",
+ "http_status": 200,
+ "total_jobs": 302,
+ "note": "Trimmed public postings; descriptions truncated to 1500 chars",
+ "jobs": [
+  {
+   "additionalPlain": "Salary\nThe salary range for this position is estimated to be $100,000 - $145,000/year. Total compensation for this position may also include Restricted Stock units, sign-on bonus and other potential future incentives. Further note that total compensation for this position will be determined by each individual's relevant qualifications, work experience, skills, and other factors. This estimate excludes the value of any potential sign-on bonus; the value of any benefits offered; and the potential future value of any long-term incentives.\n\n\nOur benefits aim to promote health and wellbeing across all areas of Palantirians’ lives. We work to continuously improve our offerings and listen to our co...[truncated]",
+   "additional": "<h3><strong>Salary</strong></h3>\n<div>The salary range for this position is estimated to be $100,000 - $145,000/year. Total compensation for this position may also include Restricted Stock units, sign-on bonus and other potential future incentives. Further note that total compensation for this position will be determined by each individual's relevant qualifications, work experience, skills, and other factors. This estimate excludes the value of any potential sign-on bonus; the value of any benefits offered; and the potential future value of any long-term incentives.</div><div><br></div><div>Our benefits aim to promote health and wellbeing across all areas of Palantirians’ lives. We work to c...[truncated]",
+   "categories": {
+    "commitment": "Full-time",
+    "location": "New York, NY",
+    "team": "Recruiting Operations",
+    "allLocations": [
+     "New York, NY"
+    ]
+   },
+   "createdAt": 1791416144350,
+   "descriptionPlain": "A World-Changing Company\n \nPalantir builds the world’s leading software for data-driven decisions and operations. By bringing the right data to the people who need it, our platforms empower our partners to develop lifesaving drugs, forecast supply chain disruptions, locate missing children, and more.\n\n\nThe Role\nAs a Data Engineer, you will help to build and maintain the data foundations, reporting workflows, and automations that support Recruiting and Hiring Operations. This role will work cross-functionally with Hiring Operations, Recruiters, Data, Security, Privacy, and other technical and non technical partners to turn complex recruiting processes into reliable datasets, dashboards, and o...[truncated]",
+   "description": "<div><strong><span style=\"font-size: 18px;\">A World-Changing Company</span></strong></div>\n<div>&nbsp;</div>\n<div>Palantir builds the world’s leading software for data-driven decisions and operations. By bringing the right data to the people who need it, our platforms empower our partners to develop lifesaving drugs, forecast supply chain disruptions, locate missing children, and more.</div><div><br></div><h3><strong>The Role</strong></h3>\n<p>As a Data Engineer, you will help to build and maintain the data foundations, reporting workflows, and automations that support Recruiting and Hiring Operations. This role will work cross-functionally with Hiring Operations, Recruiters, Data, Security, ...[truncated]",
+   "id": "1b690123-1766-4e75-a0ef-0f58afa864b4",
+   "lists": [
+    {
+     "text": "Core Responsibilities",
+     "content": "<div>\n\n<li>Build, maintain, and improve datasets and pipelines supporting Recruiting</li>\n<li>Integrate data from systems such as Lever, Workday, Foundry, and other recruiting systems</li>\n<li>Develop reporting datasets and dashboards for recruiting performance, candidate pipelines, recruiting programs, and operational audits</li>\n<li>Evaluate existing data integrations for opportunities to reduce latency and implement necessary changes</li>\n<li>Partner with central Data and platform teams on warehouse connections, schema changes, API behavior, and source-system migrations</li>\n<li>Support integrations between recruiting systems and internal tools including writeback of data updates</li>\n<li...[truncated]"
+    },
+    {
+     "text": "What We Value",
+     "content": "<div>\n\n<li>Proven ability to build and maintain data pipelines, datasets, and analytics data products</li>\n<li>Hands-on experience with Foundry, Contour, or comparable data and analytics platforms</li>\n<li>Background working with Recruiting, HR, People, CRM, ATS, or other operational data; Lever experience preferred</li>\n<li>Proficiency integrating APIs, data warehouses, and SaaS systems</li>\n<li>Familiarity with workflow automation, writeback processes, and event-driven integrations</li>\n<li>Working knowledge of data governance, privacy, retention, access controls, and compliance-related workflows</li>\n\n</div>"
+    },
+    {
+     "text": "What We Require",
+     "content": "<div>\n\n<li>Degree in Data Science, Finance, Math, Engineering, Computer Science, Economics, Business or other quantitative fields</li>\n<li>1+ years of experience in a data analytical role</li>\n<li>Expertise in Python and data manipulation to answer complex questions. Experience with pySpark, pandas, or polars is a plus.</li>\n<li>Strong SQL skills and experience working with relational or structured data.</li>\n<li>Proficiency with BI tools, SQL, and the organization and analysis of data</li>\n<li>Fluency in TypeScript, or another general-purpose programming language</li>\n<li>Ability to create reusable data models, testing frameworks, and data quality checks</li>\n\n</div>"
+    }
+   ],
+   "text": "Data Engineer - Talent Acquisition Operations",
+   "country": "US",
+   "workplaceType": "hybrid",
+   "opening": "<div><strong><span style=\"font-size: 18px;\">A World-Changing Company</span></strong></div>\n<div>&nbsp;</div>\n<div>Palantir builds the world&rsquo;s leading software for data-driven decisions and operations. By bringing the right data to the people who need it, our platforms empower our partners to develop lifesaving drugs, forecast supply chain disruptions, locate missing children, and more.</div>",
+   "openingPlain": "A World-Changing Company\n \nPalantir builds the world’s leading software for data-driven decisions and operations. By bringing the right data to the people who need it, our platforms empower our partners to develop lifesaving drugs, forecast supply chain disruptions, locate missing children, and more.\n",
+   "descriptionBody": "<h3><strong>The Role</strong></h3>\n<p>As a Data Engineer, you will help to build and maintain the data foundations, reporting workflows, and automations that support Recruiting and Hiring Operations. This role will work cross-functionally with Hiring Operations, Recruiters, Data, Security, Privacy, and other technical and non technical partners to turn complex recruiting processes into reliable datasets, dashboards, and operational tools. The ideal candidate enjoys working at the intersection of data engineering and business operations. You will be expected to understand how recruiting workflows generate data and build practical solutions that improve day to day operations.<br><br>This role ...[truncated]",
+   "descriptionBodyPlain": "The Role\nAs a Data Engineer, you will help to build and maintain the data foundations, reporting workflows, and automations that support Recruiting and Hiring Operations. This role will work cross-functionally with Hiring Operations, Recruiters, Data, Security, Privacy, and other technical and non technical partners to turn complex recruiting processes into reliable datasets, dashboards, and operational tools. The ideal candidate enjoys working at the intersection of data engineering and business operations. You will be expected to understand how recruiting workflows generate data and build practical solutions that improve day to day operations.\n\nThis role is well suited for someone who can ...[truncated]",
+   "hostedUrl": "https://jobs.lever.co/palantir/1b690123-1766-4e75-a0ef-0f58afa864b4",
+   "applyUrl": "https://jobs.lever.co/palantir/1b690123-1766-4e75-a0ef-0f58afa864b4/apply"
+  },
+  {
+   "additionalPlain": "Salary\n \nThe estimated salary range for this position is estimated to be $135,000 - $200,000/year. Total compensation for this position may also include Restricted Stock units, sign-on bonus and other potential future incentives. Further note that total compensation for this position will be determined by each individual’s relevant qualifications, work experience, skills, and other factors. This estimate excludes the value of any potential sign-on bonus; the value of any benefits offered; and the potential future value of any long-term incentives.\n\n\nOur benefits aim to promote health and wellbeing across all areas of Palantirians’ lives. We work to continuously improve our offerings and list...[truncated]",
+   "additional": "<div><strong style=\"font-size: 18px;\">Salary</strong></div>\n<div>&nbsp;</div>\n<div>The estimated salary range for this position is estimated to be $135,000 - $200,000/year. Total compensation for this position may also include Restricted Stock units, sign-on bonus and other potential future incentives. Further note that total compensation for this position will be determined by each individual’s relevant qualifications, work experience, skills, and other factors. This estimate excludes the value of any potential sign-on bonus; the value of any benefits offered; and the potential future value of any long-term incentives.</div><div><br></div><div>Our benefits aim to promote health and wellbein...[truncated]",
+   "categories": {
+    "commitment": "Full-time",
+    "location": "New York, NY",
+    "team": "Delta",
+    "allLocations": [
+     "New York, NY"
+    ]
+   },
+   "createdAt": 1711140275560,
+   "descriptionPlain": "A World-Changing Company\n \nPalantir builds the world’s leading software for data-driven decisions and operations. By bringing the right data to the people who need it, our platforms empower our partners to develop lifesaving drugs, forecast supply chain disruptions, locate missing children, and more.\n\n\nThe Role\n \nForward Deployed AI Engineers work directly with customers owning Gen AI strategy and implementation. On a daily basis, you will build end-to-end workflows, take them to production, and solve real world problems at the largest scale. You will have ample opportunity to contribute learnings from the field back to the Palantir AIP product suite.\n \nYou will be on the forefront of extend...[truncated]",
+   "description": "<div><strong><span style=\"font-size: 18px;\">A World-Changing Company</span></strong></div>\n<div>&nbsp;</div>\n<div>Palantir builds the world’s leading software for data-driven decisions and operations. By bringing the right data to the people who need it, our platforms empower our partners to develop lifesaving drugs, forecast supply chain disruptions, locate missing children, and more.</div><div><br></div><div><strong style=\"font-size: 18px;\">The Role</strong></div>\n<div>&nbsp;</div>\n<div>Forward Deployed AI Engineers work directly with customers owning Gen AI strategy and implementation. On a daily basis, you will build end-to-end workflows, take them to production, and solve real world pro...[truncated]",
+   "id": "636fc05c-d348-4a06-be51-597cb9e07488",
+   "lists": [
+    {
+     "text": "What We Value",
+     "content": "\n<li>Engineering mindset, focused on delivering production solutions with Gen AI, data processing pipelines, and advanced analytics tools.</li>\n<li>Solving real business problems, not academic benchmarks.</li>\n<li>Ability to collaborate efficiently in teams of technical and non-technical individuals.</li>\n<li>Comfort working in a dynamic environment with evolving objectives and direct iteration with users.</li>\n"
+    },
+    {
+     "text": "What We Require",
+     "content": "\n<li>Past experience building solutions with LLMs and a deep understanding of overall Gen AI landscape.</li>\n<li>Strong foundation in Machine Learning basics (Evaluation, Training, Problem Decomposition).</li>\n<li>Strong engineering background. Preferred fields include but are not limited to Computer Science, Mathematics, Software Engineering, Physics, and Machine Learning.</li>\n<li>Strong coder with demonstrated proficiency in programming languages such as Python, Java, C++, TypeScript/JavaScript, or similar.</li>\n<li>Ability and interest in traveling up to 25%, as needed to client sites, but flexible based on personal preferences.</li>\n"
+    }
+   ],
+   "text": "Forward Deployed AI Engineer",
+   "country": "US",
+   "workplaceType": "hybrid",
+   "opening": "<div><strong><span style=\"font-size: 18px;\">A World-Changing Company</span></strong></div>\n<div>&nbsp;</div>\n<div>Palantir builds the world&rsquo;s leading software for data-driven decisions and operations. By bringing the right data to the people who need it, our platforms empower our partners to develop lifesaving drugs, forecast supply chain disruptions, locate missing children, and more.</div>",
+   "openingPlain": "A World-Changing Company\n \nPalantir builds the world’s leading software for data-driven decisions and operations. By bringing the right data to the people who need it, our platforms empower our partners to develop lifesaving drugs, forecast supply chain disruptions, locate missing children, and more.\n",
+   "descriptionBody": "<div><strong style=\"font-size: 18px;\">The Role</strong></div>\n<div>&nbsp;</div>\n<div>Forward Deployed AI Engineers work directly with customers owning Gen AI strategy and implementation. On a daily basis, you will build end-to-end workflows, take them to production, and solve real world problems at the largest scale. You will have ample opportunity to contribute learnings from the field back to the Palantir AIP product suite.</div>\n<div>&nbsp;</div>\n<div>You will be on the forefront of extending Palantir's existing footprint and strategy into new markets and problem spaces opened up by Gen AI.</div>\n<div>&nbsp;</div>\n<div><strong style=\"font-size: 18px;\">Core Responsibilities</strong></div>\n...[truncated]",
+   "descriptionBodyPlain": "The Role\n \nForward Deployed AI Engineers work directly with customers owning Gen AI strategy and implementation. On a daily basis, you will build end-to-end workflows, take them to production, and solve real world problems at the largest scale. You will have ample opportunity to contribute learnings from the field back to the Palantir AIP product suite.\n \nYou will be on the forefront of extending Palantir's existing footprint and strategy into new markets and problem spaces opened up by Gen AI.\n \nCore Responsibilities\n \nForward Deployed AI Engineers’ responsibilities look similar to those of a hands-on AI startup CTO: you’ll work in small teams to own delivery of high stakes projects with cl...[truncated]",
+   "hostedUrl": "https://jobs.lever.co/palantir/636fc05c-d348-4a06-be51-597cb9e07488",
+   "applyUrl": "https://jobs.lever.co/palantir/636fc05c-d348-4a06-be51-597cb9e07488/apply"
+  },
+  {
+   "additionalPlain": "Life at Palantir\n \nWe want every Palantirian to achieve their best outcomes, that’s why we celebrate individuals’ strengths, skills, and interests, from your first interview to your longterm growth, rather than rely on traditional career ladders. Paying attention to the needs of our community enables us to optimize our opportunities to grow and helps ensure many pathways to success at Palantir. Promoting health and well-being across all areas of Palantirians’ lives is just one of the ways we’re investing in our community. Learn more at Life at Palantir and note that our offerings may vary by region.\n \nIn keeping consistent with Palantir’s values and culture, we believe employees are “better ...[truncated]",
+   "additional": "<div><strong><span style=\"font-size: 18px;\">Life at Palantir</span></strong></div>\n<div>&nbsp;</div>\n<div>We want every Palantirian to achieve their best outcomes, that’s why we celebrate individuals’ strengths, skills, and interests, from your first interview to your longterm growth, rather than rely on traditional career ladders. Paying attention to the needs of our community enables us to optimize our opportunities to grow and helps ensure many pathways to success at Palantir. Promoting health and well-being across all areas of Palantirians’ lives is just one of the ways we’re investing in our community. Learn more at <a href=\"https://www.palantir.com/careers/life-at-palantir/\">Life at Pa...[truncated]",
+   "categories": {
+    "commitment": "Full-time",
+    "location": "London, United Kingdom",
+    "team": "Delta",
+    "allLocations": [
+     "London, United Kingdom"
+    ]
+   },
+   "createdAt": 1715265181644,
+   "descriptionPlain": "A World-Changing Company\n \nPalantir builds the world’s leading software for data-driven decisions and operations. By bringing the right data to the people who need it, our platforms empower our partners to develop lifesaving drugs, forecast supply chain disruptions, locate missing children, and more.\n\n\nThe Role\n \nForward Deployed AI Engineers work directly with customers owning Gen AI strategy and implementation. On a daily basis, you will build end-to-end workflows, take them to production, and solve real world problems at the largest scale. You will have ample opportunity to contribute learnings from the field back to the Palantir AIP product suite.\n \nYou will be on the forefront of extend...[truncated]",
+   "description": "<div><strong><span style=\"font-size: 18px;\">A World-Changing Company</span></strong></div>\n<div>&nbsp;</div>\n<div>Palantir builds the world’s leading software for data-driven decisions and operations. By bringing the right data to the people who need it, our platforms empower our partners to develop lifesaving drugs, forecast supply chain disruptions, locate missing children, and more.</div><div><br></div><div><strong style=\"font-size: 18px;\">The Role</strong></div>\n<div>&nbsp;</div>\n<div>Forward Deployed AI Engineers work directly with customers owning Gen AI strategy and implementation. On a daily basis, you will build end-to-end workflows, take them to production, and solve real world pro...[truncated]",
+   "id": "ff1029bd-bb6d-4d78-a03e-5f9744d0b798",
+   "lists": [
+    {
+     "text": "What We Value",
+     "content": "\n<li>Engineering mindset, focused on delivering production solutions with Gen AI, data processing pipelines, and advanced analytics tools.</li>\n<li>Solving real business problems, not academic benchmarks.</li>\n<li>Ability to collaborate efficiently in teams of technical and non-technical individuals.</li>\n<li>Comfort working in a dynamic environment with evolving objectives and direct iteration with users.</li>\n"
+    },
+    {
+     "text": "What We Require",
+     "content": "\n<li>Past experience building solutions with LLMs and a deep understanding of overall Gen AI landscape.</li>\n<li>Strong foundation in Machine Learning basics (Evaluation, Training, Problem Decomposition).</li>\n<li>Strong engineering background. Preferred fields include but are not limited to Computer Science, Mathematics, Software Engineering, Physics, and Machine Learning.</li>\n<li>Strong coder with demonstrated proficiency in programming languages such as Python, Java, C++, TypeScript/JavaScript, or similar.</li>\n<li>Ability and interest in travelling up to 25%, as needed to client sites, but flexible based on personal preferences.</li>\n"
+    }
+   ],
+   "text": "Forward Deployed AI Engineer",
+   "country": "GB",
+   "workplaceType": "hybrid",
+   "opening": "<div><strong><span style=\"font-size: 18px;\">A World-Changing Company</span></strong></div>\n<div>&nbsp;</div>\n<div>Palantir builds the world&rsquo;s leading software for data-driven decisions and operations. By bringing the right data to the people who need it, our platforms empower our partners to develop lifesaving drugs, forecast supply chain disruptions, locate missing children, and more.</div>",
+   "openingPlain": "A World-Changing Company\n \nPalantir builds the world’s leading software for data-driven decisions and operations. By bringing the right data to the people who need it, our platforms empower our partners to develop lifesaving drugs, forecast supply chain disruptions, locate missing children, and more.\n",
+   "descriptionBody": "<div><strong style=\"font-size: 18px;\">The Role</strong></div>\n<div>&nbsp;</div>\n<div>Forward Deployed AI Engineers work directly with customers owning Gen AI strategy and implementation. On a daily basis, you will build end-to-end workflows, take them to production, and solve real world problems at the largest scale. You will have ample opportunity to contribute learnings from the field back to the Palantir AIP product suite.</div>\n<div>&nbsp;</div>\n<div>You will be on the forefront of extending Palantir's existing footprint and strategy into new markets and problem spaces opened up by Gen AI.</div>\n<div>&nbsp;</div>\n<div><strong style=\"font-size: 18px;\">Core Responsibilities</strong></div>\n...[truncated]",
+   "descriptionBodyPlain": "The Role\n \nForward Deployed AI Engineers work directly with customers owning Gen AI strategy and implementation. On a daily basis, you will build end-to-end workflows, take them to production, and solve real world problems at the largest scale. You will have ample opportunity to contribute learnings from the field back to the Palantir AIP product suite.\n \nYou will be on the forefront of extending Palantir's existing footprint and strategy into new markets and problem spaces opened up by Gen AI.\n \nCore Responsibilities\n \nForward Deployed AI Engineers’ responsibilities look similar to those of a hands-on AI startup CTO: you’ll work in small teams to own delivery of high stakes projects with cl...[truncated]",
+   "hostedUrl": "https://jobs.lever.co/palantir/ff1029bd-bb6d-4d78-a03e-5f9744d0b798",
+   "applyUrl": "https://jobs.lever.co/palantir/ff1029bd-bb6d-4d78-a03e-5f9744d0b798/apply"
+  },
+  {
+   "additionalPlain": "Life at Palantir\n \nWe want every Palantirian to achieve their best outcomes, that’s why we celebrate individuals’ strengths, skills, and interests, from your first interview to your longterm growth, rather than rely on traditional career ladders. Paying attention to the needs of our community enables us to optimize our opportunities to grow and helps ensure many pathways to success at Palantir. Promoting health and well-being across all areas of Palantirians’ lives is just one of the ways we’re investing in our community. Learn more at Life at Palantir and note that our offerings may vary by region.\n \nIn keeping consistent with Palantir’s values and culture, we believe employees are “better ...[truncated]",
+   "additional": "<div><strong><span style=\"font-size: 18px;\">Life at Palantir</span></strong></div>\n<div>&nbsp;</div>\n<div>We want every Palantirian to achieve their best outcomes, that’s why we celebrate individuals’ strengths, skills, and interests, from your first interview to your longterm growth, rather than rely on traditional career ladders. Paying attention to the needs of our community enables us to optimize our opportunities to grow and helps ensure many pathways to success at Palantir. Promoting health and well-being across all areas of Palantirians’ lives is just one of the ways we’re investing in our community. Learn more at <a href=\"https://www.palantir.com/careers/life-at-palantir/\">Life at Pa...[truncated]",
+   "categories": {
+    "commitment": "Full-time",
+    "location": "London, United Kingdom",
+    "team": "Product Development",
+    "allLocations": [
+     "London, United Kingdom"
+    ]
+   },
+   "createdAt": 1776885303941,
+   "descriptionPlain": "A World-Changing Company\n \nPalantir builds the world’s leading software for data-driven decisions and operations. By bringing the right data to the people who need it, our platforms empower our partners to develop lifesaving drugs, forecast supply chain disruptions, locate missing children, and more.\n\n\nThe Role\nAs a Forward Deployed Reliability Engineer (FDRE), you ensure the stability and reliability of mission-critical workflows built on Palantir software. You gather signal by going on call — resolving problems before the customer is impacted — and use those learnings to drive product change, shape our internal tooling, and refine our operational processes so that we provide an increasing ...[truncated]",
+   "description": "<div><strong><span style=\"font-size: 18px;\">A World-Changing Company</span></strong></div>\n<div>&nbsp;</div>\n<div>Palantir builds the world’s leading software for data-driven decisions and operations. By bringing the right data to the people who need it, our platforms empower our partners to develop lifesaving drugs, forecast supply chain disruptions, locate missing children, and more.</div><div><br></div><div><strong style=\"font-size: 18px;\">The Role</strong></div>\n<div>\n<p>As a Forward Deployed Reliability Engineer (FDRE), you ensure the stability and reliability of mission-critical workflows built on Palantir software. You gather signal by going on call — resolving problems before the cus...[truncated]",
+   "id": "5a99fe16-1bda-4313-ace2-a11ea6e58f0c",
+   "lists": [
+    {
+     "text": "Core Responsibilities",
+     "content": "\n<li>Develop a deep understanding of Palantir’s products and operational processes</li>\n<li>Go on-call, responding quickly and effectively to mission-critical incidents</li>\n<li>Diagnose, resolve, and proactively prevent issues encountered in the field</li>\n<li>Collaborate with internal stakeholders to increase the scalability and reliability of Foundry workflows for our customers</li>\n<li>Identify recurring pain points and inefficiencies, and take initiative to automate or streamline workflows</li>\n<li>Advocate for and implement product enhancements based on insights gleaned from the field</li>\n<li>Create clear, actionable documentation and share best practices to elevate team and company-w...[truncated]"
+    },
+    {
+     "text": "What We Value",
+     "content": "\n<li>Ability to work independently and collaboratively to solve ambiguous technical and operational challenges</li>\n<li>Excellent written and verbal communication skills, capable of interacting effectively with both technical and non-technical stakeholders</li>\n<li>Proficiency in Python, Java, and SQL</li>\n<li>Familiarity with parallel data processing and Spark job optimisation</li>\n<li>Strong organisational skills and attention to detail, with the ability to prioritise effectively</li>\n<li>Resourcefulness and creativity in fast-paced, dynamic environments</li>\n<li>Experience with root cause analysis and documenting solutions for broader impact</li>\n<li>Enthusiasm for hands-on problem-solvin...[truncated]"
+    },
+    {
+     "text": "What We Require",
+     "content": "\n<li>Background in Computer Science, Engineering, Information Systems, or other technical field</li>\n"
+    }
+   ],
+   "text": "Forward Deployed Reliability Engineer",
+   "country": "GB",
+   "workplaceType": "hybrid",
+   "opening": "<div><strong><span style=\"font-size: 18px;\">A World-Changing Company</span></strong></div>\n<div>&nbsp;</div>\n<div>Palantir builds the world&rsquo;s leading software for data-driven decisions and operations. By bringing the right data to the people who need it, our platforms empower our partners to develop lifesaving drugs, forecast supply chain disruptions, locate missing children, and more.</div>",
+   "openingPlain": "A World-Changing Company\n \nPalantir builds the world’s leading software for data-driven decisions and operations. By bringing the right data to the people who need it, our platforms empower our partners to develop lifesaving drugs, forecast supply chain disruptions, locate missing children, and more.\n",
+   "descriptionBody": "<div><strong style=\"font-size: 18px;\">The Role</strong></div>\n<div>\n<p>As a Forward Deployed Reliability Engineer (FDRE), you ensure the stability and reliability of mission-critical workflows built on Palantir software. You gather signal by going on call &mdash; resolving problems before the customer is impacted &mdash; and use those learnings to drive product change, shape our internal tooling, and refine our operational processes so that we provide an increasing quality of service to more and more customers.</p>\n<p>Your approach is hands-on and pragmatic: you&rsquo;ll rapidly address issues as they arise with quick and effective solutions, and advocate for workflow or product improvements...[truncated]",
+   "descriptionBodyPlain": "The Role\nAs a Forward Deployed Reliability Engineer (FDRE), you ensure the stability and reliability of mission-critical workflows built on Palantir software. You gather signal by going on call — resolving problems before the customer is impacted — and use those learnings to drive product change, shape our internal tooling, and refine our operational processes so that we provide an increasing quality of service to more and more customers.\nYour approach is hands-on and pragmatic: you’ll rapidly address issues as they arise with quick and effective solutions, and advocate for workflow or product improvements once the immediate issue is resolved. You are energised by engaging directly with prob...[truncated]",
+   "hostedUrl": "https://jobs.lever.co/palantir/5a99fe16-1bda-4313-ace2-a11ea6e58f0c",
+   "applyUrl": "https://jobs.lever.co/palantir/5a99fe16-1bda-4313-ace2-a11ea6e58f0c/apply"
+  },
+  {
+   "additionalPlain": "Salary\n \nThe estimated salary range for this position is estimated to be $110,000 - $147,000/year. Total compensation for this position may also include Restricted Stock units, sign-on bonus and other potential future incentives. Further note that total compensation for this position will be determined by each individual’s relevant qualifications, work experience, skills, and other factors. This estimate excludes the value of any potential sign-on bonus; the value of any benefits offered; and the potential future value of any long-term incentives.\n\n\nOur benefits aim to promote health and wellbeing across all areas of Palantirians’ lives. We work to continuously improve our offerings and list...[truncated]",
+   "additional": "<div><strong style=\"font-size: 18px;\">Salary</strong></div>\n<div>&nbsp;</div>\n<div>The estimated salary range for this position is estimated to be $110,000 - $147,000/year. Total compensation for this position may also include Restricted Stock units, sign-on bonus and other potential future incentives. Further note that total compensation for this position will be determined by each individual’s relevant qualifications, work experience, skills, and other factors. This estimate excludes the value of any potential sign-on bonus; the value of any benefits offered; and the potential future value of any long-term incentives.</div><div><br></div><div>Our benefits aim to promote health and wellbein...[truncated]",
+   "categories": {
+    "commitment": "Full-time",
+    "location": "New York, NY",
+    "team": "Product Development",
+    "allLocations": [
+     "New York, NY"
+    ]
+   },
+   "createdAt": 1770733866362,
+   "descriptionPlain": "A World-Changing Company\n \nPalantir builds the world’s leading software for data-driven decisions and operations. By bringing the right data to the people who need it, our platforms empower our partners to develop lifesaving drugs, forecast supply chain disruptions, locate missing children, and more.\n\n\nThe Role\n \nAs a Forward Deployed Reliability Engineer (FDRE), you ensure stability and reliability of mission-critical workflows built on Palantir software. You gather signal by going on call — resolving problems before the customer is impacted — and use those learnings to drive product change, shape our internal tooling, and refine our operational processes such that we provide an increasing ...[truncated]",
+   "description": "<div><strong><span style=\"font-size: 18px;\">A World-Changing Company</span></strong></div>\n<div>&nbsp;</div>\n<div>Palantir builds the world’s leading software for data-driven decisions and operations. By bringing the right data to the people who need it, our platforms empower our partners to develop lifesaving drugs, forecast supply chain disruptions, locate missing children, and more.</div><div><br></div><div><strong style=\"font-size: 18px;\">The Role</strong></div>\n<div>&nbsp;</div>\n<div>As a Forward Deployed Reliability Engineer (FDRE), you ensure stability and reliability of mission-critical workflows built on Palantir software. You gather signal by going on call — resolving problems befo...[truncated]",
+   "id": "689e6869-01bc-40f1-b580-adb33a020065",
+   "lists": [
+    {
+     "text": "Core Responsibilities",
+     "content": "\n<li>Develop a deep understanding of Palantir's products and operational processes</li>\n<li>Go on-call, responding quickly and effectively to mission-critical incidents</li>\n<li>Diagnose, resolve, and proactively prevent issues encountered in the field</li>\n<li>Collaborate with internal stakeholders to increase the scalability and reliability of Foundry workflows for our customers</li>\n<li>Identify recurring pain points and inefficiencies, and take initiative to automate or streamline workflows</li>\n<li>Advocate for and implement product enhancements based on insights gleamed from the field</li>\n<li>Create clear, actionable documentation and share best practices to elevate team and company-w...[truncated]"
+    },
+    {
+     "text": "What We Value",
+     "content": "\n<li>Ability to work independently and collaboratively to solve ambiguous technical and operational challenges</li>\n<li>Excellent written and verbal communication skills, capable of interacting effectively with both technical and non-technical stakeholders.</li>\n<li>Proficiency in Python, Java, and SQL</li>\n<li>Familiarity with parallel data processing and Spark job optimization</li>\n<li>Strong organizational skills and attention to detail, with the ability to prioritize effectively</li>\n<li>Resourcefulness and creativity in fast-paced dynamic environments</li>\n<li>Experience with root cause analysis and documenting solutions for broader impact</li>\n<li>Enthusiasm for hands-on problem solvin...[truncated]"
+    },
+    {
+     "text": "What We Require",
+     "content": "\n<li>Background in Computer Science, Engineering, Information Systems, or other technical field</li>\n<li>Must be a US citizen or green card holder</li>\n"
+    }
+   ],
+   "text": "Forward Deployed Reliability Engineer",
+   "country": "US",
+   "workplaceType": "hybrid",
+   "opening": "<div><strong><span style=\"font-size: 18px;\">A World-Changing Company</span></strong></div>\n<div>&nbsp;</div>\n<div>Palantir builds the world&rsquo;s leading software for data-driven decisions and operations. By bringing the right data to the people who need it, our platforms empower our partners to develop lifesaving drugs, forecast supply chain disruptions, locate missing children, and more.</div>",
+   "openingPlain": "A World-Changing Company\n \nPalantir builds the world’s leading software for data-driven decisions and operations. By bringing the right data to the people who need it, our platforms empower our partners to develop lifesaving drugs, forecast supply chain disruptions, locate missing children, and more.\n",
+   "descriptionBody": "<div><strong style=\"font-size: 18px;\">The Role</strong></div>\n<div>&nbsp;</div>\n<div>As a Forward Deployed Reliability Engineer (FDRE), you ensure stability and reliability of mission-critical workflows built on Palantir software. You gather signal by going on call &mdash; resolving problems before the customer is impacted &mdash; and use those learnings to drive product change, shape our internal tooling, and refine our operational processes such that we provide an increasing quality of service to more and more customers.</div>\n<div>&nbsp;</div>\n<div>Your approach is hands-on and pragmatic: you&rsquo;ll rapidly address issues as they arise with quick and effective solutions and advocate for...[truncated]",
+   "descriptionBodyPlain": "The Role\n \nAs a Forward Deployed Reliability Engineer (FDRE), you ensure stability and reliability of mission-critical workflows built on Palantir software. You gather signal by going on call — resolving problems before the customer is impacted — and use those learnings to drive product change, shape our internal tooling, and refine our operational processes such that we provide an increasing quality of service to more and more customers.\n \nYour approach is hands-on and pragmatic: you’ll rapidly address issues as they arise with quick and effective solutions and advocate for workflow or product improvements after the immediate issue is resolved. You are energized by engaging directly with pr...[truncated]",
+   "hostedUrl": "https://jobs.lever.co/palantir/689e6869-01bc-40f1-b580-adb33a020065",
+   "applyUrl": "https://jobs.lever.co/palantir/689e6869-01bc-40f1-b580-adb33a020065/apply"
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+  "brief": {
+    "topic": "Why CDC pipelines into MongoDB need idempotent writes",
+    "claims": [
+      {
+        "id": "C1",
+        "claim": "CDC delivery to Kafka is at-least-once by default, so duplicates happen.",
+        "source_id": "S1",
+        "quote": "Delivery to Kafka is at-least-once by default",
+        "kind": "fact"
+      },
+      {
+        "id": "C2",
+        "claim": "Upserts keyed by the source primary key make replays idempotent.",
+        "source_id": "S2",
+        "quote": "Using the source primary key as the filter makes repeated application of the same change event produce the same final document",
+        "kind": "fact"
+      },
+      {
+        "id": "C3",
+        "claim": "Kafka only orders events within one partition.",
+        "source_id": "S3",
+        "quote": "Ordering of events is only guaranteed within a single Kafka partition",
+        "kind": "limitation"
+      }
+    ],
+    "angles": [
+      "Operational lesson: design every sink write to be safely repeatable."
+    ],
+    "rejected": [
+      {
+        "claim": "MongoDB guarantees exactly-once delivery from Kafka.",
+        "source_id": "S3",
+        "quote": "MongoDB guarantees exactly-once delivery from Kafka out of the box",
+        "kind": "fact",
+        "reason": "quote not found in cited source"
+      }
+    ]
+  },
+  "draft": "Duplicate events are normal in CDC, not a bug.\n\nCDC delivery to Kafka is at-least-once by default, so a consumer restart can replay changes [C1]. If your MongoDB sink does plain inserts, replays create duplicates.\n\nThe fix is boring and reliable: upsert keyed by the source primary key, so applying the same change twice leaves the same document [C2]. Keep per-row ordering by using that key as the Kafka message key, because ordering only holds within a partition [C3].\n\nMy takeaway: treat every sink write as something that will run more than once.\n\nReferences\n[C1] S1  [C2] S2  [C3] S3\n\n#MongoDB #Kafka #DataEngineering",
+  "review": {
+    "unresolved_citations": [],
+    "uncited_risky_sentences": [],
+    "experience_claims": [],
+    "confidentiality": [],
+    "originality": {
+      "max_overlap": 0.054,
+      "worst_source": "S1",
+      "longest_shared_run": 9,
+      "passed": true
+    },
+    "char_count": 622,
+    "passed": true
+  },
+  "bad_review": {
+    "unresolved_citations": [
+      "C9"
+    ],
+    "uncited_risky_sentences": [
+      "I deployed this at Bank-X on 10.20.30.40 and it was 10x faster."
+    ],
+    "experience_claims": [
+      "I deployed this at Bank-X on 10.20.30.40 and it was 10x faster."
+    ],
+    "confidentiality": [
+      {
+        "kind": "denylisted_term",
+        "match": "Bank-X",
+        "start": 19,
+        "end": 25
+      },
+      {
+        "kind": "private_ipv4",
+        "match": "10.20.30.40",
+        "start": 29,
+        "end": 40
+      }
+    ],
+    "originality": {
+      "max_overlap": 0.575,
+      "worst_source": "S1",
+      "longest_shared_run": 27,
+      "passed": false
+    },
+    "char_count": 217,
+    "passed": false
+  }
+}

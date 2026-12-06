@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss">
+  <channel>
+    <title>We Work Remotely: Back-End Programming Jobs</title>
+    <link>https://weworkremotely.com/categories/remote-back-end-programming-jobs.rss</link>
+    <description>We Work Remotely: Back-End Programming Jobs</description>
+    <language>en-US</language>
+    <ttl>60</ttl>
+    <item>
+      <title>Sezzle: Senior Payments Engineer — Acquiring &amp; Payment Processing</title>
+      <region>Anywhere in the World</region>
+      <country>🇲🇽 Mexico</country>
+      <state></state>
+      <skills></skills>
+      <category>Back-End Programming</category>
+      <type>Full-Time</type>
+      <description>
+
+&lt;p&gt;
+  &lt;strong&gt;Headquarters:&lt;/strong&gt; Mexico, Remote
+&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;The salary range for this role is $5,000 - $9,500 per month (Gross in USD)&amp;nbsp;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;About Sezzle:&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;With a mission to financially empower the next generation, Sezzle is revolutionizing the shopping experience beyond payments, blending cutting-edge tech with seamless, interest-free installment plans that make shopping smarter and more accessible. We’re not just transforming payments; we’re redefining how people discover, interact with, and purchase the things they love while driving real impact on merchant sales through increased conversions and higher order values. As we continue to shape the future of fintech and retail, we’re building an innovative, dynamic team passionate about creating more than just a transaction but a truly unique shopping journey. If you’re excited about pushing boundaries in tech and delivering a game-changing experience for consumers and merchants alike, come join us at Sezzle and help create the future of shopping!&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Compensation&lt;/strong&gt;:&lt;/p&gt;
+&lt;p&gt;For this senior development role, with 8+ years of experience, the compensation range is &lt;strong&gt;$5,000 - $9,500&amp;nbsp;&lt;/strong&gt;USD per month. This range acknowledges the extensive expertise, leadership capabilities, and significant contributions expected at this level, offering a competitive salary to reflect the value of advanced skills and experience.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;About the Role:&amp;nbsp;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;We're hiring a &lt;strong&gt;Senior Payments Engineer&lt;/strong&gt; to own and scale the systems at the heart of Sezzle's acquiring and payment-processing stack — the services that integrate with processors and gateways (Stripe, Adyen, Fiserv, Plaid, and more partners from the broader acquiring ecosystem), move funds, and keep transactions accurate, auditable, and resilient.&lt;/p&gt;
+&lt;p&gt;This is a backend-focused, high-ownership role. You'll partner closely with Product, Risk, Compliance, and Support, as well as other engineering teams, to deliver scalable solutions to hard problems in authorization, settlement, reconciliation, and disputes. You'll mentor teammates, unblock peers, and occasionally lead small project teams to delivery.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;What You'll Do:&amp;nbsp;&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Design and build backend services in Golang that integrate with payment processors, gateways, and card networks&lt;/li&gt;
+&lt;li&gt;Own critical money-movement flows end to end: authorization, capture, settlement, refunds, reconciliation, and chargeback/dispute handling&lt;/li&gt;
+&lt;li&gt;Build idempotent, fault-tolerant, auditable transaction processing within a distributed architecture (transactional outbox patterns; queues such as Kafka, SQS, or RabbitMQ)&lt;/li&gt;
+&lt;li&gt;Operate within PCI DSS scope — tokenization, network tokens, secure handling of payment data, and 3DS/SCA flows where applicable&lt;/li&gt;
+&lt;li&gt;Instrument and monitor payment health: authorization/decline rates, processor performance, latency, and settlement accuracy, driving continuous improvement&lt;/li&gt;
+&lt;li&gt;Use AI tooling (Claude and equivalent LLMs) as part of your daily workflow to accelerate design, coding, research, testing, and documentation — within Sezzle's security and data-handling policies&lt;/li&gt;
+&lt;li&gt;Mentor engineers and help raise the bar across the team&lt;/li&gt;
+&lt;li&gt;Demonstrated experience w
+</channel></rss>

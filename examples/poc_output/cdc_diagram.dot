@@ -1,0 +1,13 @@
+digraph G {
+  rankdir=LR; labelloc=t; label="CDC into MongoDB: make replays harmless";
+  node [shape=box style="rounded,filled" fontname="Inter"];
+  src [label="Source DB" shape=box fillcolor="#E8F1EC" color="#00684A"];
+  cdc [label="CDC" shape=box fillcolor="#F2F4F7" color="#344054"];
+  k [label="Kafka" shape=box fillcolor="#EEF0FF" color="#3D4DB7"];
+  sink [label="Sink" shape=box fillcolor="#F2F4F7" color="#344054"];
+  m [label="MongoDB" shape=cylinder fillcolor="#FFF4E5" color="#B26A00"];
+  src -> cdc [label="commit log"];
+  cdc -> k [label="change events"];
+  k -> sink [label="at-least-once"];
+  sink -> m [label="upsert by PK"];
+}

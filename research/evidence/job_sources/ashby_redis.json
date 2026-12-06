@@ -1,0 +1,69 @@
+{
+ "source": "https://api.ashbyhq.com/posting-api/job-board/redis?includeCompensation=true",
+ "accessed": "2026-12-06",
+ "http_status": 200,
+ "total_jobs": 28,
+ "note": "Trimmed public postings; descriptions truncated to 1500 chars",
+ "jobs": [
+  {
+   "id": "fab671aa-78b8-46d6-be7b-196ae7a5ad37",
+   "title": "Technical Support Engineer III",
+   "department": "Customer Org",
+   "team": "Technical Support Engineering",
+   "employmentType": "FullTime",
+   "location": "Israel",
+   "shouldDisplayCompensationOnJobPostings": false,
+   "secondaryLocations": [],
+   "publishedAt": "2026-11-02T06:02:28.638+00:00",
+   "isListed": true,
+   "isRemote": true,
+   "workplaceType": "Hybrid",
+   "address": {
+    "postalAddress": {
+     "addressRegion": "Tel-Aviv",
+     "addressCountry": "Israel",
+     "addressLocality": "Tel-Aviv"
+    }
+   },
+   "jobUrl": "https://jobs.ashbyhq.com/Redis/fab671aa-78b8-46d6-be7b-196ae7a5ad37",
+   "applyUrl": "https://jobs.ashbyhq.com/Redis/fab671aa-78b8-46d6-be7b-196ae7a5ad37/application",
+   "descriptionHtml": "<p style=\"min-height:1.5em\"><strong>Who we are</strong></p><p style=\"min-height:1.5em\">We're Redis. We built the product that runs the fast apps our world runs on. (If you checked the weather, used your credit card, or looked at your flight status online today, you’re welcome.) At Redis, you’ll work with the fastest, simplest technology in the business—whether you’re building it, telling its story, or selling it to our 10,000+ worldwide customers. We’re creating a faster world with simpler experiences. You in?</p><p style=\"min-height:1.5em\"><strong>Who We Are</strong></p><p style=\"min-height:1.5em\">We're Redis. We built the product that runs the fast apps our world runs on. (If you checked the weather, used your credit card, or looked at your flight status online today, you’re welcome.) At Redis, you’ll work with the fastest, simplest technology in the business—whether you’re building it, telling its story, or selling it to our 10,000+ worldwide customers. We’re creating a faster world with simpler experiences. You in?</p><p style=\"min-height:1.5em\"></p><p style=\"min-height:1.5em\"><strong>Why you’ll love this job</strong></p><p style=\"min-height:1.5em\">Come with us on our exciting journey as a valuable contributor to our Unicorn Pre-IPO Global Customer Technical Support Team at Redis.</p><p style=\"min-height:1.5em\">As a Technical Support Engineer, you will be responsible for helping customers by diagnosing and resolving complex technical issues in a high-contribution role wit...[truncated]",
+   "descriptionPlain": "Who we are\n\nWe're Redis. We built the product that runs the fast apps our world runs on. (If you checked the weather, used your credit card, or looked at your flight status online today, you’re welcome.) At Redis, you’ll work with the fastest, simplest technology in the business—whether you’re building it, telling its story, or selling it to our 10,000+ worldwide customers. We’re creating a faster world with simpler experiences. You in?\n\nWho We Are\n\nWe're Redis. We built the product that runs the fast apps our world runs on. (If you checked the weather, used your credit card, or looked at your flight status online today, you’re welcome.) At Redis, you’ll work with the fastest, simplest technology in the business—whether you’re building it, telling its story, or selling it to our 10,000+ worldwide customers. We’re creating a faster world with simpler experiences. You in?\n\n\n\nWhy you’ll love this job\n\nCome with us on our exciting journey as a valuable contributor to our Unicorn Pre-IPO Global Customer Technical Support Team at Redis.\n\nAs a Technical Support Engineer, you will be responsible for helping customers by diagnosing and resolving complex technical issues in a high-contribution role with exciting technical challenges, ongoing learning, and the excitement of helping name-brand customers as part of our fun, tight-knit team.\n\nIn this role, you will use and extend your existing technical depth and increase your technical breadth by addressing complex problems for the top co...[truncated]",
+   "compensation": {
+    "compensationTierSummary": null,
+    "scrapeableCompensationSalarySummary": null,
+    "compensationTiers": [],
+    "summaryComponents": []
+   }
+  },
+  {
+   "id": "1a295635-e352-4ae1-bbe1-ac922c62a587",
+   "title": "Sr. Solution Architect ",
+   "department": "Customer Org",
+   "team": "Solution Architect",
+   "employmentType": "FullTime",
+   "location": "United States",
+   "shouldDisplayCompensationOnJobPostings": false,
+   "secondaryLocations": [],
+   "publishedAt": "2026-10-27T00:01:23.210+00:00",
+   "isListed": true,
+   "isRemote": true,
+   "workplaceType": "Remote",
+   "address": {
+    "postalAddress": {
+     "addressCountry": "United States"
+    }
+   },
+   "jobUrl": "https://jobs.ashbyhq.com/Redis/1a295635-e352-4ae1-bbe1-ac922c62a587",
+   "applyUrl": "https://jobs.ashbyhq.com/Redis/1a295635-e352-4ae1-bbe1-ac922c62a587/application",
+   "descriptionHtml": "<p style=\"min-height:1.5em\"><strong>Who we are</strong></p><p style=\"min-height:1.5em\">We're Redis. We built the product that runs the fast apps our world runs on. (If you checked the weather, used your credit card, or looked at your flight status online today, you’re welcome.) At Redis, you’ll work with the fastest, simplest technology in the business—whether you’re building it, telling its story, or selling it to our 10,000+ worldwide customers. We’re creating a faster world with simpler experiences. You in?</p><p style=\"min-height:1.5em\">Who we are?</p><p style=\"min-height:1.5em\">A global company with a diverse and talented team. We dream, create, and succeed as one. Collaboration, open feedback, innovation, and growth aren’t just words here; they’re our DNA. We’re doers who value action over words and are committed to excellence, mutual support, and continuous learning. Redis offers more than a job; your voice matters here – join us and redefine what’s possible.</p><p style=\"min-height:1.5em\">Why Redis?</p><p style=\"min-height:1.5em\">It’s an opportunity to thrive with cutting-edge real-time technology, a robust go-to-market strategy, and a commitment to pushing boundaries. We are the driving force behind Open-Source Redis, the world’s most loved in-memory database, and Redis Enterprise serving over 10,000 customers worldwide, to reimagine how fast they can process, analyze, make predictions, and take action on the data they generate.</p><p style=\"min-height:1.5em\">Why wou...[truncated]",
+   "descriptionPlain": "Who we are\n\nWe're Redis. We built the product that runs the fast apps our world runs on. (If you checked the weather, used your credit card, or looked at your flight status online today, you’re welcome.) At Redis, you’ll work with the fastest, simplest technology in the business—whether you’re building it, telling its story, or selling it to our 10,000+ worldwide customers. We’re creating a faster world with simpler experiences. You in?\n\nWho we are?\n\nA global company with a diverse and talented team. We dream, create, and succeed as one. Collaboration, open feedback, innovation, and growth aren’t just words here; they’re our DNA. We’re doers who value action over words and are committed to excellence, mutual support, and continuous learning. Redis offers more than a job; your voice matters here – join us and redefine what’s possible.\n\nWhy Redis?\n\nIt’s an opportunity to thrive with cutting-edge real-time technology, a robust go-to-market strategy, and a commitment to pushing boundaries. We are the driving force behind Open-Source Redis, the world’s most loved in-memory database, and Redis Enterprise serving over 10,000 customers worldwide, to reimagine how fast they can process, analyze, make predictions, and take action on the data they generate.\n\nWhy would you love this job?\n\nAs a Solutions Architect, you will educate and collaborate with customers to create customized Redis powered solutions for their specific business and database needs, helping them increase business valu...[truncated]",
+   "compensation": {
+    "compensationTierSummary": null,
+    "scrapeableCompensationSalarySummary": null,
+    "compensationTiers": [],
+    "summaryComponents": []
+   }
+  }
+ ]
+}

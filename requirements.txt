@@ -1,0 +1,6 @@
+﻿# Runtime (Phase 0 PoC)
+python-docx>=1.1
+PyYAML>=6.0
+# Optional providers (install when enabling): anthropic
+# Dev
+pytest>=8.0

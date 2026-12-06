@@ -1,0 +1,750 @@
+{
+ "source": "https://boards-api.greenhouse.io/v1/boards/mongodb/jobs?content=true",
+ "accessed": "2026-12-06",
+ "http_status": 200,
+ "total_jobs": 432,
+ "note": "Trimmed public postings; descriptions truncated to 1500 chars",
+ "jobs": [
+  {
+   "absolute_url": "https://www.mongodb.com/careers/job/?gh_jid=8023912",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": true
+    }
+   ],
+   "internal_job_id": 3478575,
+   "location": {
+    "name": "Singapore"
+   },
+   "metadata": [
+    {
+     "id": 22194060,
+     "name": "Position ID",
+     "value": "10007861",
+     "value_type": "short_text"
+    },
+    {
+     "id": 24918,
+     "name": "Department ID",
+     "value": "D41809-Solutions Architecture, APAC",
+     "value_type": "single_select"
+    },
+    {
+     "id": 22194061,
+     "name": "Team",
+     "value": "T10393-Solutions Architecture, ASEAN",
+     "value_type": "single_select"
+    },
+    {
+     "id": 4914027,
+     "name": "Region",
+     "value": "APAC",
+     "value_type": "single_select"
+    },
+    {
+     "id": 4137836,
+     "name": "Working Model Eligibility",
+     "value": [
+      "2-Flexible"
+     ],
+     "value_type": "multi_select"
+    },
+    {
+     "id": 4914029,
+     "name": "Job Level",
+     "value": "Professional - IC",
+     "value_type": "single_select"
+    },
+    {
+     "id": 24109,
+     "name": "Employment Type",
+     "value": "Full-time",
+     "value_type": "single_select"
+    },
+    {
+     "id": 1073551,
+     "name": "Job Type",
+     "value": "Standard",
+     "value_type": "single_select"
+    },
+    {
+     "id": 988684,
+     "name": "JD Link",
+     "value": "https://docs.google.com/document/d/1PuUcw66O3jyaSavbwkgAEqarcFFmNTil-yGPIrayfAQ/edit?tab=t.0",
+     "value_type": "url"
+    },
+    {
+     "id": 5525802,
+     "name": "Baseline Budgeted Salary",
+     "value": null,
+     "value_type": "currency_range"
+    },
+    {
+     "id": 5525816,
+     "name": "Other Large Market Budgeted Salary",
+     "value": null,
+     "value_type": "currency_range"
+    },
+    {
+     "id": 13324394,
+     "name": "Job Post Range (United States)",
+     "value": {
+      "unit": "SGD",
+      "max_value": "0.0",
+      "min_value": "0.0"
+     },
+     "value_type": "currency_range"
+    },
+    {
+     "id": 40497768,
+     "name": "Job Post Range (Canada)",
+     "value": {
+      "unit": "SGD",
+      "max_value": "0.0",
+      "min_value": "0.0"
+     },
+     "value_type": "currency_range"
+    },
+    {
+     "id": 57694516,
+     "name": "Job Post Range (Poland)",
+     "value": null,
+     "value_type": "currency_range"
+    },
+    {
+     "id": 64002488,
+     "name": "Job Post Range (Italy)",
+     "value": null,
+     "value_type": "currency_range"
+    }
+   ],
+   "id": 8023912,
+   "updated_at": "2026-12-03T16:49:09-05:00",
+   "requisition_id": "2273478575",
+   "title": "Advisory Solutions Architect",
+   "company_name": "MongoDB",
+   "first_published": "2026-06-26T03:57:37-04:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;p&gt;We are looking for passionate technologists to join our Pre-Sales organization to ensure that our growth is grounded and guided by strong technical alignment with our platform and the needs of our customers.&lt;/p&gt;\n&lt;p&gt;MongoDB Pre-Sales Solution Architects are responsible for guiding our customers and users to design and build reliable, scalable systems using our data platform. Our team is made up of seasoned technical sales professionals, software architects, entrepreneurs, and developers who take direct responsibility for customer success, including the design of their software, deployment, and operations. You&#39;ll work closely with our sales executives, helping customers solve business problems by leveraging our solutions, playing a key role in winning deals and driving the business forward. You&#39;ll be a trusted advisor to a wide range of users from startups to the world&#39;s largest enterprise IT organizations.&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;We are looking to speak to candidates who are based in Singapore for our hybrid working model.&lt;/p&gt;\n&lt;h3&gt;As an ideal candidate, you will have:&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;Ideally, 12+ years of related experience in a customer facing role, minimum 7 years of pre-sales experience while navigating complex enterprise software sales cycles with multiple stakeholders&lt;/li&gt;\n&lt;li&gt;Minimum of 3 years experience with modern scripting languages (e.g. Python, Node.js, SQL) and/or popular programming lan...[truncated]",
+   "departments": [
+    {
+     "id": 243376,
+     "name": "Solutions Architecture, APAC",
+     "child_ids": [],
+     "parent_id": 336792
+    }
+   ],
+   "offices": [
+    {
+     "id": 67634,
+     "name": "Singapore",
+     "location": "Singapore, Central Singapore, Singapore",
+     "child_ids": [],
+     "parent_id": 23659
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": false,
+   "ai_opt_out_request_url": null
+  },
+  {
+   "absolute_url": "https://www.mongodb.com/careers/job/?gh_jid=8359903",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": true
+    }
+   ],
+   "internal_job_id": 3612838,
+   "location": {
+    "name": "San Francisco"
+   },
+   "metadata": [
+    {
+     "id": 22194060,
+     "name": "Position ID",
+     "value": "N/A",
+     "value_type": "short_text"
+    },
+    {
+     "id": 24918,
+     "name": "Department ID",
+     "value": "D41807-Solutions Consulting, Growth NA",
+     "value_type": "single_select"
+    },
+    {
+     "id": 22194061,
+     "name": "Team",
+     "value": "T10405-Solutions Consulting NORAM, West",
+     "value_type": "single_select"
+    },
+    {
+     "id": 4914027,
+     "name": "Region",
+     "value": "North America",
+     "value_type": "single_select"
+    },
+    {
+     "id": 4137836,
+     "name": "Working Model Eligibility",
+     "value": [
+      "2-Flexible"
+     ],
+     "value_type": "multi_select"
+    },
+    {
+     "id": 4914029,
+     "name": "Job Level",
+     "value": "IC - Professional",
+     "value_type": "single_select"
+    },
+    {
+     "id": 24109,
+     "name": "Employment Type",
+     "value": "Full-time",
+     "value_type": "single_select"
+    },
+    {
+     "id": 1073551,
+     "name": "Job Type",
+     "value": "Pipeline",
+     "value_type": "single_select"
+    },
+    {
+     "id": 988684,
+     "name": "JD Link",
+     "value": "https://docs.google.com/document/d/1TXguYYFbsE36lnmmEl-3oz2bJfdcOesYanAu67ZhXWM/edit?tab=t.2goopx81xq6b#heading=h.7n88jbnx60qw",
+     "value_type": "url"
+    },
+    {
+     "id": 5525802,
+     "name": "Baseline Budgeted Salary",
+     "value": null,
+     "value_type": "currency_range"
+    },
+    {
+     "id": 5525816,
+     "name": "Other Large Market Budgeted Salary",
+     "value": null,
+     "value_type": "currency_range"
+    },
+    {
+     "id": 13324394,
+     "name": "Job Post Range (United States)",
+     "value": {
+      "unit": "USD",
+      "max_value": "231000.0",
+      "min_value": "118000.0"
+     },
+     "value_type": "currency_range"
+    },
+    {
+     "id": 40497768,
+     "name": "Job Post Range (Canada)",
+     "value": {
+      "unit": null,
+      "max_value": "0.0",
+      "min_value": "0.0"
+     },
+     "value_type": "currency_range"
+    },
+    {
+     "id": 57694516,
+     "name": "Job Post Range (Poland)",
+     "value": null,
+     "value_type": "currency_range"
+    },
+    {
+     "id": 64002488,
+     "name": "Job Post Range (Italy)",
+     "value": null,
+     "value_type": "currency_range"
+    }
+   ],
+   "id": 8359903,
+   "updated_at": "2026-12-03T16:49:09-05:00",
+   "requisition_id": "427012",
+   "title": "Advisory Solutions Architect (Pre-Sales)",
+   "company_name": "MongoDB",
+   "first_published": "2026-11-06T15:59:31-05:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;p&gt;MongoDB is built for change, empowering our customers and our people to innovate at the speed of the market. We have redefined the data platform for the AI era, enabling builders to create, transform, and disrupt industries with software. MongoDB’s unified data platform, the most widely available, globally distributed data platform on the market, helps organizations modernize legacy workloads, embrace innovation, and unleash AI. Our cloud-native platform, MongoDB Atlas, is the only globally distributed, multi-cloud data platform and is available across AWS, Google Cloud, and Microsoft Azure.&lt;/p&gt;\n&lt;p&gt;With offices worldwide and over 67,000 customers, including AI-native startups and approximately 75% of the Fortune 100, relying on MongoDB for their most important applications, we’re powering the next era of software.&lt;/p&gt;\n&lt;p&gt;Our compass at MongoDB is our &lt;a href=&quot;https://www.mongodb.com/company&quot;&gt;Leadership Commitment,&lt;/a&gt; guiding how and why we make decisions, show up for each other, and win. It’s what makes us MongoDB.&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;We are looking for passionate technologists to join our Pre-Sales organization to ensure that our growth is grounded and guided by strong technical alignment with our platform and the needs of our customers.&lt;/p&gt;\n&lt;p&gt;MongoDB Pre-Sales Solution Architects are responsible for guiding our customers and users to design and build reliable, scalable systems using our data platf...[truncated]",
+   "departments": [
+    {
+     "id": 38871,
+     "name": "Solutions Architecture",
+     "child_ids": [],
+     "parent_id": 336792
+    }
+   ],
+   "offices": [
+    {
+     "id": 17687,
+     "name": "San Francisco ",
+     "location": "San Francisco, CA, United States",
+     "child_ids": [],
+     "parent_id": 23657
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": false,
+   "ai_opt_out_request_url": null
+  },
+  {
+   "absolute_url": "https://www.mongodb.com/careers/job/?gh_jid=8447084",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": true
+    }
+   ],
+   "internal_job_id": 3653164,
+   "location": {
+    "name": "Dublin, Ireland"
+   },
+   "metadata": [
+    {
+     "id": 22194060,
+     "name": "Position ID",
+     "value": "N/A",
+     "value_type": "short_text"
+    },
+    {
+     "id": 24918,
+     "name": "Department ID",
+     "value": "D41350-Sales Development",
+     "value_type": "single_select"
+    },
+    {
+     "id": 22194061,
+     "name": "Team",
+     "value": "T10467-Scaled Solutions Architecture EMEA",
+     "value_type": "single_select"
+    },
+    {
+     "id": 4914027,
+     "name": "Region",
+     "value": "EMEA",
+     "value_type": "single_select"
+    },
+    {
+     "id": 4137836,
+     "name": "Working Model Eligibility",
+     "value": [
+      "1-In Office",
+      "2-Flexible"
+     ],
+     "value_type": "multi_select"
+    },
+    {
+     "id": 4914029,
+     "name": "Job Level",
+     "value": "IC - Professional",
+     "value_type": "single_select"
+    },
+    {
+     "id": 24109,
+     "name": "Employment Type",
+     "value": "Full-time",
+     "value_type": "single_select"
+    },
+    {
+     "id": 1073551,
+     "name": "Job Type",
+     "value": "Pipeline",
+     "value_type": "single_select"
+    },
+    {
+     "id": 988684,
+     "name": "JD Link",
+     "value": "https://docs.google.com/document/d/1TXguYYFbsE36lnmmEl-3oz2bJfdcOesYanAu67ZhXWM/edit?tab=t.si3azmmfmuu8#heading=h.7n88jbnx60qw",
+     "value_type": "url"
+    },
+    {
+     "id": 5525802,
+     "name": "Baseline Budgeted Salary",
+     "value": null,
+     "value_type": "currency_range"
+    },
+    {
+     "id": 5525816,
+     "name": "Other Large Market Budgeted Salary",
+     "value": null,
+     "value_type": "currency_range"
+    },
+    {
+     "id": 13324394,
+     "name": "Job Post Range (United States)",
+     "value": {
+      "unit": "USD",
+      "max_value": "0.01",
+      "min_value": "0.01"
+     },
+     "value_type": "currency_range"
+    },
+    {
+     "id": 40497768,
+     "name": "Job Post Range (Canada)",
+     "value": {
+      "unit": null,
+      "max_value": "0.0",
+      "min_value": "0.0"
+     },
+     "value_type": "currency_range"
+    },
+    {
+     "id": 57694516,
+     "name": "Job Post Range (Poland)",
+     "value": null,
+     "value_type": "currency_range"
+    },
+    {
+     "id": 64002488,
+     "name": "Job Post Range (Italy)",
+     "value": null,
+     "value_type": "currency_range"
+    }
+   ],
+   "id": 8447084,
+   "updated_at": "2026-12-04T16:21:43-05:00",
+   "requisition_id": "427065",
+   "title": "Associate Solutions Architect",
+   "company_name": "MongoDB",
+   "first_published": "2026-12-04T13:38:38-05:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;p&gt;We are looking for passionate technologists to join our Pre-Sales organization to ensure that our growth is grounded and guided by strong technical alignment with our platform and the needs of our customers.&lt;/p&gt;\n&lt;p&gt;MongoDB Pre-Sales Solution Architects are responsible for guiding our customers and users to design and build reliable, scalable systems using our data platform. Our team is made up of seasoned technical sales professionals, software architects, entrepreneurs, and developers who take direct responsibility for customer success, including the design of their software, deployment, and operations. You&#39;ll work closely with our sales executives, helping customers solve business problems by leveraging our solutions, playing a key role in winning deals and driving the business forward. You&#39;ll be a trusted advisor to a wide range of users from startups to the world&#39;s largest enterprise IT organizations.&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;We are looking to speak to candidates who are based in Dublin for our hybrid working model.&lt;/p&gt;\n&lt;h3&gt;As an ideal candidate, you will have:&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;0–2 years of professional experience, including recent graduates, internships, co-ops, technical projects, or customer-facing work&lt;/li&gt;\n&lt;li&gt;Experience with modern scripting languages (e.g. Python, Node.js, SQL) and/or popular programming languages (e.g. C/C++, Java, C#) Experience implementing scalable and highly available ...[truncated]",
+   "departments": [
+    {
+     "id": 38865,
+     "name": "Sales Growth EMEA",
+     "child_ids": [],
+     "parent_id": 336792
+    }
+   ],
+   "offices": [
+    {
+     "id": 3962,
+     "name": "Dublin",
+     "location": "Dublin, Ireland",
+     "child_ids": [],
+     "parent_id": 23658
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": false,
+   "ai_opt_out_request_url": null
+  },
+  {
+   "absolute_url": "https://www.mongodb.com/careers/job/?gh_jid=8066684",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": true
+    }
+   ],
+   "internal_job_id": 3495376,
+   "location": {
+    "name": "Bengaluru"
+   },
+   "metadata": [
+    {
+     "id": 22194060,
+     "name": "Position ID",
+     "value": "10015362",
+     "value_type": "short_text"
+    },
+    {
+     "id": 24918,
+     "name": "Department ID",
+     "value": "D41803-Solutions Architecture, Partners",
+     "value_type": "single_select"
+    },
+    {
+     "id": 22194061,
+     "name": "Team",
+     "value": "T10410-Solutions Architecture, Partner Solutions",
+     "value_type": "single_select"
+    },
+    {
+     "id": 4914027,
+     "name": "Region",
+     "value": "APAC",
+     "value_type": "single_select"
+    },
+    {
+     "id": 4137836,
+     "name": "Working Model Eligibility",
+     "value": [
+      "2-Flexible"
+     ],
+     "value_type": "multi_select"
+    },
+    {
+     "id": 4914029,
+     "name": "Job Level",
+     "value": "People Manager",
+     "value_type": "single_select"
+    },
+    {
+     "id": 24109,
+     "name": "Employment Type",
+     "value": "Full-time",
+     "value_type": "single_select"
+    },
+    {
+     "id": 1073551,
+     "name": "Job Type",
+     "value": "Standard",
+     "value_type": "single_select"
+    },
+    {
+     "id": 988684,
+     "name": "JD Link",
+     "value": "https://docs.google.com/document/d/1rGUOLoHGltoJY5djKGw7rH5u0nJd5RJtq85qAQu0-GI/edit?usp=sharing",
+     "value_type": "url"
+    },
+    {
+     "id": 5525802,
+     "name": "Baseline Budgeted Salary",
+     "value": null,
+     "value_type": "currency_range"
+    },
+    {
+     "id": 5525816,
+     "name": "Other Large Market Budgeted Salary",
+     "value": null,
+     "value_type": "currency_range"
+    },
+    {
+     "id": 13324394,
+     "name": "Job Post Range (United States)",
+     "value": {
+      "unit": "INR",
+      "max_value": "0.0",
+      "min_value": "0.0"
+     },
+     "value_type": "currency_range"
+    },
+    {
+     "id": 40497768,
+     "name": "Job Post Range (Canada)",
+     "value": {
+      "unit": "INR",
+      "max_value": "0.0",
+      "min_value": "0.0"
+     },
+     "value_type": "currency_range"
+    },
+    {
+     "id": 57694516,
+     "name": "Job Post Range (Poland)",
+     "value": null,
+     "value_type": "currency_range"
+    },
+    {
+     "id": 64002488,
+     "name": "Job Post Range (Italy)",
+     "value": null,
+     "value_type": "currency_range"
+    }
+   ],
+   "id": 8066684,
+   "updated_at": "2026-12-03T16:49:09-05:00",
+   "requisition_id": "2273495376",
+   "title": "Director, Solutions Architecture",
+   "company_name": "MongoDB",
+   "first_published": "2026-07-16T06:01:18-04:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;p&gt;MongoDB is seeking a Director of Partner Solution Architects, APAC to lead a team of Partner Solutions Architects dedicated to building and strengthening relationships across our ISV, HyperScaler, and SI partner ecosystem. This role is focused on strategic partner management, ensuring MongoDB’s platform is aligned with our partners’ needs and driving mutual success. This position is ideal for a leader with strong strategic and business acumen, experience in partner ecosystems, and a passion for enabling collaboration and growth.&lt;/p&gt;\n&lt;p&gt;This role will be based remotely in Bengaluru.&lt;/p&gt;\n&lt;h3&gt;Role Responsibilities:&lt;/h3&gt;\n&lt;p&gt;&lt;em&gt;Leadership &amp;amp; Strategic Partnership Management:&lt;/em&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Guide a team of Partner Solution Architects, empowering them to develop and maintain impactful relationships within the partner ecosystem, fostering mutual growth and business success&lt;/li&gt;\n&lt;li&gt;Craft and implement strategic initiatives that support partner success with MongoDB’s platform, ensuring alignment between MongoDB’s goals and those of our partners&lt;/li&gt;\n&lt;li&gt;Work cross-functionally to establish business plans for MongoDB’s partner ecosystem, bringing in resources from product, engineering, and sales to maximize partner engagement and success&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;em&gt;Technical Enablement &amp;amp; Market Relevance:&lt;/em&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Enable pa...[truncated]",
+   "departments": [
+    {
+     "id": 243382,
+     "name": "Solutions Architecture, Partners",
+     "child_ids": [],
+     "parent_id": 336792
+    }
+   ],
+   "offices": [
+    {
+     "id": 26756,
+     "name": "Bengaluru",
+     "location": "Bengaluru, Karnataka, India",
+     "child_ids": [],
+     "parent_id": 23659
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": false,
+   "ai_opt_out_request_url": null
+  },
+  {
+   "absolute_url": "https://www.mongodb.com/careers/job/?gh_jid=7818635",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": true
+    }
+   ],
+   "internal_job_id": 3396229,
+   "location": {
+    "name": "Dublin"
+   },
+   "metadata": [
+    {
+     "id": 22194060,
+     "name": "Position ID",
+     "value": "10014132",
+     "value_type": "short_text"
+    },
+    {
+     "id": 24918,
+     "name": "Department ID",
+     "value": "D23050-Site Reliability Engineering",
+     "value_type": "single_select"
+    },
+    {
+     "id": 22194061,
+     "name": "Team",
+     "value": "274-Platform ENG",
+     "value_type": "single_select"
+    },
+    {
+     "id": 4914027,
+     "name": "Region",
+     "value": "EMEA",
+     "value_type": "single_select"
+    },
+    {
+     "id": 4137836,
+     "name": "Working Model Eligibility",
+     "value": [
+      "2-Flexible"
+     ],
+     "value_type": "multi_select"
+    },
+    {
+     "id": 4914029,
+     "name": "Job Level",
+     "value": "People Manager",
+     "value_type": "single_select"
+    },
+    {
+     "id": 24109,
+     "name": "Employment Type",
+     "value": "Full-time",
+     "value_type": "single_select"
+    },
+    {
+     "id": 1073551,
+     "name": "Job Type",
+     "value": "Standard",
+     "value_type": "single_select"
+    },
+    {
+     "id": 988684,
+     "name": "JD Link",
+     "value": "https://docs.google.com/document/d/1cEkSn2ASoqDlea7GqCKQCwVYKZ-0Lx6qY2xhYvy0IBk/edit?tab=t.0",
+     "value_type": "url"
+    },
+    {
+     "id": 5525802,
+     "name": "Baseline Budgeted Salary",
+     "value": null,
+     "value_type": "currency_range"
+    },
+    {
+     "id": 5525816,
+     "name": "Other Large Market Budgeted Salary",
+     "value": null,
+     "value_type": "currency_range"
+    },
+    {
+     "id": 13324394,
+     "name": "Job Post Range (United States)",
+     "value": {
+      "unit": "EUR",
+      "max_value": "0.0",
+      "min_value": "0.0"
+     },
+     "value_type": "currency_range"
+    },
+    {
+     "id": 40497768,
+     "name": "Job Post Range (Canada)",
+     "value": {
+      "unit": "EUR",
+      "max_value": "0.0",
+      "min_value": "0.0"
+     },
+     "value_type": "currency_range"
+    },
+    {
+     "id": 57694516,
+     "name": "Job Post Range (Poland)",
+     "value": null,
+     "value_type": "currency_range"
+    },
+    {
+     "id": 64002488,
+     "name": "Job Post Range (Italy)",
+     "value": null,
+     "value_type": "currency_range"
+    }
+   ],
+   "id": 7818635,
+   "updated_at": "2026-12-03T16:49:09-05:00",
+   "requisition_id": "1273396229",
+   "title": "Manager, Site Reliability Engineering - Storage Layer Service",
+   "company_name": "MongoDB",
+   "first_published": "2026-04-15T11:35:04-04:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;p&gt;MongoDB’s Storage Layer Services (SLS) team is re-architecting the MongoDB cloud storage layer and sits at the heart of our next-generation cloud storage architecture. This relatively new team is building performant, multi-tenant distributed storage services that both enhance today’s Atlas storage stack and enable more customer workloads to run more efficiently.&lt;/p&gt;\n&lt;p&gt;As the Site Reliability Engineering Manager for SLS, you will partner with the teams building these storage services to define SLOs, shape capacity plans, and ensure the reliability, durability, and operational safety of the storage layer that underpins Atlas. You’ll help grow and lead a small, senior team of SREs as founding members of this organization, playing a crucial role in executing on a multi-year roadmap for MongoDB’s cloud storage architecture.&lt;/p&gt;\n&lt;p&gt;We are looking to speak to candidates who are based in Dublin for our hybrid working model.&lt;/p&gt;\n&lt;h3&gt;Responsibilities&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;Build and lead a team of 6-8 engineers, fostering a positive culture, handling career growth and performance conversations, and proactively removing blockers&lt;/li&gt;\n&lt;li&gt;Define and drive a clear technical vision and comprehensive roadmap for our multi-tenant distributed storage systems, balancing long-term strategic infrastructure goals with immediate engineering needs&lt;/li&gt;\n&lt;li&gt;Contribute through hands-on technical work, such as leading archi...[truncated]",
+   "departments": [
+    {
+     "id": 85965,
+     "name": "Site Reliability Engineering",
+     "child_ids": [],
+     "parent_id": 371021
+    }
+   ],
+   "offices": [
+    {
+     "id": 3962,
+     "name": "Dublin",
+     "location": "Dublin, Ireland",
+     "child_ids": [],
+     "parent_id": 23658
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": false,
+   "ai_opt_out_request_url": null
+  }
+ ]
+}

@@ -1,0 +1,300 @@
+{
+ "source": "https://api.ashbyhq.com/posting-api/job-board/snowflake?includeCompensation=true",
+ "accessed": "2026-12-06",
+ "http_status": 200,
+ "total_jobs": 399,
+ "note": "Trimmed public postings; descriptions truncated to 1500 chars",
+ "jobs": [
+  {
+   "id": "db1375f0-ea5d-404a-b640-259f94dbc995",
+   "title": "Software Engineer - Database Engineering",
+   "department": "Engineering",
+   "team": "Engineering",
+   "employmentType": "FullTime",
+   "location": "US-CA-Menlo Park",
+   "shouldDisplayCompensationOnJobPostings": true,
+   "secondaryLocations": [
+    {
+     "location": "US-WA-Bellevue",
+     "address": {
+      "postalAddress": {
+       "addressRegion": "Washington",
+       "addressCountry": "United States",
+       "addressLocality": "Bellevue"
+      }
+     }
+    }
+   ],
+   "publishedAt": "2026-07-28T22:20:47.028+00:00",
+   "isListed": true,
+   "isRemote": null,
+   "workplaceType": null,
+   "address": {
+    "postalAddress": {
+     "addressRegion": "California",
+     "addressCountry": "United States",
+     "addressLocality": "Menlo Park"
+    }
+   },
+   "jobUrl": "https://jobs.ashbyhq.com/snowflake/db1375f0-ea5d-404a-b640-259f94dbc995",
+   "applyUrl": "https://jobs.ashbyhq.com/snowflake/db1375f0-ea5d-404a-b640-259f94dbc995/application",
+   "descriptionHtml": "<p style=\"min-height:1.5em\">At Snowflake, we are powering the era of the agentic enterprise. To usher in this new era, we seek AI-native thinkers across every function who are energized by the opportunity to reinvent how they work. You don’t just use tools; you possess an innate curiosity, treating AI as a high-trust collaborator that is core to how you solve problems and accelerate your impact. We look for low-ego individuals who thrive in dynamic and fast-moving environments and move with an experimental mindset — who rapidly test emerging capabilities to discover simpler, more powerful ways to deliver results. At Snowflake, your role isn't just to execute a function, but to help redefine the future of how work gets done.</p><p style=\"min-height:1.5em\">We’re hiring talented Software Engineers to join the Snowflake <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://snowflake.phenompro.com/us/en/database-engineering\"><u>Database Engineering</u></a> team! In this role you will work directly with our team to evolve our elastic, large scale, high-performance data processing system. We need smart engineers who can pick up and understand complex technical areas quickly – and who are enthusiastic about building new technologies!</p><p style=\"min-height:1.5em\"></p><p style=\"min-height:1.5em\"><strong>AS A SOFTWARE ENGINEER AT SNOWFLAKE, YOU WILL:</strong></p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\">Design, develop, and support a petabyte-scale clo...[truncated]",
+   "descriptionPlain": "At Snowflake, we are powering the era of the agentic enterprise. To usher in this new era, we seek AI-native thinkers across every function who are energized by the opportunity to reinvent how they work. You don’t just use tools; you possess an innate curiosity, treating AI as a high-trust collaborator that is core to how you solve problems and accelerate your impact. We look for low-ego individuals who thrive in dynamic and fast-moving environments and move with an experimental mindset — who rapidly test emerging capabilities to discover simpler, more powerful ways to deliver results. At Snowflake, your role isn't just to execute a function, but to help redefine the future of how work gets done.\n\nWe’re hiring talented Software Engineers to join the Snowflake Database Engineering https://snowflake.phenompro.com/us/en/database-engineering team! In this role you will work directly with our team to evolve our elastic, large scale, high-performance data processing system. We need smart engineers who can pick up and understand complex technical areas quickly – and who are enthusiastic about building new technologies!\n\n\n\nAS A SOFTWARE ENGINEER AT SNOWFLAKE, YOU WILL:\n\n - Design, develop, and support a petabyte-scale cloud database that is highly parallel and fault-tolerant.\n\n - Build high-quality and highly reliable software to meet the needs of some of the largest companies on the planet.\n\n - Analyze and understand performance and scalability bottlenecks in the system and solve th...[truncated]",
+   "compensation": {
+    "compensationTierSummary": "$160K – $230K",
+    "scrapeableCompensationSalarySummary": "$160K - $230K",
+    "compensationTiers": [
+     {
+      "id": "80293982-2833-4bc0-aad6-5872034a5be9",
+      "tierSummary": "$160K – $230K",
+      "title": null,
+      "additionalInformation": null,
+      "components": [
+       {
+        "id": "5aaad166-1a33-499a-9e7a-5033087a2a04",
+        "summary": "$160K – $230K",
+        "compensationType": "Salary",
+        "interval": "1 YEAR",
+        "currencyCode": "USD",
+        "minValue": 160000,
+        "maxValue": 230000
+       }
+      ]
+     }
+    ],
+    "summaryComponents": [
+     {
+      "compensationType": "Salary",
+      "interval": "1 YEAR",
+      "currencyCode": "USD",
+      "minValue": 160000,
+      "maxValue": 230000
+     }
+    ]
+   }
+  },
+  {
+   "id": "a04d9a72-3a76-4446-9241-afc721db39c3",
+   "title": "Senior Solution Engineer",
+   "department": "Solution Engineering",
+   "team": "Solution Engineering",
+   "employmentType": "FullTime",
+   "location": "IN-Bangalore-MSO",
+   "shouldDisplayCompensationOnJobPostings": false,
+   "secondaryLocations": [],
+   "publishedAt": "2026-10-27T12:56:15.941+00:00",
+   "isListed": true,
+   "isRemote": true,
+   "workplaceType": "Hybrid",
+   "address": {
+    "postalAddress": {
+     "addressRegion": "Karnātaka",
+     "addressCountry": "India",
+     "addressLocality": "Bengaluru"
+    }
+   },
+   "jobUrl": "https://jobs.ashbyhq.com/snowflake/a04d9a72-3a76-4446-9241-afc721db39c3",
+   "applyUrl": "https://jobs.ashbyhq.com/snowflake/a04d9a72-3a76-4446-9241-afc721db39c3/application",
+   "descriptionHtml": "<p style=\"min-height:1.5em\">At Snowflake, we are powering the era of the agentic enterprise. To usher in this new era, we seek AI-native thinkers across every function who are energized by the opportunity to reinvent how they work. You don’t just use tools; you possess an innate curiosity, treating AI as a high-trust collaborator that is core to how you solve problems and accelerate your impact. We look for low-ego individuals who thrive in dynamic and fast-moving environments and move with an experimental mindset — who rapidly test emerging capabilities to discover simpler, more powerful ways to deliver results. At Snowflake, your role isn't just to execute a function, but to help redefine the future of how work gets done.</p><h1><strong>Senior Solutions Engineer – Pre-Sales (Data Platform &amp; AI)</strong></h1><p style=\"min-height:1.5em\"><strong>Location:</strong> Bangalore, India | <strong>Workplace:</strong> Hybrid<br /><strong>Team:</strong> Solutions Engineering | <strong>Business Unit:</strong> Go-to-Market</p><p style=\"min-height:1.5em\">At Snowflake, we are powering the era of the agentic enterprise. To usher in this new era, we seek AI-native thinkers across every function who are energized by the opportunity to reinvent how they work. You don't just use tools; you possess an innate curiosity, treating AI as a high-trust collaborator that is core to how you solve problems and accelerate your impact. We look for low-ego individuals who thrive in dynamic and fast-movi...[truncated]",
+   "descriptionPlain": "At Snowflake, we are powering the era of the agentic enterprise. To usher in this new era, we seek AI-native thinkers across every function who are energized by the opportunity to reinvent how they work. You don’t just use tools; you possess an innate curiosity, treating AI as a high-trust collaborator that is core to how you solve problems and accelerate your impact. We look for low-ego individuals who thrive in dynamic and fast-moving environments and move with an experimental mindset — who rapidly test emerging capabilities to discover simpler, more powerful ways to deliver results. At Snowflake, your role isn't just to execute a function, but to help redefine the future of how work gets done.\n\n\nSENIOR SOLUTIONS ENGINEER – PRE-SALES (DATA PLATFORM & AI)\n\nLocation: Bangalore, India | Workplace: Hybrid\nTeam: Solutions Engineering | Business Unit: Go-to-Market\n\nAt Snowflake, we are powering the era of the agentic enterprise. To usher in this new era, we seek AI-native thinkers across every function who are energized by the opportunity to reinvent how they work. You don't just use tools; you possess an innate curiosity, treating AI as a high-trust collaborator that is core to how you solve problems and accelerate your impact. We look for low-ego individuals who thrive in dynamic and fast-moving environments and move with an experimental mindset, rapidly testing emerging capabilities to discover simpler, more powerful ways to deliver results. At Snowflake, your role isn't just ...[truncated]",
+   "compensation": {
+    "compensationTierSummary": null,
+    "scrapeableCompensationSalarySummary": null,
+    "compensationTiers": [],
+    "summaryComponents": []
+   }
+  },
+  {
+   "id": "9da775b9-2bdf-4ef2-a59a-ffc49381459d",
+   "title": "Senior Technical Support Engineer, Observe by Snowflake",
+   "department": "Global Support",
+   "team": "Global Support",
+   "employmentType": "FullTime",
+   "location": "Fins Only-AU-Sydney",
+   "shouldDisplayCompensationOnJobPostings": true,
+   "secondaryLocations": [],
+   "publishedAt": "2026-09-30T20:12:19.773+00:00",
+   "isListed": true,
+   "isRemote": false,
+   "workplaceType": "OnSite",
+   "address": {
+    "postalAddress": {
+     "addressRegion": "New South Wales",
+     "addressCountry": "Australia",
+     "addressLocality": "Barangaroo"
+    }
+   },
+   "jobUrl": "https://jobs.ashbyhq.com/snowflake/9da775b9-2bdf-4ef2-a59a-ffc49381459d",
+   "applyUrl": "https://jobs.ashbyhq.com/snowflake/9da775b9-2bdf-4ef2-a59a-ffc49381459d/application",
+   "descriptionHtml": "<p style=\"min-height:1.5em\">At Snowflake, we are powering the era of the agentic enterprise. To usher in this new era, we seek AI-native thinkers across every function who are energized by the opportunity to reinvent how they work. You don’t just use tools; you possess an innate curiosity, treating AI as a high-trust collaborator that is core to how you solve problems and accelerate your impact. We look for low-ego individuals who thrive in dynamic and fast-moving environments and move with an experimental mindset — who rapidly test emerging capabilities to discover simpler, more powerful ways to deliver results. At Snowflake, your role isn't just to execute a function, but to help redefine the future of how work gets done.</p><p style=\"min-height:1.5em\">Observe by Snowflake is an AI-powered observability platform built on the Snowflake AI Data Cloud and engineered for scale. We ingest and store logs, metrics, traces, and events on an open, scalable data lakehouse, using open formats like Apache Iceberg, at dramatically lower cost. A dynamic Context Graph and chat-based AI SRE provide rich context and automated workflows so teams can move from detection to root cause of production issue and resolution 10x faster.</p><p style=\"min-height:1.5em\">Leading engineering teams at companies like Capital One, Topgolf, and Dialpad rely on Observe to troubleshoot hundreds of terabytes of telemetry daily while maintaining reliability at enterprise scale. As part of Snowflake, Observe comb...[truncated]",
+   "descriptionPlain": "At Snowflake, we are powering the era of the agentic enterprise. To usher in this new era, we seek AI-native thinkers across every function who are energized by the opportunity to reinvent how they work. You don’t just use tools; you possess an innate curiosity, treating AI as a high-trust collaborator that is core to how you solve problems and accelerate your impact. We look for low-ego individuals who thrive in dynamic and fast-moving environments and move with an experimental mindset — who rapidly test emerging capabilities to discover simpler, more powerful ways to deliver results. At Snowflake, your role isn't just to execute a function, but to help redefine the future of how work gets done.\n\nObserve by Snowflake is an AI-powered observability platform built on the Snowflake AI Data Cloud and engineered for scale. We ingest and store logs, metrics, traces, and events on an open, scalable data lakehouse, using open formats like Apache Iceberg, at dramatically lower cost. A dynamic Context Graph and chat-based AI SRE provide rich context and automated workflows so teams can move from detection to root cause of production issue and resolution 10x faster.\n\nLeading engineering teams at companies like Capital One, Topgolf, and Dialpad rely on Observe to troubleshoot hundreds of terabytes of telemetry daily while maintaining reliability at enterprise scale. As part of Snowflake, Observe combines startup-style ownership and velocity with the global reach, operational excellence,...[truncated]",
+   "compensation": {
+    "compensationTierSummary": "A$117K – A$167.9K",
+    "scrapeableCompensationSalarySummary": "A$117K - A$167.9K",
+    "compensationTiers": [
+     {
+      "id": "6583b7fa-e3ea-49a0-bb69-952f71c794e3",
+      "tierSummary": "A$117K – A$167.9K",
+      "title": null,
+      "additionalInformation": null,
+      "components": [
+       {
+        "id": "1c47eb00-994a-4441-91a9-6f645c6ee7da",
+        "summary": "A$117K – A$167.9K",
+        "compensationType": "Salary",
+        "interval": "1 YEAR",
+        "currencyCode": "AUD",
+        "minValue": 117000,
+        "maxValue": 167900
+       }
+      ]
+     }
+    ],
+    "summaryComponents": [
+     {
+      "compensationType": "Salary",
+      "interval": "1 YEAR",
+      "currencyCode": "AUD",
+      "minValue": 117000,
+      "maxValue": 167900
+     }
+    ]
+   }
+  },
+  {
+   "id": "afaaccae-b713-4432-9c04-cc8b1be52d59",
+   "title": "Senior Solutions Engineer, Observe",
+   "department": "Solution Engineering",
+   "team": "Solution Engineering",
+   "employmentType": "FullTime",
+   "location": "US-IL-Remote",
+   "shouldDisplayCompensationOnJobPostings": true,
+   "secondaryLocations": [
+    {
+     "location": "Dallas, TX",
+     "address": {
+      "postalAddress": {
+       "addressRegion": "TX",
+       "addressCountry": "United States",
+       "addressLocality": "Dallas"
+      }
+     }
+    },
+    {
+     "location": "US-CO-Denver",
+     "address": {
+      "postalAddress": {
+       "addressRegion": "Colorado",
+       "addressCountry": "United States",
+       "addressLocality": "Denver"
+      }
+     }
+    }
+   ],
+   "publishedAt": "2026-08-25T19:08:25.438+00:00",
+   "isListed": true,
+   "isRemote": true,
+   "workplaceType": "Remote",
+   "address": {
+    "postalAddress": {
+     "addressRegion": "Illinois",
+     "addressCountry": "United States",
+     "addressLocality": "Remote"
+    }
+   },
+   "jobUrl": "https://jobs.ashbyhq.com/snowflake/afaaccae-b713-4432-9c04-cc8b1be52d59",
+   "applyUrl": "https://jobs.ashbyhq.com/snowflake/afaaccae-b713-4432-9c04-cc8b1be52d59/application",
+   "descriptionHtml": "<p style=\"min-height:1.5em\">At Snowflake, we are powering the era of the agentic enterprise. To usher in this new era, we seek AI-native thinkers across every function who are energized by the opportunity to reinvent how they work. You don’t just use tools; you possess an innate curiosity, treating AI as a high-trust collaborator that is core to how you solve problems and accelerate your impact. We look for low-ego individuals who thrive in dynamic and fast-moving environments and move with an experimental mindset — who rapidly test emerging capabilities to discover simpler, more powerful ways to deliver results. At Snowflake, your role isn't just to execute a function, but to help redefine the future of how work gets done.</p><p style=\"min-height:1.5em\"><strong>Observe by Snowflake</strong> is a high-growth SaaS observability platform built on the Snowflake AI Data Cloud, enabling businesses to troubleshoot modern distributed applications 10x faster. Now, as a core part of Snowflake, we’ve reached a major milestone in the evolution of the Snowflake platform. By bringing AI-powered observability directly into the Snowflake ecosystem, we’ve created the first truly unified platform for telemetry and business data.</p><p style=\"min-height:1.5em\"><br />As a Senior Solutions Engineer for Observe, you will play a critical, highly-visible, role within our organization, serving as the primary technical resource for our Sales team. You will be responsible for driving the technical clo...[truncated]",
+   "descriptionPlain": "At Snowflake, we are powering the era of the agentic enterprise. To usher in this new era, we seek AI-native thinkers across every function who are energized by the opportunity to reinvent how they work. You don’t just use tools; you possess an innate curiosity, treating AI as a high-trust collaborator that is core to how you solve problems and accelerate your impact. We look for low-ego individuals who thrive in dynamic and fast-moving environments and move with an experimental mindset — who rapidly test emerging capabilities to discover simpler, more powerful ways to deliver results. At Snowflake, your role isn't just to execute a function, but to help redefine the future of how work gets done.\n\nObserve by Snowflake is a high-growth SaaS observability platform built on the Snowflake AI Data Cloud, enabling businesses to troubleshoot modern distributed applications 10x faster. Now, as a core part of Snowflake, we’ve reached a major milestone in the evolution of the Snowflake platform. By bringing AI-powered observability directly into the Snowflake ecosystem, we’ve created the first truly unified platform for telemetry and business data.\n\n\nAs a Senior Solutions Engineer for Observe, you will play a critical, highly-visible, role within our organization, serving as the primary technical resource for our Sales team. You will be responsible for driving the technical closure of sales opportunities by demonstrating the value of Observe to prospective customers. This role requires...[truncated]",
+   "compensation": {
+    "compensationTierSummary": "$165,000 – $216,562",
+    "scrapeableCompensationSalarySummary": "$165,000 - $216,562",
+    "compensationTiers": [
+     {
+      "id": "f01674d5-311c-4547-b6d5-3b93d0ab6c67",
+      "tierSummary": "$165,000 – $216,562",
+      "title": null,
+      "additionalInformation": null,
+      "components": [
+       {
+        "id": "1da35cf3-400b-4814-a603-d9514e64b2ae",
+        "summary": "$165,000 – $216,562",
+        "compensationType": "Salary",
+        "interval": "1 YEAR",
+        "currencyCode": "USD",
+        "minValue": 165000,
+        "maxValue": 216562
+       }
+      ]
+     }
+    ],
+    "summaryComponents": [
+     {
+      "compensationType": "Salary",
+      "interval": "1 YEAR",
+      "currencyCode": "USD",
+      "minValue": 165000,
+      "maxValue": 216562
+     }
+    ]
+   }
+  },
+  {
+   "id": "7f5eac56-c65b-4495-b8b4-bcacc7b2372d",
+   "title": "Senior Technical Support Engineer, Observe by Snowflake",
+   "department": "Global Support",
+   "team": "Global Support",
+   "employmentType": "FullTime",
+   "location": "US-CA-Menlo Park",
+   "shouldDisplayCompensationOnJobPostings": true,
+   "secondaryLocations": [],
+   "publishedAt": "2026-04-23T18:29:21.350+00:00",
+   "isListed": true,
+   "isRemote": null,
+   "workplaceType": null,
+   "address": {
+    "postalAddress": {
+     "addressRegion": "California",
+     "addressCountry": "United States",
+     "addressLocality": "Menlo Park"
+    }
+   },
+   "jobUrl": "https://jobs.ashbyhq.com/snowflake/7f5eac56-c65b-4495-b8b4-bcacc7b2372d",
+   "applyUrl": "https://jobs.ashbyhq.com/snowflake/7f5eac56-c65b-4495-b8b4-bcacc7b2372d/application",
+   "descriptionHtml": "<p style=\"min-height:1.5em\">At Snowflake, we are powering the era of the agentic enterprise. To usher in this new era, we seek AI-native thinkers across every function who are energized by the opportunity to reinvent how they work. You don’t just use tools; you possess an innate curiosity, treating AI as a high-trust collaborator that is core to how you solve problems and accelerate your impact. We look for low-ego individuals who thrive in dynamic and fast-moving environments and move with an experimental mindset — who rapidly test emerging capabilities to discover simpler, more powerful ways to deliver results. At Snowflake, your role isn't just to execute a function, but to help redefine the future of how work gets done.</p><p style=\"min-height:1.5em\">Observe by Snowflake is an AI-powered observability platform built on the Snowflake AI Data Cloud and engineered for scale. We ingest and store logs, metrics, traces, and events on an open, scalable data lakehouse, using open formats like Apache Iceberg, at dramatically lower cost. A dynamic Context Graph and chat-based AI SRE provide rich context and automated workflows so teams can move from detection to root cause and resolution 10x faster. <br /><br />Leading engineering teams at companies like Capital One, Topgolf, and Dialpad rely on Observe to troubleshoot hundreds of terabytes of telemetry daily while maintaining reliability at enterprise scale. As part of Snowflake, Observe combines startup-style ownership and veloci...[truncated]",
+   "descriptionPlain": "At Snowflake, we are powering the era of the agentic enterprise. To usher in this new era, we seek AI-native thinkers across every function who are energized by the opportunity to reinvent how they work. You don’t just use tools; you possess an innate curiosity, treating AI as a high-trust collaborator that is core to how you solve problems and accelerate your impact. We look for low-ego individuals who thrive in dynamic and fast-moving environments and move with an experimental mindset — who rapidly test emerging capabilities to discover simpler, more powerful ways to deliver results. At Snowflake, your role isn't just to execute a function, but to help redefine the future of how work gets done.\n\nObserve by Snowflake is an AI-powered observability platform built on the Snowflake AI Data Cloud and engineered for scale. We ingest and store logs, metrics, traces, and events on an open, scalable data lakehouse, using open formats like Apache Iceberg, at dramatically lower cost. A dynamic Context Graph and chat-based AI SRE provide rich context and automated workflows so teams can move from detection to root cause and resolution 10x faster. \n\nLeading engineering teams at companies like Capital One, Topgolf, and Dialpad rely on Observe to troubleshoot hundreds of terabytes of telemetry daily while maintaining reliability at enterprise scale. As part of Snowflake, Observe combines startup-style ownership and velocity with the global reach, operational excellence, and ecosystem of o...[truncated]",
+   "compensation": {
+    "compensationTierSummary": "$136K – $178.5K",
+    "scrapeableCompensationSalarySummary": "$136K - $178.5K",
+    "compensationTiers": [
+     {
+      "id": "4529d07a-1304-4acb-99a9-fb031aca4be7",
+      "tierSummary": "$136K – $178.5K",
+      "title": null,
+      "additionalInformation": null,
+      "components": [
+       {
+        "id": "26d7feb7-2f5f-4280-b050-67687c709bab",
+        "summary": "$136K – $178.5K",
+        "compensationType": "Salary",
+        "interval": "1 YEAR",
+        "currencyCode": "USD",
+        "minValue": 136000,
+        "maxValue": 178500
+       }
+      ]
+     }
+    ],
+    "summaryComponents": [
+     {
+      "compensationType": "Salary",
+      "interval": "1 YEAR",
+      "currencyCode": "USD",
+      "minValue": 136000,
+      "maxValue": 178500
+     }
+    ]
+   }
+  }
+ ]
+}

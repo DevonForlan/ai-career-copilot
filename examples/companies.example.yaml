@@ -1,0 +1,86 @@
+# Target company watchlist (example / starter)
+# Generated 2026-12-06 from real probes; see research/benchmarks/job_source_probe.md
+#
+# status:
+#   verified   = HTTP 200 and jobs > 0 on 2026-12-06 for this exact ats + token
+#   unverified = token guessed, not found, or board exists with 0 jobs. Fix by hand before enabling.
+# name_check: true = board name (Greenhouse /v1/boards/{token}) or descriptions (Ashby) confirmed the company.
+# jobs_2026_12_06 = total open postings observed on that date (all roles, all locations). Informational only.
+#
+# IMPORTANT: visa sponsorship / relocation is NOT recorded here. It's evaluated per job posting
+# (4-state classifier) plus legal sponsor registers. It's never assumed at company level.
+
+defaults:
+  fetch_interval_hours: 24
+  user_agent: "personal-job-research/0.1"
+
+companies:
+  # --- Database / data infrastructure (closest fit: MongoDB DBA, Data Engineer, TSE, SA) ---
+  - {name: MongoDB, category: database, ats: greenhouse, token: mongodb, status: verified, name_check: true, jobs_2026_12_06: 432}
+  - {name: Couchbase, category: database, ats: greenhouse, token: couchbaseinc, status: verified, name_check: true, jobs_2026_12_06: 17}
+  - {name: Redis, category: database, ats: ashby, token: redis, status: verified, name_check: true, jobs_2026_12_06: 28}
+  - {name: Cockroach Labs, category: database, ats: greenhouse, token: cockroachlabs, status: verified, name_check: true, jobs_2026_12_06: 7}
+  - {name: PlanetScale, category: database, ats: greenhouse, token: planetscale, status: verified, name_check: true, jobs_2026_12_06: 6}
+  - {name: Yugabyte, category: database, ats: greenhouse, token: yugabyte, status: verified, name_check: true, jobs_2026_12_06: 19}
+  - {name: SingleStore, category: database, ats: greenhouse, token: singlestore, status: verified, name_check: true, jobs_2026_12_06: 39}
+  - {name: ClickHouse, category: database, ats: ashby, token: clickhouse, status: verified, name_check: false, jobs_2026_12_06: 215}
+  - {name: Supabase, category: database, ats: ashby, token: supabase, status: verified, name_check: true, jobs_2026_12_06: 83}
+  - {name: Neon, category: database, ats: ashby, token: neon, status: verified, name_check: true, jobs_2026_12_06: 1}
+  - {name: Elastic, category: search/database, ats: greenhouse, token: elastic, status: verified, name_check: false, jobs_2026_12_06: 366}
+  - {name: Snowflake, category: data-platform, ats: ashby, token: snowflake, status: verified, name_check: false, jobs_2026_12_06: 399}
+  - {name: Databricks, category: data-platform, ats: greenhouse, token: databricks, status: verified, name_check: false, jobs_2026_12_06: 846}
+  - {name: Starburst, category: data-platform, ats: greenhouse, token: starburst, status: verified, name_check: true, jobs_2026_12_06: 34}
+  - {name: Fivetran, category: data-integration, ats: greenhouse, token: fivetran, status: verified, name_check: false, jobs_2026_12_06: 186}
+  - {name: Airbyte, category: data-integration, ats: ashby, token: airbyte, status: verified, name_check: true, jobs_2026_12_06: 11}
+  - {name: Redpanda, category: streaming, ats: ashby, token: redpanda-data, status: verified, name_check: true, jobs_2026_12_06: 18}
+  - {name: Temporal, category: infrastructure, ats: ashby, token: temporal, status: verified, name_check: true, jobs_2026_12_06: 96}
+
+  # --- AI / vector DB (GenAI/RAG fit) ---
+  - {name: Pinecone, category: vector-db, ats: ashby, token: pinecone, status: verified, name_check: true, jobs_2026_12_06: 9}
+  - {name: Weaviate, category: vector-db, ats: ashby, token: weaviate, status: verified, name_check: true, jobs_2026_12_06: 2}
+  - {name: Zilliz, category: vector-db, ats: ashby, token: zilliz, status: verified, name_check: true, jobs_2026_12_06: 12}
+  - {name: Anthropic, category: ai, ats: greenhouse, token: anthropic, status: verified, name_check: false, jobs_2026_12_06: 667}
+  - {name: OpenAI, category: ai, ats: ashby, token: openai, status: verified, name_check: false, jobs_2026_12_06: 884}
+  - {name: Cohere, category: ai, ats: ashby, token: cohere, status: verified, name_check: true, jobs_2026_12_06: 113}
+  - {name: DeepL, category: ai, ats: ashby, token: deepl, status: verified, name_check: true, jobs_2026_12_06: 9}
+  - {name: Hugging Face, category: ai, ats: workable, token: huggingface, status: verified, name_check: true, jobs_2026_12_06: 9}
+
+  # --- Observability / devtools / cloud infra (TSE, SA, CSE, TAM roles) ---
+  - {name: Datadog, category: observability, ats: greenhouse, token: datadog, status: verified, name_check: false, jobs_2026_12_06: 392}
+  - {name: Grafana Labs, category: observability, ats: greenhouse, token: grafanalabs, status: verified, name_check: false, jobs_2026_12_06: 137}
+  - {name: Sentry, category: observability, ats: ashby, token: sentry, status: verified, name_check: true, jobs_2026_12_06: 39}
+  - {name: GitLab, category: devtools, ats: greenhouse, token: gitlab, status: verified, name_check: false, jobs_2026_12_06: 231}
+  - {name: Kong, category: api-infra, ats: ashby, token: kong, status: verified, name_check: true, jobs_2026_12_06: 120}
+  - {name: Cloudflare, category: cloud-infra, ats: greenhouse, token: cloudflare, status: verified, name_check: false, jobs_2026_12_06: 539}
+  - {name: Vercel, category: cloud-infra, ats: greenhouse, token: vercel, status: verified, name_check: true, jobs_2026_12_06: 81}
+  - {name: Netlify, category: cloud-infra, ats: greenhouse, token: netlify, status: verified, name_check: true, jobs_2026_12_06: 5}
+  - {name: Canonical, category: linux, ats: greenhouse, token: canonical, status: verified, name_check: true, jobs_2026_12_06: 318}
+  - {name: Algolia, category: search, ats: greenhouse, token: algolia, status: verified, name_check: true, jobs_2026_12_06: 26}
+  - {name: Contentful, category: saas, ats: greenhouse, token: contentful, status: verified, name_check: false, jobs_2026_12_06: 48}
+  - {name: Okta, category: security, ats: greenhouse, token: okta, status: verified, name_check: false, jobs_2026_12_06: 358}
+  - {name: Twilio, category: saas, ats: greenhouse, token: twilio, status: verified, name_check: false, jobs_2026_12_06: 103}
+  - {name: Dropbox, category: saas, ats: greenhouse, token: dropbox, status: verified, name_check: false, jobs_2026_12_06: 78}
+  - {name: Airtable, category: saas, ats: greenhouse, token: airtable, status: verified, name_check: true, jobs_2026_12_06: 9}
+  - {name: Miro, category: saas, ats: greenhouse, token: realtimeboardglobal, status: verified, name_check: false, jobs_2026_12_06: 13}
+
+  # --- Fintech / large tech with EU/UK/US offices ---
+  - {name: Stripe, category: fintech, ats: greenhouse, token: stripe, status: verified, name_check: false, jobs_2026_12_06: 750}
+  - {name: Adyen, category: fintech, ats: greenhouse, token: adyen, status: verified, name_check: false, jobs_2026_12_06: 247}
+  - {name: Coinbase, category: fintech, ats: greenhouse, token: coinbase, status: verified, name_check: false, jobs_2026_12_06: 259}
+  - {name: N26, category: fintech, ats: greenhouse, token: n26, status: verified, name_check: true, jobs_2026_12_06: 27}
+  - {name: Celonis, category: data/saas, ats: greenhouse, token: celonis, status: verified, name_check: false, jobs_2026_12_06: 234}
+  - {name: Palantir, category: data-platform, ats: lever, token: palantir, status: verified, name_check: false, jobs_2026_12_06: 302}
+  - {name: Spotify, category: tech, ats: lever, token: spotify, status: verified, name_check: false, jobs_2026_12_06: 110}
+
+  # --- Unverified: find the correct ATS/token by hand (check the company careers page "Apply" link host) ---
+  - {name: Confluent, category: streaming, ats: unknown, token: null, status: unverified, note: "Ashby board 'confluent' exists but returned 0 jobs; GH/Lever 404"}
+  - {name: Mercari, category: tech-japan, ats: unknown, token: null, status: unverified, note: "Greenhouse board 'mercari' exists (name Mercari) but 0 jobs; Lever 404"}
+  - {name: Aiven, category: database, ats: unknown, token: null, status: unverified, note: "GH/Lever/Ashby guesses 404"}
+  - {name: dbt Labs, category: data, ats: unknown, token: null, status: unverified, note: "GH dbtlabsinc/dbtlabs 404, Ashby 404"}
+  - {name: Qdrant, category: vector-db, ats: unknown, token: null, status: unverified}
+  - {name: Mistral AI, category: ai, ats: unknown, token: null, status: unverified}
+  - {name: Grab, category: tech-singapore, ats: unknown, token: null, status: unverified, note: "possibly Workday (not probed by policy)"}
+  - {name: Atlassian, category: devtools, ats: unknown, token: null, status: unverified}
+  - {name: Canva, category: saas-australia, ats: unknown, token: null, status: unverified}
+  - {name: Shopify, category: tech-canada, ats: unknown, token: null, status: unverified}
+  - {name: Wise, category: fintech-uk, ats: unknown, token: null, status: unverified, note: "Greenhouse 'wise' is a different company (Wise Worksite Field Sales); do not use"}

@@ -1,0 +1,116 @@
+{
+ "source": "https://jobicy.com/api/v2/remote-jobs?count=5&tag=data%20engineer",
+ "accessed": "2026-12-06",
+ "http_status": 200,
+ "total": 5,
+ "top_level_meta": {
+  "apiVersion": "2.4.1",
+  "documentationUrl": "https://jobi.cy/apidocs",
+  "unifiedEndpoint": "https://jobicy.com/api/jobs",
+  "migrationNotice": "You are using a legacy API endpoint. We recommend migrating to our new unified Jobs API endpoint at https://jobicy.com/api/jobs. Please update your integration accordingly.",
+  "friendlyNotice": "Thanks for using Jobicy API! Please ensure Jobicy is clearly credited with a direct link to the source, and all application buttons redirect to the original job URL provided in this feed. That’s all! You might be building something amazing, we wish you the best of luck!",
+  "jobCount": 5,
+  "lastUpdate": "2026-12-06T05:34:22+00:00",
+  "nextCursor": "AwAAAABrFSxnAAAAAGsU49kAAAAAAAKO-1yfMXrlb6E3tzRgFCtzQ59SSauqC9YBBfrSJMsEfdvbUS0qbUiyo3BtKQeybEEhoie3PjUo2MXcHocuHmxqGMg",
+  "hasMore": true,
+  "appliedFilters": {
+   "count": 5,
+   "tag": "data engineer"
+  },
+  "statusCode": 200,
+  "success": true
+ },
+ "jobs": [
+  {
+   "id": 167684,
+   "url": "https://jobicy.com/jobs/167684-security-analyst-governance-risk-and-compliance",
+   "jobSlug": "167684-security-analyst-governance-risk-and-compliance",
+   "jobTitle": "Security Analyst - Governance, Risk, and Compliance",
+   "companySlug": "launchdarkly",
+   "companyName": "LaunchDarkly",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2025/06/115b7a27-221.jpg",
+   "jobIndustry": [
+    "Cybersecurity"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobTypeSlugs": [
+    "full-time"
+   ],
+   "jobLevelSlugs": [
+    "director"
+   ],
+   "jobGeo": "USA",
+   "jobLevel": "Director",
+   "jobExcerpt": "About the Job: LaunchDarkly's Governance, Risk, and Compliance team is hiring a Security Analyst III to facilitate the definition, implementation, and operation of security and privacy programs at LaunchDarkly. LaunchDarkly is critical infrastructure. Our security team keeps it safe for the global systems that depend on us and the GRC team demonstrates that to earn&hellip;",
+   "jobDescription": "<h3><strong>About the Job:</strong></h3>\n<p><a href=\"https://jobicy.com/company/launchdarkly\" target=\"_blank\" rel=\"noopener\">LaunchDarkly</a>'s Governance, Risk, and Compliance team is hiring a Security Analyst III to facilitate the definition, implementation, and operation of security and privacy programs at LaunchDarkly.</p>\n<p>LaunchDarkly is critical infrastructure. Our security team keeps it safe for the global systems that depend on us and the GRC team demonstrates that to earn the trust of our customers. As a member of the team, you'll drive initiatives to assess and reduce security risks to the company, advise stakeholders, and maintain compliance with the frameworks that we adhere to including ISO 27001, SOC 2 Type II, and FedRAMP.</p>\n<p>You'll report to the Director of Security and partner closely with stakeholders in Legal, Revenue, and other members of our security team. We expect you to bring a sharp point of view on where AI can take work off the team's plate and make our coverage deeper.</p>\n<h3>Responsibilities:</h3>\n<ul>\n<li>\n<p>Collaborate with stakeholders to design and operate security controls that comprise the LaunchDarkly GRC program</p>\n</li>\n<li>\n<p>Use technology to automate compliance activities like gathering evidence and verifying controls</p>\n</li>\n<li>\n<p>Operationalize the health and maturity of the program by tracking metrics based on quantitative and qualitative data</p>\n</li>\n<li>\n<p>Drive progress towards results for GRC-related continuous...[truncated]",
+   "pubDate": "2026-12-06T05:34:22+00:00",
+   "expiryDate": "2027-01-05T23:59:59+00:00",
+   "salaryMin": 137600,
+   "salaryMax": 210210,
+   "salaryCurrency": "USD",
+   "salaryPeriod": "yearly"
+  },
+  {
+   "id": 167681,
+   "url": "https://jobicy.com/jobs/167681-sales-commissions-analyst-2",
+   "jobSlug": "167681-sales-commissions-analyst-2",
+   "jobTitle": "Sales Commissions Analyst",
+   "companySlug": "launchdarkly",
+   "companyName": "LaunchDarkly",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2025/06/115b7a27-221.jpg",
+   "jobIndustry": [
+    "Finance & Accounting"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobTypeSlugs": [
+    "full-time"
+   ],
+   "jobLevelSlugs": [],
+   "jobGeo": "USA",
+   "jobLevel": "Any",
+   "jobExcerpt": "About the Job: LaunchDarkly is seeking a Commissions Analyst to help administer accurate, timely commission programs for the Revenue organization. The role will validate commission calculations, maintain commission and quota data in commissions tool, support accrual and payroll submissions, and respond to employee and leader inquiries. Working with Sales and Customer Success leaders, Revenue Operations,&hellip;",
+   "jobDescription": "<h3><strong>About the Job:</strong></h3>\n<p><a href=\"https://jobicy.com/company/launchdarkly\" target=\"_blank\" rel=\"noopener\">LaunchDarkly</a> is seeking a Commissions Analyst to help administer accurate, timely commission programs for the Revenue organization. The role will validate commission calculations, maintain commission and quota data in commissions tool, support accrual and payroll submissions, and respond to employee and leader inquiries.</p>\n<p>Working with Sales and Customer Success leaders, Revenue Operations, Finance, and Payroll, this analyst will investigate discrepancies, support quota and plan administration, and deliver ad hoc reporting. We’re looking for someone with commission experience, strong spreadsheet skills, curiosity, and attention to detail who will improve how work gets done—automating manual processes and thoughtfully using approved internal AI tools while maintaining appropriate review and controls.</p>\n<h3>Responsibilities:</h3>\n<ul>\n<li>\n<p>Validate monthly commission calculations against plan terms and source data; build spreadsheet checks and reconcile discrepancies with commissions tool</p>\n</li>\n<li>\n<p>Prepare commission accruals for Finance and commission payment submissions for Payroll according to local Payroll schedules, with accurate supporting analysis and reconciliations</p>\n</li>\n<li>\n<p>Support the build and implementation of commission plans in the commission tool; administer employee records and plan inputs</p>\n</li>\n<li>\n<p>C...[truncated]",
+   "pubDate": "2026-12-06T05:34:14+00:00",
+   "expiryDate": "2027-01-05T23:59:59+00:00",
+   "salaryMin": 97900,
+   "salaryMax": 149600,
+   "salaryCurrency": "USD",
+   "salaryPeriod": "yearly"
+  },
+  {
+   "id": 167679,
+   "url": "https://jobicy.com/jobs/167679-research-engineer-clinical-simulation-agent-evals",
+   "jobSlug": "167679-research-engineer-clinical-simulation-agent-evals",
+   "jobTitle": "Research Engineer: Clinical Simulation & Agent Evals",
+   "companySlug": "league",
+   "companyName": "League",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2021/09/1252bb2582abaece8d30e08e4a386bd2.png",
+   "jobIndustry": [
+    "Software Engineering"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobTypeSlugs": [
+    "full-time"
+   ],
+   "jobLevelSlugs": [
+    "director"
+   ],
+   "jobGeo": "Canada,  USA",
+   "jobLevel": "Director",
+   "jobExcerpt": "About League League is one of the fastest-growing technology companies in Canada and the leading healthcare experience platform. Getting healthcare is often the easy part — finishing it is where things fall apart: people book the appointment and skip the follow-up, fill the prescription and stop taking it, get the referral and never make the&hellip;",
+   "jobDescription": "<p><strong>About <a href=\"https://jobicy.com/company/league\" target=\"_blank\" rel=\"noopener\">League</a></strong></p>\n<p>League is one of the fastest-growing technology companies in Canada and the leading healthcare experience platform. Getting healthcare is often the easy part — finishing it is where things fall apart: people book the appointment and skip the follow-up, fill the prescription and stop taking it, get the referral and never make the call. That gap costs health plans and health systems money, and it costs people their health. League closes that gap — identifying what each person needs to do next, clearing what’s in their way, and getting it done, for the 70 million+ people whose care already runs through our platform. Health plans and health systems trust us to do this at scale. Organizations like Manulife, SCAN, Geisinger, and Medibank on the payer side, and Baptist and Shoppers Drug Mart on the provider side. </p>\n<p><strong>Position Summary</strong></p>\n<p>A member misses a check-in. A device reading arrives late. A caregiver handoff stalls. Can an AI care agent keep track of what matters and help the member take the next appropriate step?</p>\n<p>League Labs builds the models, benchmarks, and research tools behind Forge, League's healthcare AI platform. You'll build simulated clinical environments that let us study how agents behave across weeks of care. You'll design the benchmark, build the environment and scoring tools, and use the results to improve the age...[truncated]",
+   "pubDate": "2026-12-06T05:34:09+00:00",
+   "expiryDate": "2027-01-05T23:59:59+00:00",
+   "salaryMin": 140000,
+   "salaryMax": 180000,
+   "salaryCurrency": "CAD",
+   "salaryPeriod": "yearly"
+  }
+ ]
+}

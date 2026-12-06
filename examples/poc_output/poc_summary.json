@@ -1,0 +1,318 @@
+{
+  "run_at": "2026-12-06T09:40:41Z",
+  "jobs": {
+    "fetched": 4,
+    "after_dedup": 3,
+    "duplicates": 1,
+    "ranking": [
+      [
+        87.5,
+        "Example Data Co — Senior Database Reliability Engineer, MongoDB (Singapore)",
+        null
+      ],
+      [
+        85.6,
+        "Example Stream Co — Solutions Engineer (APAC, Remote) (Remote - APAC)",
+        null
+      ],
+      [
+        46.8,
+        "Example Fintech — Data Engineer (London, United Kingdom)",
+        "JD explicitly states no visa sponsorship"
+      ]
+    ],
+    "output": "examples/poc_output/job_match_reports.json"
+  },
+  "content": {
+    "mode": "MOCK LLM",
+    "claims_kept": 3,
+    "claims_rejected": 1,
+    "good_draft_passed": true,
+    "bad_draft_passed": false,
+    "bad_draft_problems": {
+      "unresolved": [
+        "C9"
+      ],
+      "experience_claims": 1,
+      "confidential": [
+        "denylisted_term",
+        "private_ipv4"
+      ],
+      "originality_overlap": 0.575
+    },
+    "egress_blocked_confidential_prompt": true,
+    "output": "examples/poc_output/research_brief_and_review.json"
+  },
+  "visual": {
+    "svg": "examples/poc_output/cdc_diagram.svg",
+    "mermaid": "examples/poc_output/cdc_diagram.mmd",
+    "dot": "examples/poc_output/cdc_diagram.dot",
+    "consistency_vs_post": {
+      "components": 5,
+      "not_mentioned_in_post": [
+        "Source DB"
+      ],
+      "passed": false
+    }
+  },
+  "publishing": {
+    "mode": "MOCK transport (no LinkedIn call)",
+    "log": [
+      [
+        "t0",
+        "failed_retryable"
+      ],
+      [
+        "t0+30s due?",
+        false
+      ],
+      [
+        "t0+91s",
+        "succeeded"
+      ],
+      [
+        "re-run",
+        "skipped"
+      ]
+    ],
+    "requests_sent": 2,
+    "post_state": "published",
+    "history": [
+      [
+        null,
+        "idea",
+        "human"
+      ],
+      [
+        "idea",
+        "researching",
+        "system"
+      ],
+      [
+        "researching",
+        "brief_ready",
+        "system"
+      ],
+      [
+        "brief_ready",
+        "drafting",
+        "system"
+      ],
+      [
+        "drafting",
+        "in_review",
+        "system"
+      ],
+      [
+        "in_review",
+        "approved",
+        "human"
+      ],
+      [
+        "approved",
+        "scheduled",
+        "system"
+      ],
+      [
+        "scheduled",
+        "publishing",
+        "system"
+      ],
+      [
+        "publishing",
+        "scheduled",
+        "system"
+      ],
+      [
+        "scheduled",
+        "publishing",
+        "system"
+      ],
+      [
+        "publishing",
+        "published",
+        "system"
+      ]
+    ],
+    "request_example": "examples/poc_output/linkedin_post_request.json"
+  },
+  "resume": {
+    "markdown": "examples/poc_output/tailored_resume.md",
+    "truthfulness": "examples/poc_output/resume_truthfulness.json",
+    "docx": "poc/output/tailored_resume.docx (git-ignored)",
+    "excluded": 2
+  },
+  "tracker": {
+    "log": [
+      [
+        "m1",
+        "application_confirmation",
+        "applied"
+      ],
+      [
+        "m2",
+        "interview_invite",
+        "interviewing"
+      ],
+      [
+        "m3",
+        "rejection",
+        "rejected"
+      ],
+      [
+        "m4",
+        "recruiter_reply",
+        null
+      ],
+      [
+        "m5",
+        "other",
+        null
+      ],
+      [
+        "m1",
+        "application_confirmation",
+        null
+      ]
+    ],
+    "final_status": "rejected",
+    "funnel": [
+      [
+        "rejected",
+        1
+      ]
+    ]
+  },
+  "live_jobs": {
+    "mode": "LIVE public read-only GET",
+    "boards": [
+      {
+        "ats": "greenhouse",
+        "board": "mongodb",
+        "status": "ok",
+        "jobs": 432,
+        "relevant": 75,
+        "latency_s": 2.26,
+        "top5_vs_synthetic_persona": [
+          [
+            79.0,
+            "Manager, Solutions Architecture",
+            "Singapore"
+          ],
+          [
+            78.8,
+            "Senior Software Engineer, AI Builder Experience (ABX)",
+            "Gurugram"
+          ],
+          [
+            74.5,
+            "Manager, Solutions Architecture",
+            "Gurugram"
+          ],
+          [
+            74.5,
+            "Manager, Solutions Architecture",
+            "Bengaluru"
+          ],
+          [
+            74.0,
+            "Manager, IT Support",
+            "New York City"
+          ]
+        ]
+      },
+      {
+        "ats": "greenhouse",
+        "board": "elastic",
+        "status": "ok",
+        "jobs": 366,
+        "relevant": 39,
+        "latency_s": 1.83,
+        "top5_vs_synthetic_persona": [
+          [
+            66.0,
+            "Principal AI Engineer - Context - Agents and Context",
+            "Greece; Ireland; Poland; Spain; United Kingdom"
+          ],
+          [
+            66.0,
+            "Principal AI Engineer - Context - Agents and Context",
+            "Canada"
+          ],
+          [
+            65.0,
+            "Senior Solutions Architect - Security Specialist",
+            "Germany"
+          ],
+          [
+            65.0,
+            "Senior Security Solutions Architect- SIEM",
+            "The Netherlands"
+          ],
+          [
+            59.2,
+            "Senior Support Engineer",
+            "Singapore"
+          ]
+        ]
+      },
+      {
+        "ats": "ashby",
+        "board": "redis",
+        "status": "ok",
+        "jobs": 28,
+        "relevant": 2,
+        "latency_s": 0.27,
+        "top5_vs_synthetic_persona": [
+          [
+            56.7,
+            "Technical Support Engineer III",
+            "Israel"
+          ],
+          [
+            55.2,
+            "Senior AI Researcher - Vancouver",
+            "Vancouver"
+          ]
+        ]
+      },
+      {
+        "ats": "lever",
+        "board": "spotify",
+        "status": "ok",
+        "jobs": 110,
+        "relevant": 11,
+        "latency_s": 1.71,
+        "top5_vs_synthetic_persona": [
+          [
+            71.5,
+            "Data Scientist - Music Mission",
+            "New York, NY"
+          ],
+          [
+            67.5,
+            "Data Scientist - Music Promotion",
+            "New York, NY"
+          ],
+          [
+            64.0,
+            "Data Scientist - Audiobooks Analytics",
+            "London"
+          ],
+          [
+            64.0,
+            "Data Scientist  - Business Analytics",
+            "London"
+          ],
+          [
+            57.0,
+            "Backend Engineer - Data Infrastructure",
+            "New York, NY"
+          ]
+        ]
+      }
+    ],
+    "output": "examples/poc_output/live_job_probe.json"
+  },
+  "llm_audit_rows": 3
+}

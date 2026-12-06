@@ -1,0 +1,92 @@
+[
+  {
+    "skill": "Kafka",
+    "required_in": 2,
+    "preferred_in": 0,
+    "jobs": 2
+  },
+  {
+    "skill": "MongoDB",
+    "required_in": 2,
+    "preferred_in": 0,
+    "jobs": 2
+  },
+  {
+    "skill": "Airflow",
+    "required_in": 1,
+    "preferred_in": 0,
+    "jobs": 1
+  },
+  {
+    "skill": "CDC",
+    "required_in": 1,
+    "preferred_in": 0,
+    "jobs": 1
+  },
+  {
+    "skill": "Customer-facing",
+    "required_in": 1,
+    "preferred_in": 0,
+    "jobs": 1
+  },
+  {
+    "skill": "Data Pipelines / ETL",
+    "required_in": 1,
+    "preferred_in": 0,
+    "jobs": 1
+  },
+  {
+    "skill": "Databricks",
+    "required_in": 1,
+    "preferred_in": 0,
+    "jobs": 1
+  },
+  {
+    "skill": "Generative AI",
+    "required_in": 0,
+    "preferred_in": 1,
+    "jobs": 1
+  },
+  {
+    "skill": "Kubernetes",
+    "required_in": 0,
+    "preferred_in": 1,
+    "jobs": 1
+  },
+  {
+    "skill": "LLM",
+    "required_in": 0,
+    "preferred_in": 1,
+    "jobs": 1
+  },
+  {
+    "skill": "Linux",
+    "required_in": 1,
+    "preferred_in": 0,
+    "jobs": 1
+  },
+  {
+    "skill": "PostgreSQL",
+    "required_in": 1,
+    "preferred_in": 0,
+    "jobs": 1
+  },
+  {
+    "skill": "Python",
+    "required_in": 1,
+    "preferred_in": 0,
+    "jobs": 1
+  },
+  {
+    "skill": "RAG",
+    "required_in": 0,
+    "preferred_in": 1,
+    "jobs": 1
+  },
+  {
+    "skill": "Replica Sets / HA",
+    "required_in": 1,
+    "preferred_in": 0,
+    "jobs": 1
+  }
+]

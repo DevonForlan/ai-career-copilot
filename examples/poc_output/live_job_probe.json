@@ -1,0 +1,127 @@
+[
+  {
+    "ats": "greenhouse",
+    "board": "mongodb",
+    "status": "ok",
+    "jobs": 432,
+    "relevant": 75,
+    "latency_s": 2.26,
+    "top5_vs_synthetic_persona": [
+      [
+        79.0,
+        "Manager, Solutions Architecture",
+        "Singapore"
+      ],
+      [
+        78.8,
+        "Senior Software Engineer, AI Builder Experience (ABX)",
+        "Gurugram"
+      ],
+      [
+        74.5,
+        "Manager, Solutions Architecture",
+        "Gurugram"
+      ],
+      [
+        74.5,
+        "Manager, Solutions Architecture",
+        "Bengaluru"
+      ],
+      [
+        74.0,
+        "Manager, IT Support",
+        "New York City"
+      ]
+    ]
+  },
+  {
+    "ats": "greenhouse",
+    "board": "elastic",
+    "status": "ok",
+    "jobs": 366,
+    "relevant": 39,
+    "latency_s": 1.83,
+    "top5_vs_synthetic_persona": [
+      [
+        66.0,
+        "Principal AI Engineer - Context - Agents and Context",
+        "Greece; Ireland; Poland; Spain; United Kingdom"
+      ],
+      [
+        66.0,
+        "Principal AI Engineer - Context - Agents and Context",
+        "Canada"
+      ],
+      [
+        65.0,
+        "Senior Solutions Architect - Security Specialist",
+        "Germany"
+      ],
+      [
+        65.0,
+        "Senior Security Solutions Architect- SIEM",
+        "The Netherlands"
+      ],
+      [
+        59.2,
+        "Senior Support Engineer",
+        "Singapore"
+      ]
+    ]
+  },
+  {
+    "ats": "ashby",
+    "board": "redis",
+    "status": "ok",
+    "jobs": 28,
+    "relevant": 2,
+    "latency_s": 0.27,
+    "top5_vs_synthetic_persona": [
+      [
+        56.7,
+        "Technical Support Engineer III",
+        "Israel"
+      ],
+      [
+        55.2,
+        "Senior AI Researcher - Vancouver",
+        "Vancouver"
+      ]
+    ]
+  },
+  {
+    "ats": "lever",
+    "board": "spotify",
+    "status": "ok",
+    "jobs": 110,
+    "relevant": 11,
+    "latency_s": 1.71,
+    "top5_vs_synthetic_persona": [
+      [
+        71.5,
+        "Data Scientist - Music Mission",
+        "New York, NY"
+      ],
+      [
+        67.5,
+        "Data Scientist - Music Promotion",
+        "New York, NY"
+      ],
+      [
+        64.0,
+        "Data Scientist - Audiobooks Analytics",
+        "London"
+      ],
+      [
+        64.0,
+        "Data Scientist  - Business Analytics",
+        "London"
+      ],
+      [
+        57.0,
+        "Backend Engineer - Data Infrastructure",
+        "New York, NY"
+      ]
+    ]
+  }
+]

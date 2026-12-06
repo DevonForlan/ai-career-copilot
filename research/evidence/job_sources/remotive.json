@@ -1,0 +1,76 @@
+{
+ "source": "https://remotive.com/api/remote-jobs?category=software-dev&search=data%20engineer&limit=5",
+ "accessed": "2026-12-06",
+ "http_status": 200,
+ "total": 15,
+ "top_level_meta": {
+  "00-warning": "Remotive main domain moved to remotive.com ! Please make your API calls on remotive.com/api/remote-jobs instead of remotive.io now ;) Legacy endpoint remotive.io/api/remote-jobs will be terminated in June 2022. Thank you!",
+  "0-legal-notice": "Legal warning - Hey, thanks for using Remotive's API, we appreciate it! Please note that API documentation and access is granted so that developers can share our jobs further. Please do not submit Remotive jobs to third Party websites, including but not limited to: Jooble, Neuvoo, Google Jobs, LinkedIn Jobs. Please link back to the URL found on Remotive AND mention Remotive as a source in order to Remotive to get traffic from your listing. If you don't do that, we'll terminate your API access, sorry! Jobs displayed are delayed by 24 hours, the goal being that jobs are attributed to Remotive on...[truncated]",
+  "job-count": 15,
+  "total-job-count": 15
+ },
+ "jobs": [
+  {
+   "id": 1749306,
+   "url": "https://remotive.com/remote-jobs/writing/freelance-copywriter-1749306",
+   "title": "Freelance Copywriter",
+   "company_name": "Coalition Technologies ",
+   "company_logo": "https://remotive.com/job/1749306/logo",
+   "category": "Writing",
+   "tags": [
+    "accounting",
+    "excel",
+    "research",
+    "data analysis",
+    "bookkeeping"
+   ],
+   "job_type": "freelance",
+   "publication_date": "2026-12-02T20:02:27",
+   "candidate_required_location": "Worldwide",
+   "salary": "$20k -$35k",
+   "description": "<p>CT Marketing Agency is seeking skilled Freelance Copywriters to write high-quality, SEO-driven content for eCommerce and lead generation websites. This is a freelance, project-based writing role.</p>\n<p> </p>\n<p>The ideal candidate has excellent English writing skills, strong research ability, and experience writing content that follows detailed, client-specific guidelines. Projects commonly include category pages, product descriptions, blog posts, SEO landing pages, and website copy.</p>\n<p> </p>\n<div class=\"h3\"><strong>About the Role</strong></div>\n<p>Our client base is constantly evolving, and writers may create content across a wide range of industries, including:</p>\n<ul style=\"\">\n<li class=\"h3\" style=\"\">Fashion, including mass-market and luxury brands</li>\n<li class=\"h3\" style=\"\">Skincare and beauty</li>\n<li class=\"h3\" style=\"\">Tech and software</li>\n<li class=\"h3\" style=\"\">Finance and investing</li>\n<li class=\"h3\" style=\"\">Law, including family law, divorce, and product liability</li>\n<li class=\"h3\" style=\"\">Education</li>\n<li class=\"h3\" style=\"\">Home improvement</li>\n<li class=\"h3\" style=\"\">Automobiles and motorcycles</li>\n<li class=\"h3\" style=\"\">Health and wellness</li>\n<li class=\"h3\" style=\"\">Medical and clinical fields</li>\n<li class=\"h3\" style=\"\">Digital marketing</li>\n<li class=\"h3\" style=\"\">SEO, PR, advertising, and marketing</li>\n</ul>\n<p>Writers with experience in highly specialized industries such as tech, finance, law, health, medical, SEO, PR, advertisin...[truncated]",
+   "company_logo_url": "https://remotive.com/job/1749306/logo"
+  },
+  {
+   "id": 2091165,
+   "url": "https://remotive.com/remote-jobs/software-development/full-stack-developer-2091165",
+   "title": "Full-Stack Developer",
+   "company_name": "Fluence International, Inc.",
+   "company_logo": "https://remotive.com/job/2091165/logo",
+   "category": "Software Development",
+   "tags": [
+    "admin",
+    "api",
+    "AWS",
+    "backend",
+    "cloud"
+   ],
+   "job_type": "contract",
+   "publication_date": "2026-11-29T18:56:57",
+   "candidate_required_location": "Worldwide",
+   "salary": "$3.5k–$5k/month",
+   "description": "<p dir=\"ltr\" style=\"line-height: 1.3800000000000001; margin-top: 12pt; margin-bottom: 12pt;\"><span style=\"color: #000000; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;\">We’re looking for a pragmatic, security-minded Full-Stack Developer to help build and scale Fluence’s B2B products used by clinicians, researchers, and organizations in psychedelic-assisted therapy and mental health. You’ll work closely with and report to our Senior AI &amp; Design Lead to turn product requirements into robust, secure, and well-documented applications, as well as maintain existing ones.</span></p>\n<div class=\"h3\" dir=\"ltr\" style=\"line-height: 1.3800000000000001; margin-top: 14pt; margin-bottom: 4pt;\"><span style=\"color: #000000; background-color: transparent; font-weight: bold; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;\">What you’ll do</span></div>\n<ul style=\"\">\n<li dir=\"ltr\" style=\"\">\n<p dir=\"ltr\" style=\"line-height: 1.3800000000000001; margin-top: 12pt; margin-bottom: 0pt;\"><span style=\"color: #000000; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;\">Build and maintain full-stack web applications using </span><span style=\"color: #000000; background-color: transparent; font-weight: bold; font-st...[truncated]"
+  },
+  {
+   "id": 2091212,
+   "url": "https://remotive.com/remote-jobs/customer-service/produktspezialist-in-german-speaking-2091212",
+   "title": "Produktspezialist:in (German-speaking)",
+   "company_name": "Creative Force ",
+   "company_logo": "https://remotive.com/job/2091212/logo",
+   "category": "Customer Service",
+   "tags": [
+    "api",
+    "CSS",
+    "html",
+    "javascript",
+    "saas"
+   ],
+   "job_type": "full_time",
+   "publication_date": "2026-11-25T11:26:35",
+   "candidate_required_location": "Europe, EMEA, Germany, European timezones",
+   "salary": "",
+   "description": "<p style=\"padding: 0px; font-style: normal; font-variant: normal; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-stretch: normal; line-height: 1.714; color: #292a2e; white-space: pre-wrap;\"><strong>You know SaaS. You like helping people get it right. And you'd rather have a real conversation than a hard sell.</strong></p>\n<p style=\"margin: 0.75rem 0px 0px; padding: 0px; font-style: normal; font-variant: normal; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-stretch: normal; line-height: 1.714; color: #292a2e; white-space: pre-wrap;\">Do you speak German natively and want to help organisations get the most from a world-class SaaS platform? Then this might be the role you're looking for.</p>\n<p style=\"margin: 0.75rem 0px 0px; padding: 0px; font-style: normal; font-variant: normal; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-stretch: normal; line-height: 1.714; color: #292a2e; white-space: pre-wrap;\">Join a lean-by-design, globally recognised B2B SaaS company as the German-speaking specialist for our DACH+ markets. No cold calling, no quotas — just meaningful conversations that help interested people discover how our software makes their work easier, then supporting them brillian...[truncated]",
+   "company_logo_url": "https://remotive.com/job/2091212/logo"
+  }
+ ]
+}

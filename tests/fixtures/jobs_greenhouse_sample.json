@@ -1,0 +1,302 @@
+{
+ "source": "https://boards-api.greenhouse.io/v1/boards/mongodb/jobs?content=true",
+ "accessed": "2026-12-06",
+ "jobs": [
+  {
+   "absolute_url": "https://www.mongodb.com/careers/job/?gh_jid=8023912",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": true
+    }
+   ],
+   "internal_job_id": 3478575,
+   "location": {
+    "name": "Singapore"
+   },
+   "metadata": [
+    {
+     "id": 22194060,
+     "name": "Position ID",
+     "value": "10007861",
+     "value_type": "short_text"
+    },
+    {
+     "id": 24918,
+     "name": "Department ID",
+     "value": "D41809-Solutions Architecture, APAC",
+     "value_type": "single_select"
+    },
+    {
+     "id": 22194061,
+     "name": "Team",
+     "value": "T10393-Solutions Architecture, ASEAN",
+     "value_type": "single_select"
+    },
+    {
+     "id": 4914027,
+     "name": "Region",
+     "value": "APAC",
+     "value_type": "single_select"
+    },
+    {
+     "id": 4137836,
+     "name": "Working Model Eligibility",
+     "value": [
+      "2-Flexible"
+     ],
+     "value_type": "multi_select"
+    },
+    {
+     "id": 4914029,
+     "name": "Job Level",
+     "value": "Professional - IC",
+     "value_type": "single_select"
+    },
+    {
+     "id": 24109,
+     "name": "Employment Type",
+     "value": "Full-time",
+     "value_type": "single_select"
+    },
+    {
+     "id": 1073551,
+     "name": "Job Type",
+     "value": "Standard",
+     "value_type": "single_select"
+    },
+    {
+     "id": 988684,
+     "name": "JD Link",
+     "value": "https://docs.google.com/document/d/1PuUcw66O3jyaSavbwkgAEqarcFFmNTil-yGPIrayfAQ/edit?tab=t.0",
+     "value_type": "url"
+    },
+    {
+     "id": 5525802,
+     "name": "Baseline Budgeted Salary",
+     "value": null,
+     "value_type": "currency_range"
+    },
+    {
+     "id": 5525816,
+     "name": "Other Large Market Budgeted Salary",
+     "value": null,
+     "value_type": "currency_range"
+    },
+    {
+     "id": 13324394,
+     "name": "Job Post Range (United States)",
+     "value": {
+      "unit": "SGD",
+      "max_value": "0.0",
+      "min_value": "0.0"
+     },
+     "value_type": "currency_range"
+    },
+    {
+     "id": 40497768,
+     "name": "Job Post Range (Canada)",
+     "value": {
+      "unit": "SGD",
+      "max_value": "0.0",
+      "min_value": "0.0"
+     },
+     "value_type": "currency_range"
+    },
+    {
+     "id": 57694516,
+     "name": "Job Post Range (Poland)",
+     "value": null,
+     "value_type": "currency_range"
+    },
+    {
+     "id": 64002488,
+     "name": "Job Post Range (Italy)",
+     "value": null,
+     "value_type": "currency_range"
+    }
+   ],
+   "id": 8023912,
+   "updated_at": "2026-12-03T16:49:09-05:00",
+   "requisition_id": "2273478575",
+   "title": "Advisory Solutions Architect",
+   "company_name": "MongoDB",
+   "first_published": "2026-06-26T03:57:37-04:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;p&gt;We are looking for passionate technologists to join our Pre-Sales organization to ensure that our growth is grounded and guided by strong technical alignment with our platform and the needs of our customers.&lt;/p&gt;\n&lt;p&gt;MongoDB Pre-Sales Solution Architects are responsible for guiding our customers and users to design and build reliable, scalable systems using our data platform. Our team is made up of seasoned technical sales professionals, software architects, entrepreneurs, and developers who take direct responsibility for customer success, including the design of their software, deployment, and operations. You&#39;ll work closely with our sales executives, helping customers solve business problems by leveraging our solutions, playing a key role in winning deals and driving the business forward. You&#39;ll be a trusted advisor to a wide range of users from startups to the world&#39;s largest enterprise IT organizations.&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;We are looking to speak to candidates who are based in Singapore for our hybrid working model.&lt;/p&gt;\n&lt;h3&gt;As an ideal candidate, you will have:&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;Ideally, 12+ years of related experience in a customer facing role, minimum 7 years of pre-sales experience while navigating complex enterprise software sales cycles with multiple stakeholders&lt;/li&gt;\n&lt;li&gt;Minimum of 3 years experience with modern scripting languages (e.g. Python, Node.js, SQL) and/or popular programming languages (e.g. C/C++, Java, C#) in a professional capacity&lt;/li&gt;\n&lt;li&gt;Experience designing with scalable and highly available distributed systems in the cloud and on-prem&lt;/li&gt;\n&lt;li&gt;Demonstrated ability to work with customers to review complex architecture of existing applications, providing guidance on how to improve by leveraging technology&lt;/li&gt;\n&lt;li&gt;Excellent presentation, communication, and interpersonal skills, with the ability to convey complex technical and business concepts in a clear and compelling manner to technology and business leadership&lt;/li&gt;\n&lt;li&gt;Presented at industry conferences, published articles, papers or blog posts sharing expertise and showing thought leadership&lt;/li&gt;\n&lt;li&gt;Demonstrated ability to drive effective collaboration with Sales Leadership at the Regional Director level to proactively identify strategies driving growth across multiple Sales Reps Accounts or Industry Verticals&lt;/li&gt;\n&lt;li&gt;Demonstrated strong understanding of popular sales methodologies/ frameworks such as MEDDPICC/ Command of the Message&lt;/li&gt;\n&lt;li&gt;The ability to travel up to 25%&lt;/li&gt;\n&lt;li&gt;This role does not include employment sponsorship or relocation assistance to Singapore. Candidates must already have the legal right to work in Singapore&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3&gt;You may also have:&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;Experience with database programming and data models&amp;nbsp;&lt;/li&gt;\n&lt;li&gt;Experience in data engineering or AI/ML projects&lt;/li&gt;\n&lt;li&gt;Experience in transforming legacy systems and platforms into modern, scalable, and efficient technology stacks&lt;/li&gt;\n&lt;li&gt;Experience in SRE practices&lt;/li&gt;\n&lt;li&gt;Proven ability to up-level the broader organization - for example by sharing best practices or creating reusable assets&lt;/li&gt;\n&lt;li&gt;A MongoDB Certification&lt;/li&gt;\n&lt;li&gt;A Cloud Provider Certification&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3&gt;What you do at MongoDB:&lt;/h3&gt;\n&lt;p&gt;In this role, you will work on complex opportunities where analysis of situations or data requires an in-depth evaluation of various factors. You will:&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Design and Architect: Design scalable and performant applications, systems and infrastructure for large software projects leveraging MongoDB&lt;/li&gt;\n&lt;li&gt;Customer Advising and Value Articulation: Guide customers on architecture patterns and optimization strategies for MongoDB, while clearly communicating its business value to the relevant stakeholders&lt;/li&gt;\n&lt;li&gt;Sales Partnership: Collaborate with the sales team to drive account success through account planning, opportunity prioritization/qualification and pipeline generation strategy, while taking ownership of the technical aspects (including but not limited to technical discovery, demos, proof of value, presentations, sizing and documentation)&lt;/li&gt;\n&lt;li&gt;Demand Generation: Proactively generate demand within the sales territory through self-driven technical initiatives, participation in events such as industry trade shows and account-based marketing events&lt;/li&gt;\n&lt;li&gt;Customer Success: Foster strong customer relationships, build champions and ensure customer success and satisfaction&lt;/li&gt;\n&lt;li&gt;Innovation and Improvement: Continuously seek opportunities to innovate and improve MongoDB solutions and processes (e.g. by relaying field feedback to the product team), as well as proactively mentor other Solutions Consulting team members. Show thought leadership through publication of articles, public speaking sessions or panels&lt;/li&gt;\n&lt;li&gt;Personal Training and Development: Engage in ongoing training and professional development to stay abreast of MongoDB product suite as well as industry trends&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3&gt;What you will learn:&lt;/h3&gt;\n&lt;p&gt;MongoDB Product Suite Mastery:&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Core Database Server: Master the fundamentals and advanced features of MongoDB&#39;s core database&lt;/li&gt;\n&lt;li&gt;Atlas and Advanced Services: Gain expertise in Atlas (fully managed cloud database service), Atlas Stream Processing, Atlas Data Lake, Atlas Full-Text Search, Atlas Vector Search, and Charts&lt;/li&gt;\n&lt;li&gt;Relational Migrator: Learn to migrate from relational databases seamlessly&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;Market-Relevant Technologies:&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Hyperscaler Ecosystem: Gain expertise in designing complex systems utilizing cloud services on hyperscaler platforms&lt;/li&gt;\n&lt;li&gt;Complementary Technologies: Enhance your skills with partner and complementary technologies such as Apache Kafka and Kubernetes&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;Modern Architecture Design:&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Design Patterns and Methodologies: Embrace best practices in microservices, DevOps, cloud, and security&lt;/li&gt;\n&lt;li&gt;Cutting Edge RAG and AI Architectures: Help customers on their generative AI journeys and working with industry leading partners in the space&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;Sales Techniques and Soft Skills:&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Effective Communication: Master presentations, demonstrations, and whiteboarding&lt;/li&gt;\n&lt;li&gt;Client Interaction: Develop strategies for discovery and objection handling&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;Industry Insights:&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Diverse Market Verticals: Gain exposure to a broad spectrum of interesting use cases across various industries&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3&gt;About MongoDB&lt;/h3&gt;\n&lt;p&gt;MongoDB is built for change, empowering our customers and our people to innovate at the speed of the market. We have redefined the data platform for the AI era, enabling builders to create, transform, and disrupt industries with software. MongoDB’s unified data platform, the most widely available, globally distributed data platform on the market, helps organizations modernize legacy workloads, embrace innovation, and unleash AI. Our cloud-native platform, MongoDB Atlas, is the only globally distributed, multi-cloud data platform and is available across AWS, Google Cloud, and Microsoft Azure.&lt;/p&gt;\n&lt;p&gt;With offices worldwide and over 67,000 customers, including 75% of the Fortune 100 and AI-native startups, relying on MongoDB for their most important applications, we’re powering the next era of software.&lt;/p&gt;\n&lt;p&gt;Our compass at MongoDB is our &lt;a href=&quot;https://www.mongodb.com/company&quot;&gt;Leadership Commitment,&lt;/a&gt; guiding how and why we make decisions, show up for each other, and win. It’s what makes us MongoDB.&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;To drive the personal growth and business impact of our employees, we’re committed to developing a supportive and enriching culture for everyone. &lt;a href=&quot;https://www.mongodb.com/company/blog/culture/employee-benefits-that-make-a-difference-at-mongodb&quot;&gt;From employee affinity groups, to fertility assistance and a generous parental leave policy&lt;/a&gt;, we value our employees’ wellbeing and want to support them along every step of their professional and personal journeys.&lt;a href=&quot;https://www.mongodb.com/blog/channel/culture&quot;&gt; Learn more about what it’s like to work at MongoDB&lt;/a&gt;, and help us make an impact on the world!&lt;/p&gt;\n&lt;p&gt;MongoDB is committed to providing any necessary accommodations for individuals with disabilities within our application and interview process. To request an accommodation due to a disability, please inform your recruiter.&lt;/p&gt;\n&lt;p&gt;MongoDB is an equal opportunities employer.&lt;/p&gt;\n&lt;p&gt;&lt;em&gt;Req ID: 2273478575&lt;/em&gt;&lt;/p&gt;",
+   "departments": [
+    {
+     "id": 243376,
+     "name": "Solutions Architecture, APAC",
+     "child_ids": [],
+     "parent_id": 336792
+    }
+   ],
+   "offices": [
+    {
+     "id": 67634,
+     "name": "Singapore",
+     "location": "Singapore, Central Singapore, Singapore",
+     "child_ids": [],
+     "parent_id": 23659
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": false,
+   "ai_opt_out_request_url": null
+  },
+  {
+   "absolute_url": "https://www.mongodb.com/careers/job/?gh_jid=8359903",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": true
+    }
+   ],
+   "internal_job_id": 3612838,
+   "location": {
+    "name": "San Francisco"
+   },
+   "metadata": [
+    {
+     "id": 22194060,
+     "name": "Position ID",
+     "value": "N/A",
+     "value_type": "short_text"
+    },
+    {
+     "id": 24918,
+     "name": "Department ID",
+     "value": "D41807-Solutions Consulting, Growth NA",
+     "value_type": "single_select"
+    },
+    {
+     "id": 22194061,
+     "name": "Team",
+     "value": "T10405-Solutions Consulting NORAM, West",
+     "value_type": "single_select"
+    },
+    {
+     "id": 4914027,
+     "name": "Region",
+     "value": "North America",
+     "value_type": "single_select"
+    },
+    {
+     "id": 4137836,
+     "name": "Working Model Eligibility",
+     "value": [
+      "2-Flexible"
+     ],
+     "value_type": "multi_select"
+    },
+    {
+     "id": 4914029,
+     "name": "Job Level",
+     "value": "IC - Professional",
+     "value_type": "single_select"
+    },
+    {
+     "id": 24109,
+     "name": "Employment Type",
+     "value": "Full-time",
+     "value_type": "single_select"
+    },
+    {
+     "id": 1073551,
+     "name": "Job Type",
+     "value": "Pipeline",
+     "value_type": "single_select"
+    },
+    {
+     "id": 988684,
+     "name": "JD Link",
+     "value": "https://docs.google.com/document/d/1TXguYYFbsE36lnmmEl-3oz2bJfdcOesYanAu67ZhXWM/edit?tab=t.2goopx81xq6b#heading=h.7n88jbnx60qw",
+     "value_type": "url"
+    },
+    {
+     "id": 5525802,
+     "name": "Baseline Budgeted Salary",
+     "value": null,
+     "value_type": "currency_range"
+    },
+    {
+     "id": 5525816,
+     "name": "Other Large Market Budgeted Salary",
+     "value": null,
+     "value_type": "currency_range"
+    },
+    {
+     "id": 13324394,
+     "name": "Job Post Range (United States)",
+     "value": {
+      "unit": "USD",
+      "max_value": "231000.0",
+      "min_value": "118000.0"
+     },
+     "value_type": "currency_range"
+    },
+    {
+     "id": 40497768,
+     "name": "Job Post Range (Canada)",
+     "value": {
+      "unit": null,
+      "max_value": "0.0",
+      "min_value": "0.0"
+     },
+     "value_type": "currency_range"
+    },
+    {
+     "id": 57694516,
+     "name": "Job Post Range (Poland)",
+     "value": null,
+     "value_type": "currency_range"
+    },
+    {
+     "id": 64002488,
+     "name": "Job Post Range (Italy)",
+     "value": null,
+     "value_type": "currency_range"
+    }
+   ],
+   "id": 8359903,
+   "updated_at": "2026-12-03T16:49:09-05:00",
+   "requisition_id": "427012",
+   "title": "Advisory Solutions Architect (Pre-Sales)",
+   "company_name": "MongoDB",
+   "first_published": "2026-11-06T15:59:31-05:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;p&gt;MongoDB is built for change, empowering our customers and our people to innovate at the speed of the market. We have redefined the data platform for the AI era, enabling builders to create, transform, and disrupt industries with software. MongoDB’s unified data platform, the most widely available, globally distributed data platform on the market, helps organizations modernize legacy workloads, embrace innovation, and unleash AI. Our cloud-native platform, MongoDB Atlas, is the only globally distributed, multi-cloud data platform and is available across AWS, Google Cloud, and Microsoft Azure.&lt;/p&gt;\n&lt;p&gt;With offices worldwide and over 67,000 customers, including AI-native startups and approximately 75% of the Fortune 100, relying on MongoDB for their most important applications, we’re powering the next era of software.&lt;/p&gt;\n&lt;p&gt;Our compass at MongoDB is our &lt;a href=&quot;https://www.mongodb.com/company&quot;&gt;Leadership Commitment,&lt;/a&gt; guiding how and why we make decisions, show up for each other, and win. It’s what makes us MongoDB.&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;We are looking for passionate technologists to join our Pre-Sales organization to ensure that our growth is grounded and guided by strong technical alignment with our platform and the needs of our customers.&lt;/p&gt;\n&lt;p&gt;MongoDB Pre-Sales Solution Architects are responsible for guiding our customers and users to design and build reliable, scalable systems using our data platform. Our team is made up of seasoned technical sales professionals, software architects, entrepreneurs, and developers who take direct responsibility for customer success, including the design of their software, deployment, and operations. You&#39;ll work closely with our sales executives, helping customers solve business problems by leveraging our solutions, playing a key role in winning deals and driving the business forward. You&#39;ll be a trusted advisor to a wide range of users from startups to the world&#39;s largest enterprise IT organizations.&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;We are looking to speak to candidates who are based in San Francisco for our hybrid working model.&lt;/p&gt;\n&lt;h3&gt;As an ideal candidate, you will have:&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;Ideally, 12+ years of related experience in a customer facing role, minimum 7 years of pre-sales experience while navigating complex enterprise software sales cycles with multiple stakeholders&lt;/li&gt;\n&lt;li&gt;Minimum of 3 years experience with modern scripting languages (e.g. Python, Node.js, SQL) and/or popular programming languages (e.g. C/C++, Java, C#) in a professional capacity&lt;/li&gt;\n&lt;li&gt;Experience designing with scalable and highly available distributed systems in the cloud and on-prem&lt;/li&gt;\n&lt;li&gt;Demonstrated ability to work with customers to review complex architecture of existing applications, providing guidance on how to improve by leveraging technology&lt;/li&gt;\n&lt;li&gt;Excellent presentation, communication, and interpersonal skills, with the ability to convey complex technical and business concepts in a clear and compelling manner to technology and business leadership&lt;/li&gt;\n&lt;li&gt;Presented at industry conferences, published articles, papers or blog posts sharing expertise and showing thought leadership&lt;/li&gt;\n&lt;li&gt;Demonstrated ability to drive effective collaboration with Sales Leadership at the Regional Director level to proactively identify strategies driving growth across multiple Sales Reps / Accounts or Industry Verticals&lt;/li&gt;\n&lt;li&gt;Demonstrated strong understanding of popular sales methodologies/ frameworks such as MEDDPICC/ Command of the Message&lt;/li&gt;\n&lt;li&gt;The ability to travel up to 25%&lt;/li&gt;\n&lt;li&gt;A Master’s degree or equivalent work experience&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3&gt;You may also have:&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;Experience with database programming and data models&amp;nbsp;&lt;/li&gt;\n&lt;li&gt;Experience in data engineering or AI/ML projects&lt;/li&gt;\n&lt;li&gt;Experience in transforming legacy systems and platforms into modern, scalable, and efficient technology stacks&lt;/li&gt;\n&lt;li&gt;Experience in SRE practices&lt;/li&gt;\n&lt;li&gt;Proven ability to up-level the broader organization - for example by sharing best practices or creating reusable assets&lt;/li&gt;\n&lt;li&gt;A MongoDB Certification&lt;/li&gt;\n&lt;li&gt;A Cloud Provider Certification&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3&gt;What you do at MongoDB:&lt;/h3&gt;\n&lt;p&gt;In this role, you will work on complex opportunities where analysis of situations or data requires an in-depth evaluation of various factors. You will:&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Design and Architect: Design scalable and performant applications, systems and infrastructure for large software projects leveraging MongoDB&lt;/li&gt;\n&lt;li&gt;Customer Advising and Value Articulation: Guide customers on architecture patterns and optimization strategies for MongoDB, while clearly communicating its business value to the relevant stakeholders&lt;/li&gt;\n&lt;li&gt;Sales Partnership: Collaborate with the sales team to drive account success through account planning, opportunity prioritization/qualification and pipeline generation strategy, while taking ownership of the technical aspects (including but not limited to technical discovery, demos, proof of value, presentations, sizing and documentation)&lt;/li&gt;\n&lt;li&gt;Demand Generation: Proactively generate demand within the sales territory through self-driven technical initiatives, participation in events such as industry trade shows and account-based marketing events&lt;/li&gt;\n&lt;li&gt;Customer Success: Foster strong customer relationships, build champions and ensure customer success and satisfaction&lt;/li&gt;\n&lt;li&gt;Innovation and Improvement: Continuously seek opportunities to innovate and improve MongoDB solutions and processes (e.g. by relaying field feedback to the product team), as well as proactively mentor other Solutions Consulting team members. Show thought leadership through publication of articles, public speaking sessions or panels&lt;/li&gt;\n&lt;li&gt;Personal Training and Development: Engage in ongoing training and professional development to stay abreast of MongoDB product suite as well as industry trends&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3&gt;What you will learn:&lt;/h3&gt;\n&lt;h4&gt;MongoDB Product Suite Mastery:&lt;/h4&gt;\n&lt;ul&gt;\n&lt;li&gt;Core Database Server: Master the fundamentals and advanced features of MongoDB&#39;s core database&lt;/li&gt;\n&lt;li&gt;Atlas and Advanced Services: Gain expertise in Atlas (fully managed cloud database service), Atlas Stream Processing, Atlas Data Lake, Atlas Full-Text Search, Atlas Vector Search, and Charts&lt;/li&gt;\n&lt;li&gt;Relational Migrator: Learn to migrate from relational databases seamlessly&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h4&gt;Market-Relevant Technologies:&lt;/h4&gt;\n&lt;ul&gt;\n&lt;li&gt;Hyperscaler Ecosystem: Gain expertise in designing complex systems utilizing cloud services on hyperscaler platforms&lt;/li&gt;\n&lt;li&gt;Complementary Technologies: Enhance your skills with partner and complementary technologies such as Apache Kafka and Kubernetes&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h4&gt;Modern Architecture Design:&lt;/h4&gt;\n&lt;ul&gt;\n&lt;li&gt;Design Patterns and Methodologies: Embrace best practices in microservices, DevOps, cloud, and security&lt;/li&gt;\n&lt;li&gt;Cutting Edge RAG and AI Architectures: Help customers on their generative AI journeys and working with industry leading partners in the space&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h4&gt;Sales Techniques and Soft Skills:&lt;/h4&gt;\n&lt;ul&gt;\n&lt;li&gt;Effective Communication: Master presentations, demonstrations, and whiteboarding&lt;/li&gt;\n&lt;li&gt;Client Interaction: Develop strategies for discovery and objection handling&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h4&gt;Industry Insights:&lt;/h4&gt;\n&lt;ul&gt;\n&lt;li&gt;Diverse Market Verticals: Gain exposure to a broad spectrum of interesting use cases across various industries&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3&gt;About MongoDB&lt;/h3&gt;\n&lt;p&gt;MongoDB is built for change, empowering our customers and our people to innovate at the speed of the market. We have redefined the data platform for the AI era, enabling builders to create, transform, and disrupt industries with software. MongoDB’s unified data platform, the most widely available, globally distributed data platform on the market, helps organizations modernize legacy workloads, embrace innovation, and unleash AI. Our cloud-native platform, MongoDB Atlas, is the only globally distributed, multi-cloud data platform and is available across AWS, Google Cloud, and Microsoft Azure.&lt;/p&gt;\n&lt;p&gt;With offices worldwide and over 67,000 customers, including AI-native startups and approximately 75% of the Fortune 100, relying on MongoDB for their most important applications, we’re powering the next era of software.&lt;/p&gt;\n&lt;p&gt;Our compass at MongoDB is our &lt;a href=&quot;https://www.mongodb.com/company&quot;&gt;Leadership Commitment,&lt;/a&gt; guiding how and why we make decisions, show up for each other, and win. It’s what makes us MongoDB.&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;To drive the personal growth and business impact of our employees, we’re committed to developing a supportive and enriching culture for everyone. &lt;a href=&quot;https://www.mongodb.com/company/blog/culture/employee-benefits-that-make-a-difference-at-mongodb&quot;&gt;From employee affinity groups, to fertility assistance and a generous parental leave policy&lt;/a&gt;, we value our employees’ wellbeing and want to support them along every step of their professional and personal journeys.&lt;a href=&quot;https://www.mongodb.com/blog/channel/culture&quot;&gt; Learn more about what it’s like to work at MongoDB&lt;/a&gt;, and help us make an impact on the world!&lt;/p&gt;\n&lt;p&gt;MongoDB is committed to providing any necessary accommodations for individuals with disabilities within our application and interview process. To request an accommodation due to a disability, please inform your recruiter.&lt;/p&gt;\n&lt;p&gt;MongoDB, Inc. provides equal employment opportunities to all employees and applicants for employment and prohibits discrimination and harassment of any type and makes all hiring decisions without regard to race, color, religion, age, sex, national origin, disability status, genetics, protected veteran status, sexual orientation, gender identity or expression, or any other characteristic protected by federal, state or local laws.&lt;/p&gt;\n&lt;p&gt;Req. ID: 427012&lt;/p&gt;&lt;div class=&quot;content-pay-transparency&quot;&gt;&lt;div class=&quot;pay-input&quot;&gt;&lt;div class=&quot;description&quot;&gt;&lt;p&gt;MongoDB’s base salary range for this role is posted below. Compensation at the time of offer is unique to each candidate and based on a variety of factors such as skill set, experience, qualifications, and work location. Salary is one part of MongoDB’s total compensation and benefits package. Other benefits for eligible employees may include: equity, participation in the employee stock purchase program, flexible paid time off, 20 weeks fully-paid gender-neutral parental leave, fertility and adoption assistance, 401(k) plan, mental health counseling, access to transgender-inclusive health insurance coverage, and health benefits offerings. Please note, the base salary range listed below and the benefits in this paragraph are only applicable to U.S.-based candidates.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;title&quot;&gt;MongoDB’s base salary range for this role in the U.S. is:&lt;/div&gt;&lt;div class=&quot;pay-range&quot;&gt;&lt;span&gt;$118,000&lt;/span&gt;&lt;span class=&quot;divider&quot;&gt;&amp;mdash;&lt;/span&gt;&lt;span&gt;$231,000 USD&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;",
+   "departments": [
+    {
+     "id": 38871,
+     "name": "Solutions Architecture",
+     "child_ids": [],
+     "parent_id": 336792
+    }
+   ],
+   "offices": [
+    {
+     "id": 17687,
+     "name": "San Francisco ",
+     "location": "San Francisco, CA, United States",
+     "child_ids": [],
+     "parent_id": 23657
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": false,
+   "ai_opt_out_request_url": null
+  }
+ ]
+}

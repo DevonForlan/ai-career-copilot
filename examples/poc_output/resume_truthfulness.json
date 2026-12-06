@@ -1,0 +1,48 @@
+{
+  "included": [
+    {
+      "bullet": "Operated 40+ MongoDB replica sets for enterprise customers, owning upgrades, backup/restore and HA failover drills.",
+      "record_id": "kb:ach-1",
+      "verification": "verified"
+    },
+    {
+      "bullet": "Built Kafka-based CDC pipelines replicating core tables into MongoDB with data validation checks.",
+      "record_id": "kb:ach-2",
+      "verification": "verified"
+    },
+    {
+      "bullet": "Led production incident troubleshooting for customer-facing database outages, writing root cause analyses.",
+      "record_id": "kb:ach-3",
+      "verification": "self_reported"
+    },
+    {
+      "bullet": "Automated Linux maintenance tasks with Bash and Python, reducing manual DBA toil.",
+      "record_id": "kb:ach-6",
+      "verification": "verified"
+    },
+    {
+      "bullet": "Administered SQL and MongoDB databases supporting billing systems.",
+      "record_id": "kb:ach-7",
+      "verification": "verified"
+    }
+  ],
+  "excluded": [
+    {
+      "record_id": "kb:ach-4",
+      "reason": "not allowed for resume (confidential)"
+    },
+    {
+      "record_id": "kb:ach-5",
+      "reason": "verification=unverified"
+    }
+  ],
+  "keyword_coverage": {
+    "MongoDB": true,
+    "Replica Sets / HA": true,
+    "Linux": true,
+    "Python": true,
+    "Kafka": true,
+    "Kubernetes": false,
+    "Vector Search": false
+  }
+}

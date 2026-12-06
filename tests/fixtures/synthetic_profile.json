@@ -1,0 +1,59 @@
+{
+  "_note": "SYNTHETIC persona for tests. Not the real user. Real data lives in private/ (git-ignored).",
+  "profile": {
+    "total_years": 9,
+    "years_evidence": "kb:exp-1",
+    "skills": {
+      "MongoDB": {"level": "expert", "evidence_item": "kb:exp-1"},
+      "Replica Sets / HA": {"level": "expert", "evidence_item": "kb:exp-1"},
+      "Sharding": {"level": "proficient", "evidence_item": "kb:exp-1"},
+      "Kafka": {"level": "proficient", "evidence_item": "kb:exp-2"},
+      "CDC": {"level": "proficient", "evidence_item": "kb:exp-2"},
+      "Data Pipelines / ETL": {"level": "proficient", "evidence_item": "kb:exp-2"},
+      "Python": {"level": "proficient", "evidence_item": "kb:proj-1"},
+      "Linux": {"level": "expert", "evidence_item": "kb:exp-1"},
+      "Bash/Shell": {"level": "proficient", "evidence_item": "kb:exp-1"},
+      "SQL": {"level": "working", "evidence_item": "kb:exp-2"},
+      "Troubleshooting": {"level": "expert", "evidence_item": "kb:exp-1"},
+      "Customer-facing": {"level": "proficient", "evidence_item": "kb:exp-1"},
+      "LLM": {"level": "working", "evidence_item": "kb:proj-2"},
+      "RAG": {"level": "working", "evidence_item": "kb:proj-2"},
+      "Generative AI": {"level": "working", "evidence_item": "kb:proj-2"},
+      "Vector Search": {"level": "learning", "evidence_item": "kb:learn-1"},
+      "Docker": {"level": "working", "evidence_item": "kb:proj-1"}
+    }
+  },
+  "preferences": {
+    "target_countries": ["Singapore", "Japan", "Netherlands", "Germany", "United Kingdom", "Canada", "Australia"],
+    "remote_ok": true,
+    "remote_regions": ["APAC", "Asia", "Taiwan", "Anywhere", "Worldwide"],
+    "remote_from_home_country_ok": true,
+    "needs_sponsorship": true,
+    "strict_location": false,
+    "target_titles": ["Data Engineer", "Database Engineer", "MongoDB", "Database Reliability Engineer",
+                      "Technical Support Engineer", "Solutions Engineer", "Solutions Architect", "AI Engineer"],
+    "blocked_companies": ["Example Blocked Corp"]
+  },
+  "master_resume": {
+    "header": {"name": "Alex Example", "location": "Taipei, Taiwan", "email": "alex@example.com",
+               "linkedin": "linkedin.com/in/example"},
+    "summary": "Senior data engineer with 9 years operating MongoDB and streaming data platforms in regulated environments.",
+    "skills": ["MongoDB", "Replica Sets / HA", "Sharding", "Kafka", "CDC", "Python", "Linux", "SQL", "Docker", "RAG"],
+    "certifications": ["MongoDB Associate DBA (synthetic example)"],
+    "experience": [
+      {"company": "Example Systems Integrator", "title": "Senior Data Engineer", "dates": "2019 – present",
+       "bullets": [
+         {"id": "kb:ach-1", "text": "Operated 40+ MongoDB replica sets for enterprise customers, owning upgrades, backup/restore and HA failover drills.", "verification": "verified", "allowed_for_resume": true},
+         {"id": "kb:ach-2", "text": "Built Kafka-based CDC pipelines replicating core tables into MongoDB with data validation checks.", "verification": "verified", "allowed_for_resume": true},
+         {"id": "kb:ach-3", "text": "Led production incident troubleshooting for customer-facing database outages, writing root cause analyses.", "verification": "self_reported", "allowed_for_resume": true},
+         {"id": "kb:ach-4", "text": "Migrated Bank-X core ledger cluster at 10.20.30.40 to sharded topology.", "verification": "verified", "allowed_for_resume": false},
+         {"id": "kb:ach-5", "text": "Prototyped an internal RAG assistant over runbooks using Python.", "verification": "unverified", "allowed_for_resume": true}
+       ]},
+      {"company": "Example Telecom", "title": "Database Administrator", "dates": "2016 – 2019",
+       "bullets": [
+         {"id": "kb:ach-6", "text": "Automated Linux maintenance tasks with Bash and Python, reducing manual DBA toil.", "verification": "verified", "allowed_for_resume": true},
+         {"id": "kb:ach-7", "text": "Administered SQL and MongoDB databases supporting billing systems.", "verification": "verified", "allowed_for_resume": true}
+       ]}
+    ]
+  }
+}

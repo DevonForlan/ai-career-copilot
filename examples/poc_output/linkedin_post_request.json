@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "url": "https://api.linkedin.com/rest/posts",
+  "headers": {
+    "Authorization": "Bearer MOCK",
+    "LinkedIn-Version": "202611",
+    "X-Restli-Protocol-Version": "2.0.0",
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "author": "urn:li:person:MOCK",
+    "commentary": "Duplicate events are normal in CDC, not a bug.\n\nCDC delivery to Kafka is at-least-once by default, so a consumer restart can replay changes \\[C1\\]. If your MongoDB sink does plain inserts, replays create duplicates.\n\nThe fix is boring and reliable: upsert keyed by the source primary key, so applying the same change twice leaves the same document \\[C2\\]. Keep per-row ordering by using that key as the Kafka message key, because ordering only holds within a partition \\[C3\\].\n\nMy takeaway: treat every sink write as something that will run more than once.\n\nReferences\n\\[C1\\] S1  \\[C2\\] S2  \\[C3\\] S3\n\n#MongoDB #Kafka #DataEngineering",
+    "visibility": "PUBLIC",
+    "distribution": {
+      "feedDistribution": "MAIN_FEED",
+      "targetEntities": [],
+      "thirdPartyDistributionChannels": []
+    },
+    "lifecycleState": "PUBLISHED",
+    "isReshareDisabledByAuthor": false
+  }
+}

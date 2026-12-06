@@ -1,0 +1,59 @@
+{
+  "_note": "SYNTHETIC job postings in the public-ATS shapes, written for deterministic tests. Real public samples: jobs_<ats>_sample.json.",
+  "greenhouse": {
+    "jobs": [
+      {
+        "id": 9000001,
+        "title": "Senior Database Reliability Engineer, MongoDB",
+        "updated_at": "2026-11-20T10:00:00-05:00",
+        "first_published": "2026-11-18T10:00:00-05:00",
+        "location": {"name": "Singapore"},
+        "absolute_url": "https://boards.greenhouse.io/example/jobs/9000001",
+        "company_name": "Example Data Co",
+        "content": "&lt;p&gt;We run a global data platform.&lt;/p&gt;&lt;h3&gt;What you'll need&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;6+ years of experience operating databases in production&lt;/li&gt;&lt;li&gt;Deep MongoDB expertise including replica sets and sharding&lt;/li&gt;&lt;li&gt;Strong Linux and Python skills&lt;/li&gt;&lt;li&gt;Experience with Kafka or change data capture&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Nice to have&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;Kubernetes&lt;/li&gt;&lt;li&gt;Vector search or RAG experience&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Visa sponsorship is available for this role. Relocation assistance is provided.&lt;/p&gt;"
+      },
+      {
+        "id": 9000002,
+        "title": "Data Engineer",
+        "updated_at": "2026-11-21T10:00:00Z",
+        "location": {"name": "London, United Kingdom"},
+        "absolute_url": "https://boards.greenhouse.io/example/jobs/9000002",
+        "company_name": "Example Fintech",
+        "content": "&lt;h3&gt;Requirements&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;3+ years of data engineering experience&lt;/li&gt;&lt;li&gt;Spark, Airflow and SQL&lt;/li&gt;&lt;li&gt;Snowflake or Databricks&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Candidates must have the right to work in the UK. We are unable to sponsor visas for this position.&lt;/p&gt;"
+      }
+    ]
+  },
+  "lever": [
+    {
+      "id": "aaaaaaaa-0000-0000-0000-000000000003",
+      "text": "Solutions Engineer (APAC, Remote)",
+      "categories": {"location": "Remote - APAC", "team": "Sales Engineering", "commitment": "Full-time"},
+      "workplaceType": "remote",
+      "hostedUrl": "https://jobs.lever.co/example/aaaaaaaa-0000-0000-0000-000000000003",
+      "createdAt": 1763800000000,
+      "descriptionPlain": "Help customers adopt our streaming database. You will run technical discovery and proofs of concept.",
+      "lists": [
+        {"text": "Requirements", "content": "<li>5+ years in customer-facing technical roles</li><li>Hands-on with MongoDB or PostgreSQL</li><li>Comfortable with Kafka and data pipelines</li>"},
+        {"text": "Bonus", "content": "<li>Generative AI or LLM application experience</li>"}
+      ],
+      "additionalPlain": "",
+      "salaryRange": {"min": 150000, "max": 190000, "currency": "SGD", "interval": "per-year-salary"}
+    }
+  ],
+  "ashby": {
+    "jobs": [
+      {
+        "id": "bbbbbbbb-0000-0000-0000-000000000004",
+        "title": "Sr. Database Reliability Engineer - MongoDB",
+        "location": "Singapore",
+        "isRemote": false,
+        "workplaceType": "OnSite",
+        "employmentType": "FullTime",
+        "jobUrl": "https://jobs.ashbyhq.com/example/bbbbbbbb-0000-0000-0000-000000000004",
+        "publishedAt": "2026-11-19T00:00:00Z",
+        "descriptionPlain": "Duplicate of the Greenhouse role posted on a second board. Requirements: MongoDB, Linux.",
+        "compensation": {"summaryComponents": [{"compensationType": "Salary", "minValue": 140000, "maxValue": 180000, "currencyCode": "SGD"}]}
+      }
+    ]
+  }
+}

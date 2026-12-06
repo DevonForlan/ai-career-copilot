@@ -1,0 +1,7 @@
+[
+  {"id": "m1", "subject": "Thank you for applying to Example Data Co", "body": "Hi Alex, we have received your application for Senior Database Reliability Engineer.", "expect": "application_confirmation"},
+  {"id": "m2", "subject": "Next steps", "body": "Thanks for your interest! We'd like to schedule an interview with the hiring manager. Please book a time via calendly.com/example.", "expect": "interview_invite"},
+  {"id": "m3", "subject": "Your application", "body": "Unfortunately, we have decided to move forward with other candidates at this time.", "expect": "rejection"},
+  {"id": "m4", "subject": "Quick chat?", "body": "Hi Alex, I came across your profile and your background in MongoDB looks great.", "expect": "recruiter_reply"},
+  {"id": "m5", "subject": "Newsletter", "body": "Top 10 data engineering trends this week.", "expect": "other"}
+]

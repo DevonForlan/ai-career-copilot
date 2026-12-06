@@ -1,0 +1,127 @@
+{
+ "source": "https://himalayas.app/jobs/api?limit=5",
+ "accessed": "2026-12-06",
+ "http_status": 200,
+ "total": 122681,
+ "top_level_meta": {
+  "comments": "21/08/2026: Cursor pagination is now available and is the preferred way to page through the feed. Pass the nextCursor value from each response back as ?cursor=. It is faster than offset and will never return the same job twice. The offset parameter is deprecated and will be removed in a future release. 13/03/2026: The API has been updated to include the companySlug field in the response.",
+  "updatedAt": 1796538335,
+  "offset": 0,
+  "limit": 5,
+  "totalCount": 122681,
+  "nextCursor": "MjAyNi0xMi0wNlQwNjoyMzoxNy45MjI0NjVafDI2MjEzMTE"
+ },
+ "jobs": [
+  {
+   "title": "Account Manager",
+   "excerpt": "AVEVA is a global leader in industrial software.  Our cutting-edge solutions are used by thousands of enterprises to deliver the essentials of life – such as energy, infrastructure, chemicals and minerals – safely, efficiently and more sustainably.",
+   "companyName": "AVEVA",
+   "companySlug": "aveva",
+   "companyLogo": "https://cdn-images.himalayas.app/rhumcrioyx830znnelavjr5u2c28",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Mid-level"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "Poland"
+   ],
+   "timezoneRestrictions": [
+    1
+   ],
+   "categories": [
+    "Account-Manager",
+    "Sales-Account-Manager",
+    "Business-Development-Manager",
+    "Enterprise-Account-Executive"
+   ],
+   "parentCategories": [
+    "Sales"
+   ],
+   "description": "<p><b><a href=\"https://himalayas.app/companies/aveva\">AVEVA</a> is a global leader in industrial software. Our cutting-edge solutions are used by thousands of enterprises to deliver the essentials of life – such as energy, infrastructure, chemicals and minerals – safely, efficiently and more sustainably.</b></p><p><b>We’re the first software business in the world to have our sustainability targets validated by the SBTi, and we’ve been recognized for the transparency and ambition of our commitment to diversity, equity, and inclusion. We’ve also recently been named as one of the world’s most innovative companies.</b></p><p><b>If you’re a curious and collaborative person who wants to make a big impact through technology, then we want to hear from you! Find out more at <a href=\"https://himalayas.app/companies/aveva\">AVEVA</a> Careers.</b></p><p><b>For more information about our privacy policy and how to manage cookies, visit our </b><b>Privacy Policy</b><b>.</b></p><p><b>Job Title:</b> Account Manager</p><p><b>Location:</b> Poland Warsaw or Remote</p><p><b>Employment Type:</b> Full time</p><p><b>The Job</b>   </p><p>As an Account Manager specialising in the Growth and Territory Segment, you will be responsible for driving growth by selling <a href=\"https://himalayas.app/companies/aveva\">AVEVA</a>’s suite of products and services to new and growth customers in the process Industries.</p><p>Your role will be pivotal in expanding <a href=\"https://himalayas.app/companies/aveva\">AVEVA...[truncated]",
+   "pubDate": 1796538335,
+   "expiryDate": 1801722334,
+   "applicationLink": "https://himalayas.app/companies/aveva/jobs/account-manager?utm_source=api",
+   "guid": "https://himalayas.app/companies/aveva/jobs/account-manager"
+  },
+  {
+   "title": "Solutions Developer (585)",
+   "excerpt": "About the opportunity Build, configure, and deploy AI assistants, agents, and intelligent workflows for real-world enterprise applications with full US Central-time overlap.",
+   "companyName": "Ubiminds",
+   "companySlug": "ubiminds",
+   "companyLogo": "",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Mid-level"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "Brazil"
+   ],
+   "timezoneRestrictions": [
+    -5,
+    -4,
+    -3,
+    -2
+   ],
+   "categories": [
+    "Solutions-Developer",
+    "Low-Code-Developer",
+    "Automation-Developer",
+    "Integration-Developer",
+    "AI-Solutions-Engineer"
+   ],
+   "parentCategories": [
+    "Developer"
+   ],
+   "description": "<h3>About the opportunity</h3><p>Build, configure, and deploy AI assistants, agents, and intelligent workflows for real-world enterprise applications with full US Central-time overlap.</p><h3>About our client</h3><p>Our client specializes in industrial process control and automation technology, helping manufacturers improve performance while valuing strong relationships and top talent.</p><h3>What you'll do</h3><ul>\n<li><p>Turn architectural designs into working, tested, and documented solutions including AI assistants, agents, intelligent workflows, automations, and low-code applications.</p></li>\n<li><p>Configure prompts, instructions, actions, connectors, knowledge sources, permissions, and human-review steps in Copilot Studio, Power Automate, Power Apps, and Agentforce.</p></li>\n<li><p>Integrate solutions with Microsoft 365, SharePoint, Teams, Microsoft Graph, Salesforce, and enterprise ERP systems.</p></li>\n<li><p>Build rapid prototypes and proofs of concept to evaluate feasibility and value with architects and client teams.</p></li>\n<li><p>Execute test cases against acceptance criteria for accuracy, relevance, reliability, security, usability, performance, and cost.</p></li>\n<li><p>Prepare solutions for production including deployment packages, documentation, monitoring setup, support handoff, and promotion run under client change processes.</p></li>\n<li><p>Troubleshoot and improve live solutions using usage data and user feedback.</p></li>\n<li><p>Write technical docume...[truncated]",
+   "pubDate": 1796538266,
+   "expiryDate": 1801722265,
+   "applicationLink": "https://himalayas.app/companies/ubiminds/jobs/solutions-developer-585?utm_source=api",
+   "guid": "https://himalayas.app/companies/ubiminds/jobs/solutions-developer-585"
+  },
+  {
+   "title": "Employee and Labor Relations Specialist (Fully Remote)",
+   "excerpt": "Requirements: • Licensed Employment Law Attorney in good standing.",
+   "companyName": "FYI - For Your Information, Inc.",
+   "companySlug": "fyi-for-your-information-inc",
+   "companyLogo": "https://cdn-images.himalayas.app/a3rygysnrrw6mvnegxd2uvuqhlcr",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Mid-level"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "United States"
+   ],
+   "timezoneRestrictions": [
+    -10,
+    -9,
+    -8,
+    -7,
+    -6
+   ],
+   "categories": [
+    "Labor-and-Employee-Relations-Specialist",
+    "Labor-Relations-Specialist",
+    "Labor-Relations-Attorney",
+    "Labor-and-Employment-Counsel"
+   ],
+   "parentCategories": [],
+   "description": "<h3>Requirements:</h3><ul>\n<li>Licensed Employment Law Attorney in good standing.</li>\n<li>Demonstrated expertise in federal sector labor relations, including the application and interpretation of the Federal Service Labor-Management Relations Statute (5 U.S.C. Chapter 71).</li>\n<li>Extensive litigation experience, with substantial work as an agency representative or counsel in labor relations arbitrations.</li>\n<li>Proven success in handling grievance arbitrations, including case strategy development, witness preparation, evidentiary presentation, and post-hearing briefs.</li>\n<li>Expert-level ability to interpret and apply collective bargaining agreements (CBAs), memoranda of understanding (MOUs), and related labor-management agreements.</li>\n<li>Deep knowledge of the statutory and regulatory frameworks governing federal labor relations, including FLRA decisions and interactions with the MSPB, as well as related precedents.</li>\n<li>Exceptional legal research, analytical, and writing skills, including drafting arbitration briefs, exceptions, legal memoranda, and settlement agreements.</li>\n<li>Demonstrated ability to present cases effectively before third-party adjudicatory forums, including arbitrators and the Federal Labor Relations Authority (FLRA).</li>\n<li>Strong oral advocacy skills, including the examination and cross-examination of witnesses and persuasive legal argumentation.</li>\n<li>Ability to provide strategic labor relations advice to agency leadership and labo...[truncated]",
+   "pubDate": 1796538238,
+   "expiryDate": 1801722238,
+   "applicationLink": "https://himalayas.app/companies/fyi-for-your-information-inc/jobs/employee-and-labor-relations-specialist-fully-remote?utm_source=api",
+   "guid": "https://himalayas.app/companies/fyi-for-your-information-inc/jobs/employee-and-labor-relations-specialist-fully-remote"
+  }
+ ]
+}

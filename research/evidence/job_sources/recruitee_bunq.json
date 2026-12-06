@@ -1,0 +1,760 @@
+{
+ "source": "https://bunq.recruitee.com/api/offers/",
+ "accessed": "2026-12-06",
+ "http_status": 200,
+ "total": 16,
+ "top_level_meta": {},
+ "jobs": [
+  {
+   "position": 1676,
+   "salary": {
+    "max": null,
+    "min": null,
+    "period": null,
+    "currency": null
+   },
+   "experience_code": "mid_level",
+   "careers_url": "https://careers.bunq.com/o/product-owner-reporting",
+   "sharing_title": "Product Owner - Reporting",
+   "max_hours_per_week": "40",
+   "max_hours": 40,
+   "requirements": "<ul><li><p><strong>Stakeholder management:</strong> you get owners who don't report to you (finance, compliance, legal, engineering, branch managers) to deliver their part</p></li><li><p><strong>Project management:</strong> you run many tracks with fixed deadlines at once</p></li><li><p><strong>AI Builder:</strong> you've built fully working agents, not only prompts or skills, and can show the task, the tool, and the hours saved</p></li><li><p><strong>Turning requirements into specifications:</strong> you can take a regulation, policy or audit request and turn it into data needed, deadline, owner, and submission point</p></li><li><p><strong>Ownership mindset:</strong> you run your own projec...[truncated]",
+   "locations": [
+    {
+     "id": 39979,
+     "name": "Amsterdam",
+     "state": "Noord-Holland",
+     "country": "Netherlands",
+     "city": "Amsterdam",
+     "translations": {
+      "en": {
+       "name": "Amsterdam",
+       "city": "Amsterdam",
+       "postal_code": null,
+       "street": null,
+       "note": null
+      }
+     },
+     "country_code": "NL",
+     "state_code": "NH",
+     "postal_code": null,
+     "street": null,
+     "note": null
+    }
+   ],
+   "locations_question_type": "single_choice",
+   "country_code": "NL",
+   "updated_at": "2026-12-03 17:27:36 UTC",
+   "locations_question": "What is your preferred work location?",
+   "min_hours": 40,
+   "company_name": "bunq",
+   "options_cover_letter": "off",
+   "locations_question_required": true,
+   "city": "Amsterdam",
+   "postal_code": null,
+   "category_code": "banking",
+   "min_hours_per_week": "40",
+   "sharing_description": "bunq is expanding with full local branches in Ireland, Germany, Belgium, Spain, Austria and Portugal. Each one has to file its own regulatory reports, handle audits, and run PARPs (our Product Approva",
+   "department": null,
+   "state_code": "NH",
+   "dynamic_fields": [],
+   "title": "Product Owner - Reporting",
+   "options_photo": "off",
+   "country": "Netherlands",
+   "translations": {
+    "en": {
+     "description": "<p>bunq is expanding with full local branches in Ireland, Germany, Belgium, Spain, Austria and Portugal. Each one has to file its own regulatory reports, handle audits, and run PARPs (our Product Approval and Review Process, the risk check new products and significant changes pass before launch). As PO Reporting, you own all of it, across every country. You're the link between all the colleagues who own a piece of the puzzle, and you build agents so most of the reporting runs automatically.</p><p>Why it matters: Our users expect their bank to be compliant at all times. Missed or late reports can delay bunq's expansion.</p><p style=\"min-height: 1.7em;\"></p><p>Take Ownership: </p><ul><li><p>Ga...[truncated]",
+     "title": "Product Owner - Reporting",
+     "highlight": null,
+     "requirements": "<ul><li><p><strong>Stakeholder management:</strong> you get owners who don't report to you (finance, compliance, legal, engineering, branch managers) to deliver their part</p></li><li><p><strong>Project management:</strong> you run many tracks with fixed deadlines at once</p></li><li><p><strong>AI Builder:</strong> you've built fully working agents, not only prompts or skills, and can show the task, the tool, and the hours saved</p></li><li><p><strong>Turning requirements into specifications:</strong> you can take a regulation, policy or audit request and turn it into data needed, deadline, owner, and submission point</p></li><li><p><strong>Ownership mindset:</strong> you run your own projec...[truncated]",
+     "sharing_image": null,
+     "sharing_title": "Product Owner - Reporting",
+     "sharing_description": "bunq is expanding with full local branches in Ireland, Germany, Belgium, Spain, Austria and Portugal. Each one has to file its own regulatory reports, handle audits, and run PARPs (our Product Approva",
+     "locations_question": "What is your preferred work location?"
+    }
+   },
+   "education_code": "bachelor_degree",
+   "description": "<p>bunq is expanding with full local branches in Ireland, Germany, Belgium, Spain, Austria and Portugal. Each one has to file its own regulatory reports, handle audits, and run PARPs (our Product Approval and Review Process, the risk check new products and significant changes pass before launch). As PO Reporting, you own all of it, across every country. You're the link between all the colleagues who own a piece of the puzzle, and you build agents so most of the reporting runs automatically.</p><p>Why it matters: Our users expect their bank to be compliant at all times. Missed or late reports can delay bunq's expansion.</p><p style=\"min-height: 1.7em;\"></p><p>Take Ownership: </p><ul><li><p>Ga...[truncated]",
+   "open_questions": [
+    {
+     "id": 4550093,
+     "position": 1,
+     "options": {},
+     "required": true,
+     "body": "What country do you currently live in?",
+     "kind": "string",
+     "translations": {
+      "en": {
+       "body": "What country do you currently live in?"
+      }
+     },
+     "open_question_options": []
+    },
+    {
+     "id": 4550094,
+     "position": 2,
+     "options": {},
+     "required": false,
+     "body": "<p>💡 Each country has different rules for eligibility to work without requiring sponsorship.</p>\n<p><br />🇳🇱 <strong>Netherlands</strong>: You must be a Dutch/EU/EEA/Swiss citizen, or hold a valid Dutch residence permit with full work rights (e.g., refugee status, spousal visa, or permanent residence).<br /></p>\n\n<p><br /><strong>For this role, we are not sponsoring visas at the moment. But take a look at <strong><a target=\"_blank\" href=\"http://careers.bunq.com/\" rel=\"noopener\">careers.bunq.com</a> </strong>- you might find another exciting role that’s a great fit! <strong>🌈</strong></strong></p>\n<p><strong><br /></strong><br /></p>",
+     "kind": "infobox",
+     "translations": {
+      "en": {
+       "body": "<p>💡 Each country has different rules for eligibility to work without requiring sponsorship.</p>\n<p><br />🇳🇱 <strong>Netherlands</strong>: You must be a Dutch/EU/EEA/Swiss citizen, or hold a valid Dutch residence permit with full work rights (e.g., refugee status, spousal visa, or permanent residence).<br /></p>\n\n<p><br /><strong>For this role, we are not sponsoring visas at the moment. But take a look at <strong><a target=\"_blank\" href=\"http://careers.bunq.com/\" rel=\"noopener\">careers.bunq.com</a> </strong>- you might find another exciting role that’s a great fit! <strong>🌈</strong></strong></p>\n<p><strong><br /></strong><br /></p>"
+      }
+     },
+     "open_question_options": []
+    },
+    {
+     "id": 4550095,
+     "position": 3,
+     "options": {},
+     "required": true,
+     "body": "Which visa situation fits you best?",
+     "kind": "single_choice",
+     "translations": {
+      "en": {
+       "body": "Which visa situation fits you best?"
+      }
+     },
+     "open_question_options": [
+      {
+       "id": 7013304,
+       "position": 0,
+       "body": "NL: I am a EU/EEA/Swiss citizen",
+       "translations": {
+        "en": {
+         "body": "NL: I am a EU/EEA/Swiss citizen"
+        }
+       }
+      },
+      {
+       "id": 7013305,
+       "position": 1,
+       "body": "NL: I am on a spousal visa / search year visa / under the reduced salary criterion",
+       "translations": {
+        "en": {
+         "body": "NL: I am on a spousal visa / search year visa / under the reduced salary criterion"
+        }
+       }
+      },
+      {
+       "id": 7013306,
+       "position": 2,
+       "body": "NL: I require visa sponsorship and I am under 29 years of age",
+       "translations": {
+        "en": {
+         "body": "NL: I require visa sponsorship and I am under 29 years of age"
+        }
+       }
+      },
+      {
+       "id": 7013307,
+       "position": 3,
+       "body": "NL: I require visa sponsorship and I am over 29 years of age",
+       "translations": {
+        "en": {
+         "body": "NL: I require visa sponsorship and I am over 29 years of age"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": 4550096,
+     "position": 4,
+     "options": {},
+     "required": false,
+     "body": "<p><strong>💡 Important Info: At bunq, our working language is English. Fluency in both writing and speaking English is a must for all roles in all locations.</strong></p>",
+     "kind": "infobox",
+     "translations": {
+      "en": {
+       "body": "<p><strong>💡 Important Info: At bunq, our working language is English. Fluency in both writing and speaking English is a must for all roles in all locations.</strong></p>"
+      }
+     },
+     "open_question_options": []
+    },
+    {
+     "id": 4550097,
+     "position": 5,
+     "options": {},
+     "required": true,
+     "body": "How do you assess your writing and speaking English skills?",
+     "kind": "single_choice",
+     "translations": {
+      "en": {
+       "body": "How do you assess your writing and speaking English skills?"
+      }
+     },
+     "open_question_options": [
+      {
+       "id": 7013308,
+       "position": 0,
+       "body": "Beginner",
+       "translations": {
+        "en": {
+         "body": "Beginner"
+        }
+       }
+      },
+      {
+       "id": 7013309,
+       "position": 1,
+       "body": "Intermediate",
+       "translations": {
+        "en": {
+         "body": "Intermediate"
+        }
+       }
+      },
+      {
+       "id": 7013310,
+       "position": 2,
+       "body": "Upper Intermediate",
+       "translations": {
+        "en": {
+         "body": "Upper Intermediate"
+        }
+       }
+      },
+      {
+       "id": 7013311,
+       "position": 3,
+       "body": "Advanced",
+       "translations": {
+        "en": {
+         "body": "Advanced"
+        }
+       }
+      },
+      {
+       "id": 7013312,
+       "position": 4,
+       "body": "Native",
+       "translations": {
+        "en": {
+         "body": "Native"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "on_site": false,
+   "employment_type_code": "fulltime_permanent",
+   "options_phone": "required",
+   "hybrid": true,
+   "options_salutation": "off",
+   "location": "Amsterdam, Noord-Holland, Netherlands",
+   "careers_apply_url": "https://careers.bunq.com/o/product-owner-reporting/c/new",
+   "slug": "product-owner-reporting",
+   "remote": false,
+   "tags": [],
+   "location_question_visible": false,
+   "sharing_image": null,
+   "cover_image": null,
+   "id": 2854395,
+   "mailbox_email": "job.9y3b1@bunq.recruitee.com",
+   "published_at": "2026-12-03 13:26:40 UTC",
+   "options_cv": "off",
+   "highlight": null,
+   "state_name": "Noord-Holland",
+   "created_at": "2026-12-03 12:20:01 UTC",
+   "close_at": null,
+   "guid": "9y3b1",
+   "status": "published",
+   "options_title": "off"
+  },
+  {
+   "position": 1667,
+   "salary": {
+    "max": null,
+    "min": null,
+    "period": null,
+    "currency": null
+   },
+   "experience_code": "experienced",
+   "careers_url": "https://careers.bunq.com/o/branch-manager-france-italy",
+   "sharing_title": "Branch Manager France & Italy",
+   "max_hours_per_week": "40",
+   "max_hours": 40,
+   "requirements": "<ul><li><p>You've been the primary named contact for a financial regulator, and know what the ACPR or the Banca d'Italia expects in practice.</p></li><li><p>You've delivered a regulated entity setup, license change or passporting project to a hard external deadline.</p></li><li><p>You know French or Italian AML/CFT requirements in depth, are familiar with the other, and can turn requirements into controls through gap analysis.</p></li><li><p>You build AI agents that do recurring work, and you critically check what they produce.</p></li><li><p>You speak French and Italian fluently.</p></li><li><p>You're based in France, ideally Paris, and can travel to Paris about once a month and/or to Milan...[truncated]",
+   "locations": [
+    {
+     "id": 39996,
+     "name": "Paris",
+     "state": "Île-de-France",
+     "country": "France",
+     "city": "Paris",
+     "translations": {
+      "en": {
+       "name": "Paris",
+       "city": "Paris",
+       "postal_code": null,
+       "street": null,
+       "note": null
+      }
+     },
+     "country_code": "FR",
+     "state_code": "IDF",
+     "postal_code": null,
+     "street": null,
+     "note": null
+    }
+   ],
+   "locations_question_type": "single_choice",
+   "country_code": "FR",
+   "updated_at": "2026-11-30 09:07:22 UTC",
+   "locations_question": "What is your preferred work location?",
+   "min_hours": 40,
+   "company_name": "bunq",
+   "options_cover_letter": "off",
+   "locations_question_required": true,
+   "city": "Paris",
+   "postal_code": null,
+   "category_code": "banking",
+   "min_hours_per_week": "40",
+   "sharing_description": "At bunq, we're on a mission to Make Life Easy for our users by creating the most user-centric banking experience out there. In France and Italy, that means being a bank that's truly here, not just on ",
+   "department": "Support & Operations",
+   "state_code": "IDF",
+   "dynamic_fields": [],
+   "title": "Branch Manager France & Italy",
+   "options_photo": "off",
+   "country": "France",
+   "translations": {
+    "en": {
+     "description": "<p style=\"text-align:start;\">At bunq, we're on a mission to Make Life Easy for our users by creating the most user-centric banking experience out there. In France and Italy, that means being a bank that's truly here, not just on paper.</p><p style=\"text-align:start;\">That's where you come in. As our&nbsp;<strong>Branch Manager, France &amp; Italy</strong>, you'll be the person regulators in both countries know by name. You'll hold the accountability that AI can't: your name on the branch, the relationship with the regulator, and the calls that don't have a rulebook answer. This is a first-line role with no commercial mandate, so your focus is keeping both branches compliant and running.</p><...[truncated]",
+     "title": "Branch Manager France & Italy",
+     "highlight": null,
+     "requirements": "<ul><li><p>You've been the primary named contact for a financial regulator, and know what the ACPR or the Banca d'Italia expects in practice.</p></li><li><p>You've delivered a regulated entity setup, license change or passporting project to a hard external deadline.</p></li><li><p>You know French or Italian AML/CFT requirements in depth, are familiar with the other, and can turn requirements into controls through gap analysis.</p></li><li><p>You build AI agents that do recurring work, and you critically check what they produce.</p></li><li><p>You speak French and Italian fluently.</p></li><li><p>You're based in France, ideally Paris, and can travel to Paris about once a month and/or to Milan...[truncated]",
+     "sharing_image": null,
+     "sharing_title": "Branch Manager France & Italy",
+     "sharing_description": "At bunq, we're on a mission to Make Life Easy for our users by creating the most user-centric banking experience out there. In France and Italy, that means being a bank that's truly here, not just on ",
+     "locations_question": "What is your preferred work location?"
+    }
+   },
+   "education_code": "professional",
+   "description": "<p style=\"text-align:start;\">At bunq, we're on a mission to Make Life Easy for our users by creating the most user-centric banking experience out there. In France and Italy, that means being a bank that's truly here, not just on paper.</p><p style=\"text-align:start;\">That's where you come in. As our&nbsp;<strong>Branch Manager, France &amp; Italy</strong>, you'll be the person regulators in both countries know by name. You'll hold the accountability that AI can't: your name on the branch, the relationship with the regulator, and the calls that don't have a rulebook answer. This is a first-line role with no commercial mandate, so your focus is keeping both branches compliant and running.</p><...[truncated]",
+   "open_questions": [
+    {
+     "id": 4534219,
+     "position": 1,
+     "options": {},
+     "required": true,
+     "body": "What country do you currently live in?",
+     "kind": "string",
+     "translations": {
+      "en": {
+       "body": "What country do you currently live in?"
+      }
+     },
+     "open_question_options": []
+    },
+    {
+     "id": 4534220,
+     "position": 2,
+     "options": {},
+     "required": false,
+     "body": "<p>For this role, we’re not sponsoring visas at the moment.</p>\n<p><br />But no worries, you can explore exciting opportunities in the Netherlands or Türkiye instead! Check them out at <strong><strong><a target=\"_blank\" href=\"http://careers.bunq.com/\" rel=\"noopener\">careers.bunq.com</a> </strong></strong>🌍✨<br /></p>\n",
+     "kind": "infobox",
+     "translations": {
+      "en": {
+       "body": "<p>For this role, we’re not sponsoring visas at the moment.</p>\n<p><br />But no worries, you can explore exciting opportunities in the Netherlands or Türkiye instead! Check them out at <strong><strong><a target=\"_blank\" href=\"http://careers.bunq.com/\" rel=\"noopener\">careers.bunq.com</a> </strong></strong>🌍✨<br /></p>\n"
+      }
+     },
+     "open_question_options": []
+    },
+    {
+     "id": 4534221,
+     "position": 3,
+     "options": {},
+     "required": true,
+     "body": "Are you eligible to work in the country you're applying to, without requiring sponsorship or a visa?",
+     "kind": "single_choice",
+     "translations": {
+      "en": {
+       "body": "Are you eligible to work in the country you're applying to, without requiring sponsorship or a visa?"
+      }
+     },
+     "open_question_options": [
+      {
+       "id": 6987147,
+       "position": 0,
+       "body": "I do not require visa sponsorship",
+       "translations": {
+        "en": {
+         "body": "I do not require visa sponsorship"
+        }
+       }
+      },
+      {
+       "id": 6987148,
+       "position": 1,
+       "body": "I require visa sponsorship",
+       "translations": {
+        "en": {
+         "body": "I require visa sponsorship"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": 4534222,
+     "position": 4,
+     "options": {},
+     "required": false,
+     "body": "<p><strong>💡 Important Info: At bunq, our working language is English. Fluency in both writing and speaking English is a must for all roles in all locations.</strong></p>",
+     "kind": "infobox",
+     "translations": {
+      "en": {
+       "body": "<p><strong>💡 Important Info: At bunq, our working language is English. Fluency in both writing and speaking English is a must for all roles in all locations.</strong></p>"
+      }
+     },
+     "open_question_options": []
+    },
+    {
+     "id": 4534223,
+     "position": 5,
+     "options": {},
+     "required": true,
+     "body": "How do you assess your writing and speaking English skills?",
+     "kind": "single_choice",
+     "translations": {
+      "en": {
+       "body": "How do you assess your writing and speaking English skills?"
+      }
+     },
+     "open_question_options": [
+      {
+       "id": 6987149,
+       "position": 0,
+       "body": "Beginner",
+       "translations": {
+        "en": {
+         "body": "Beginner"
+        }
+       }
+      },
+      {
+       "id": 6987150,
+       "position": 1,
+       "body": "Intermediate",
+       "translations": {
+        "en": {
+         "body": "Intermediate"
+        }
+       }
+      },
+      {
+       "id": 6987151,
+       "position": 2,
+       "body": "Upper Intermediate",
+       "translations": {
+        "en": {
+         "body": "Upper Intermediate"
+        }
+       }
+      },
+      {
+       "id": 6987152,
+       "position": 3,
+       "body": "Advanced",
+       "translations": {
+        "en": {
+         "body": "Advanced"
+        }
+       }
+      },
+      {
+       "id": 6987153,
+       "position": 4,
+       "body": "Native",
+       "translations": {
+        "en": {
+         "body": "Native"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "on_site": false,
+   "employment_type_code": "fulltime_permanent",
+   "options_phone": "required",
+   "hybrid": true,
+   "options_salutation": "off",
+   "location": "Paris, Île-de-France, France",
+   "careers_apply_url": "https://careers.bunq.com/o/branch-manager-france-italy/c/new",
+   "slug": "branch-manager-france-italy",
+   "remote": false,
+   "tags": [],
+   "location_question_visible": false,
+   "sharing_image": null,
+   "cover_image": null,
+   "id": 2844268,
+   "mailbox_email": "job.3dosc@bunq.recruitee.com",
+   "published_at": "2026-11-27 15:40:24 UTC",
+   "options_cv": "off",
+   "highlight": null,
+   "state_name": "Île-de-France",
+   "created_at": "2026-11-27 13:37:21 UTC",
+   "close_at": null,
+   "guid": "3dosc",
+   "status": "published",
+   "options_title": "off"
+  },
+  {
+   "position": 1663,
+   "salary": {
+    "max": null,
+    "min": null,
+    "period": "month",
+    "currency": "EUR"
+   },
+   "experience_code": "mid_level",
+   "careers_url": "https://careers.bunq.com/o/compliance-agent-legal-account-restriction-3",
+   "sharing_title": "Compliance Agent (Legal Account Restriction)",
+   "max_hours_per_week": "40",
+   "max_hours": 40,
+   "requirements": "<ul><li><p>You work carefully and accurately, even when the queue is busy</p></li></ul><ul><li><p>You can explain a complicated legal situation calmly and clearly to someone who is stressed</p></li><li><p>You make sound decisions when legal information is incomplete or unclear, and you know when to ask for a second opinion</p></li><li><p>You’re structured and keep your accuracy high when the pace picks up</p></li><li><p>You’re comfortable using AI tools and checking what they produce</p></li><li><p>You speak English fluently and you’re available for weekend shifts</p></li><li><p>Knowledge of garnishment, bankruptcy, or guardianship is a plus, but we’ll train you</p><p style=\"min-height: 1.7e...[truncated]",
+   "locations": [
+    {
+     "id": 39977,
+     "name": "Istanbul",
+     "state": "İstanbul",
+     "country": "Türkiye",
+     "city": "İstanbul",
+     "translations": {
+      "en": {
+       "name": "Istanbul",
+       "city": "İstanbul",
+       "postal_code": null,
+       "street": null,
+       "note": null
+      }
+     },
+     "country_code": "TR",
+     "state_code": "34",
+     "postal_code": null,
+     "street": null,
+     "note": null
+    }
+   ],
+   "locations_question_type": "multiple_choice",
+   "country_code": "TR",
+   "updated_at": "2026-11-27 08:43:15 UTC",
+   "locations_question": "What is your preferred work location?",
+   "min_hours": 40,
+   "company_name": "bunq",
+   "options_cover_letter": "off",
+   "locations_question_required": true,
+   "city": "İstanbul",
+   "postal_code": null,
+   "category_code": "banking",
+   "min_hours_per_week": "40",
+   "sharing_description": "When a legal claim hits Eva’s money, she needs to understand what’s happening and what it means for her, quickly and clearly. As our Legal Account Restrictions Agent, you handle those cases: you carry",
+   "department": "Support & Operations",
+   "state_code": "34",
+   "dynamic_fields": [],
+   "title": "Compliance Agent (Legal Account Restriction)",
+   "options_photo": "off",
+   "country": "Türkiye",
+   "translations": {
+    "en": {
+     "description": "<p>When a legal claim hits Eva’s money, she needs to understand what’s happening and what it means for her, quickly and clearly. As our Legal Account Restrictions Agent, you handle those cases: you carry out garnishments, bankruptcies, and guardianships correctly, and you explain them to Eva calmly, in plain language.</p><p style=\"min-height: 1.7em;\"></p><p>Up for this? Kick off your application by taking our assessment and find out if bunq is your perfect match! ⚖️</p><p style=\"min-height: 1.7em;\"></p><p><strong>Take ownership</strong></p><p>As our Legal Account Restrictions Agent, you’ll run your cases with minimal supervision.</p><ul><li><p>Process garnishment, bankruptcy, and guardianshi...[truncated]",
+     "title": "Compliance Agent (Legal Account Restriction)",
+     "highlight": null,
+     "requirements": "<ul><li><p>You work carefully and accurately, even when the queue is busy</p></li></ul><ul><li><p>You can explain a complicated legal situation calmly and clearly to someone who is stressed</p></li><li><p>You make sound decisions when legal information is incomplete or unclear, and you know when to ask for a second opinion</p></li><li><p>You’re structured and keep your accuracy high when the pace picks up</p></li><li><p>You’re comfortable using AI tools and checking what they produce</p></li><li><p>You speak English fluently and you’re available for weekend shifts</p></li><li><p>Knowledge of garnishment, bankruptcy, or guardianship is a plus, but we’ll train you</p><p style=\"min-height: 1.7e...[truncated]",
+     "sharing_image": null,
+     "sharing_title": "Compliance Agent (Legal Account Restriction)",
+     "sharing_description": "When a legal claim hits Eva’s money, she needs to understand what’s happening and what it means for her, quickly and clearly. As our Legal Account Restrictions Agent, you handle those cases: you carry",
+     "locations_question": "What is your preferred work location?"
+    }
+   },
+   "education_code": "professional",
+   "description": "<p>When a legal claim hits Eva’s money, she needs to understand what’s happening and what it means for her, quickly and clearly. As our Legal Account Restrictions Agent, you handle those cases: you carry out garnishments, bankruptcies, and guardianships correctly, and you explain them to Eva calmly, in plain language.</p><p style=\"min-height: 1.7em;\"></p><p>Up for this? Kick off your application by taking our assessment and find out if bunq is your perfect match! ⚖️</p><p style=\"min-height: 1.7em;\"></p><p><strong>Take ownership</strong></p><p>As our Legal Account Restrictions Agent, you’ll run your cases with minimal supervision.</p><ul><li><p>Process garnishment, bankruptcy, and guardianshi...[truncated]",
+   "open_questions": [
+    {
+     "id": 4521826,
+     "position": 1,
+     "options": {},
+     "required": true,
+     "body": "What country do you currently live in?",
+     "kind": "string",
+     "translations": {
+      "en": {
+       "body": "What country do you currently live in?"
+      }
+     },
+     "open_question_options": []
+    },
+    {
+     "id": 4521827,
+     "position": 2,
+     "options": {},
+     "required": false,
+     "body": "<p>💡 Each country has different rules for eligibility to work without requiring sponsorship.<br /><br /></p>\n\n<p>🇹🇷 <strong>Turkey</strong>: You must be a Turkish citizen, hold a Turquoise Card, refugee status, or a permanent residency/work permit (student/family/temporary residencies are not eligible to work without company sponsorship).</p>\n<p><br /><strong>For this role, we are not sponsoring visas at the moment. But take a look at <strong><a target=\"_blank\" href=\"http://careers.bunq.com/\" rel=\"noopener\">careers.bunq.com</a> </strong>- you might find another exciting role that’s a great fit! <strong>🌈</strong></strong></p>\n<p><strong><br /></strong><br /></p>",
+     "kind": "infobox",
+     "translations": {
+      "en": {
+       "body": "<p>💡 Each country has different rules for eligibility to work without requiring sponsorship.<br /><br /></p>\n\n<p>🇹🇷 <strong>Turkey</strong>: You must be a Turkish citizen, hold a Turquoise Card, refugee status, or a permanent residency/work permit (student/family/temporary residencies are not eligible to work without company sponsorship).</p>\n<p><br /><strong>For this role, we are not sponsoring visas at the moment. But take a look at <strong><a target=\"_blank\" href=\"http://careers.bunq.com/\" rel=\"noopener\">careers.bunq.com</a> </strong>- you might find another exciting role that’s a great fit! <strong>🌈</strong></strong></p>\n<p><strong><br /></strong><br /></p>"
+      }
+     },
+     "open_question_options": []
+    },
+    {
+     "id": 4521828,
+     "position": 3,
+     "options": {},
+     "required": true,
+     "body": "Which visa situation fits you best? ",
+     "kind": "single_choice",
+     "translations": {
+      "en": {
+       "body": "Which visa situation fits you best? "
+      }
+     },
+     "open_question_options": [
+      {
+       "id": 6968314,
+       "position": 0,
+       "body": "TR: I am Turkish citizen",
+       "translations": {
+        "en": {
+         "body": "TR: I am Turkish citizen"
+        }
+       }
+      },
+      {
+       "id": 6968315,
+       "position": 1,
+       "body": "TR: I have a Turkish permanent residency / working permit / Turquoise Card / official refugee or subsidiary protection status",
+       "translations": {
+        "en": {
+         "body": "TR: I have a Turkish permanent residency / working permit / Turquoise Card / official refugee or subsidiary protection status"
+        }
+       }
+      },
+      {
+       "id": 6968316,
+       "position": 2,
+       "body": "TR: I need visa sponsorship / I have a short-term, long-term, family or student permit",
+       "translations": {
+        "en": {
+         "body": "TR: I need visa sponsorship / I have a short-term, long-term, family or student permit"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": 4521829,
+     "position": 4,
+     "options": {},
+     "required": false,
+     "body": "<p><strong>💡 Important Info: At bunq, our working language is English. Fluency in both writing and speaking English is a must for all roles in all locations.</strong></p>",
+     "kind": "infobox",
+     "translations": {
+      "en": {
+       "body": "<p><strong>💡 Important Info: At bunq, our working language is English. Fluency in both writing and speaking English is a must for all roles in all locations.</strong></p>"
+      }
+     },
+     "open_question_options": []
+    },
+    {
+     "id": 4521830,
+     "position": 5,
+     "options": {},
+     "required": true,
+     "body": "How do you assess your writing and speaking English skills?",
+     "kind": "single_choice",
+     "translations": {
+      "en": {
+       "body": "How do you assess your writing and speaking English skills?"
+      }
+     },
+     "open_question_options": [
+      {
+       "id": 6968319,
+       "position": 0,
+       "body": "Beginner",
+       "translations": {
+        "en": {
+         "body": "Beginner"
+        }
+       }
+      },
+      {
+       "id": 6968320,
+       "position": 1,
+       "body": "Intermediate",
+       "translations": {
+        "en": {
+         "body": "Intermediate"
+        }
+       }
+      },
+      {
+       "id": 6968321,
+       "position": 2,
+       "body": "Upper Intermediate",
+       "translations": {
+        "en": {
+         "body": "Upper Intermediate"
+        }
+       }
+      },
+      {
+       "id": 6968322,
+       "position": 3,
+       "body": "Advanced",
+       "translations": {
+        "en": {
+         "body": "Advanced"
+        }
+       }
+      },
+      {
+       "id": 6968323,
+       "position": 4,
+       "body": "Native",
+       "translations": {
+        "en": {
+         "body": "Native"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "on_site": false,
+   "employment_type_code": "fulltime_fixed_term",
+   "options_phone": "required",
+   "hybrid": true,
+   "options_salutation": "off",
+   "location": "İstanbul, İstanbul, Türkiye",
+   "careers_apply_url": "https://careers.bunq.com/o/compliance-agent-legal-account-restriction-3/c/new",
+   "slug": "compliance-agent-legal-account-restriction-3",
+   "remote": false,
+   "tags": [
+    "E2",
+    "Operations",
+    "Promise Keeper"
+   ],
+   "location_question_visible": false,
+   "sharing_image": null,
+   "cover_image": null,
+   "id": 2837107,
+   "mailbox_email": "job.33ghb@bunq.recruitee.com",
+   "published_at": "2026-11-24 10:10:44 UTC",
+   "options_cv": "off",
+   "highlight": null,
+   "state_name": "İstanbul",
+   "created_at": "2026-11-23 11:26:49 UTC",
+   "close_at": null,
+   "guid": "33ghb",
+   "status": "published",
+   "options_title": "off"
+  }
+ ]
+}

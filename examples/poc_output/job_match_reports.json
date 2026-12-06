@@ -1,0 +1,443 @@
+[
+  {
+    "job": "Example Data Co — Senior Database Reliability Engineer, MongoDB (Singapore)",
+    "score": 87.5,
+    "hard_fail": null,
+    "recommendation": "strong match — prioritise",
+    "report": {
+      "rubric_version": "rubric-v1",
+      "score": 87.5,
+      "hard_fail": null,
+      "dimensions": [
+        {
+          "name": "required_skills",
+          "score": 0.943,
+          "weight": 0.4,
+          "matched": [
+            "MongoDB",
+            "Replica Sets / HA",
+            "Sharding",
+            "Kafka",
+            "CDC",
+            "Python",
+            "Linux"
+          ],
+          "missing": [],
+          "unknown": [],
+          "evidence": [
+            {
+              "jd": "Deep MongoDB expertise including replica sets and sharding",
+              "user_record": "kb:exp-1",
+              "level": "expert",
+              "credit": 1.0
+            },
+            {
+              "jd": "Deep MongoDB expertise including replica sets and sharding",
+              "user_record": "kb:exp-1",
+              "level": "expert",
+              "credit": 1.0
+            },
+            {
+              "jd": "Deep MongoDB expertise including replica sets and sharding",
+              "user_record": "kb:exp-1",
+              "level": "proficient",
+              "credit": 0.9
+            },
+            {
+              "jd": "Experience with Kafka or change data capture",
+              "user_record": "kb:exp-2",
+              "level": "proficient",
+              "credit": 0.9
+            },
+            {
+              "jd": "Experience with Kafka or change data capture",
+              "user_record": "kb:exp-2",
+              "level": "proficient",
+              "credit": 0.9
+            },
+            {
+              "jd": "Strong Linux and Python skills",
+              "user_record": "kb:proj-1",
+              "level": "proficient",
+              "credit": 0.9
+            },
+            {
+              "jd": "Strong Linux and Python skills",
+              "user_record": "kb:exp-1",
+              "level": "expert",
+              "credit": 1.0
+            }
+          ],
+          "note": ""
+        },
+        {
+          "name": "preferred_skills",
+          "score": 0.283,
+          "weight": 0.1,
+          "matched": [
+            "RAG",
+            "Vector Search"
+          ],
+          "missing": [
+            "Kubernetes"
+          ],
+          "unknown": [],
+          "evidence": [
+            {
+              "jd": "Kubernetes",
+              "user_record": null
+            },
+            {
+              "jd": "Vector search or RAG experience",
+              "user_record": "kb:proj-2",
+              "level": "working",
+              "credit": 0.6
+            },
+            {
+              "jd": "Vector search or RAG experience",
+              "user_record": "kb:learn-1",
+              "level": "learning",
+              "credit": 0.25
+            }
+          ],
+          "note": ""
+        },
+        {
+          "name": "experience",
+          "score": 1.0,
+          "weight": 0.2,
+          "matched": [
+            "9y ≥ 6y"
+          ],
+          "missing": [],
+          "unknown": [],
+          "evidence": [
+            {
+              "jd": "6+ years of experience operating databases in production",
+              "user_record": "kb:exp-1"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "name": "location",
+          "score": 0.8,
+          "weight": 0.15,
+          "matched": [
+            "unknown in target country (Singapore)"
+          ],
+          "missing": [],
+          "unknown": [],
+          "evidence": [],
+          "note": ""
+        },
+        {
+          "name": "visa",
+          "score": 1.0,
+          "weight": 0.1,
+          "matched": [
+            "sponsorship explicitly offered"
+          ],
+          "missing": [],
+          "unknown": [],
+          "evidence": [
+            {
+              "jd": "Visa sponsorship is available for this role.",
+              "status": "CONFIRMED_AVAILABLE"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "name": "role_fit",
+          "score": 1.0,
+          "weight": 0.05,
+          "matched": [
+            "Senior Database Reliability Engineer, MongoDB"
+          ],
+          "missing": [],
+          "unknown": [],
+          "evidence": [],
+          "note": ""
+        }
+      ],
+      "recommendation": "strong match — prioritise",
+      "resume_suggestions": [
+        "Surface verified 'MongoDB' experience near the top of the resume (JD asks for it).",
+        "Surface verified 'Replica Sets / HA' experience near the top of the resume (JD asks for it).",
+        "Surface verified 'Sharding' experience near the top of the resume (JD asks for it).",
+        "Surface verified 'Kafka' experience near the top of the resume (JD asks for it).",
+        "Surface verified 'CDC' experience near the top of the resume (JD asks for it).",
+        "Surface verified 'Python' experience near the top of the resume (JD asks for it)."
+      ]
+    }
+  },
+  {
+    "job": "Example Stream Co — Solutions Engineer (APAC, Remote) (Remote - APAC)",
+    "score": 85.6,
+    "hard_fail": null,
+    "recommendation": "strong match — prioritise",
+    "report": {
+      "rubric_version": "rubric-v1",
+      "score": 85.6,
+      "hard_fail": null,
+      "dimensions": [
+        {
+          "name": "required_skills",
+          "score": 0.74,
+          "weight": 0.4,
+          "matched": [
+            "Customer-facing",
+            "MongoDB",
+            "Kafka",
+            "Data Pipelines / ETL"
+          ],
+          "missing": [
+            "PostgreSQL"
+          ],
+          "unknown": [],
+          "evidence": [
+            {
+              "jd": "Help customers adopt our streaming database.",
+              "user_record": "kb:exp-1",
+              "level": "proficient",
+              "credit": 0.9
+            },
+            {
+              "jd": "Hands-on with MongoDB or PostgreSQL",
+              "user_record": "kb:exp-1",
+              "level": "expert",
+              "credit": 1.0
+            },
+            {
+              "jd": "Hands-on with MongoDB or PostgreSQL",
+              "user_record": null
+            },
+            {
+              "jd": "Comfortable with Kafka and data pipelines",
+              "user_record": "kb:exp-2",
+              "level": "proficient",
+              "credit": 0.9
+            },
+            {
+              "jd": "Comfortable with Kafka and data pipelines",
+              "user_record": "kb:exp-2",
+              "level": "proficient",
+              "credit": 0.9
+            }
+          ],
+          "note": ""
+        },
+        {
+          "name": "preferred_skills",
+          "score": 0.6,
+          "weight": 0.1,
+          "matched": [
+            "LLM",
+            "Generative AI"
+          ],
+          "missing": [],
+          "unknown": [],
+          "evidence": [
+            {
+              "jd": "Generative AI or LLM application experience",
+              "user_record": "kb:proj-2",
+              "level": "working",
+              "credit": 0.6
+            },
+            {
+              "jd": "Generative AI or LLM application experience",
+              "user_record": "kb:proj-2",
+              "level": "working",
+              "credit": 0.6
+            }
+          ],
+          "note": ""
+        },
+        {
+          "name": "experience",
+          "score": 1.0,
+          "weight": 0.2,
+          "matched": [
+            "9y ≥ 3y"
+          ],
+          "missing": [],
+          "unknown": [],
+          "evidence": [],
+          "note": "no explicit years in JD; using seniority 'mid_or_unspecified' ⇒ ~3y"
+        },
+        {
+          "name": "location",
+          "score": 1.0,
+          "weight": 0.15,
+          "matched": [
+            "remote (Remote - APAC)"
+          ],
+          "missing": [],
+          "unknown": [],
+          "evidence": [],
+          "note": ""
+        },
+        {
+          "name": "visa",
+          "score": 1.0,
+          "weight": 0.1,
+          "matched": [],
+          "missing": [],
+          "unknown": [
+            "confirm remote role can be done from home country (payroll/EOR)"
+          ],
+          "evidence": [],
+          "note": "sponsorship not needed for this arrangement"
+        },
+        {
+          "name": "role_fit",
+          "score": 1.0,
+          "weight": 0.05,
+          "matched": [
+            "Solutions Engineer (APAC, Remote)"
+          ],
+          "missing": [],
+          "unknown": [],
+          "evidence": [],
+          "note": ""
+        }
+      ],
+      "recommendation": "strong match — prioritise",
+      "resume_suggestions": [
+        "Surface verified 'Customer-facing' experience near the top of the resume (JD asks for it).",
+        "Surface verified 'MongoDB' experience near the top of the resume (JD asks for it).",
+        "Surface verified 'Kafka' experience near the top of the resume (JD asks for it).",
+        "Surface verified 'Data Pipelines / ETL' experience near the top of the resume (JD asks for it).",
+        "Surface verified 'LLM' experience near the top of the resume (JD asks for it).",
+        "Surface verified 'Generative AI' experience near the top of the resume (JD asks for it)."
+      ]
+    }
+  },
+  {
+    "job": "Example Fintech — Data Engineer (London, United Kingdom)",
+    "score": 46.8,
+    "hard_fail": "JD explicitly states no visa sponsorship",
+    "recommendation": "skip",
+    "report": {
+      "rubric_version": "rubric-v1",
+      "score": 46.8,
+      "hard_fail": "JD explicitly states no visa sponsorship",
+      "dimensions": [
+        {
+          "name": "required_skills",
+          "score": 0.12,
+          "weight": 0.4,
+          "matched": [
+            "SQL"
+          ],
+          "missing": [
+            "Spark",
+            "Airflow",
+            "Snowflake",
+            "Databricks"
+          ],
+          "unknown": [],
+          "evidence": [
+            {
+              "jd": "Spark, Airflow and SQL",
+              "user_record": "kb:exp-2",
+              "level": "working",
+              "credit": 0.6
+            },
+            {
+              "jd": "Spark, Airflow and SQL",
+              "user_record": null
+            },
+            {
+              "jd": "Spark, Airflow and SQL",
+              "user_record": null
+            },
+            {
+              "jd": "Snowflake or Databricks",
+              "user_record": null
+            },
+            {
+              "jd": "Snowflake or Databricks",
+              "user_record": null
+            }
+          ],
+          "note": ""
+        },
+        {
+          "name": "preferred_skills",
+          "score": 0.5,
+          "weight": 0.1,
+          "matched": [],
+          "missing": [],
+          "unknown": [],
+          "evidence": [],
+          "note": "no skills of this kind detected in JD"
+        },
+        {
+          "name": "experience",
+          "score": 1.0,
+          "weight": 0.2,
+          "matched": [
+            "9y ≥ 3y"
+          ],
+          "missing": [],
+          "unknown": [],
+          "evidence": [
+            {
+              "jd": "3+ years of data engineering experience",
+              "user_record": "kb:exp-1"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "name": "location",
+          "score": 0.8,
+          "weight": 0.15,
+          "matched": [
+            "unknown in target country (London, United Kingdom)"
+          ],
+          "missing": [],
+          "unknown": [],
+          "evidence": [],
+          "note": ""
+        },
+        {
+          "name": "visa",
+          "score": 0.0,
+          "weight": 0.1,
+          "matched": [],
+          "missing": [
+            "JD states no sponsorship"
+          ],
+          "unknown": [],
+          "evidence": [
+            {
+              "jd": "Candidates must have the right to work in the UK.",
+              "status": "CONFIRMED_UNAVAILABLE"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "name": "role_fit",
+          "score": 1.0,
+          "weight": 0.05,
+          "matched": [
+            "Data Engineer"
+          ],
+          "missing": [],
+          "unknown": [],
+          "evidence": [],
+          "note": ""
+        }
+      ],
+      "recommendation": "skip",
+      "resume_suggestions": [
+        "Surface verified 'SQL' experience near the top of the resume (JD asks for it).",
+        "Do NOT claim: Spark, Airflow, Snowflake, Databricks — no verified record. Consider learning plan instead."
+      ]
+    }
+  }
+]

@@ -1,0 +1,472 @@
+{
+ "source": "https://boards-api.greenhouse.io/v1/boards/elastic/jobs?content=true",
+ "accessed": "2026-12-06",
+ "http_status": 200,
+ "total_jobs": 366,
+ "note": "Trimmed public postings; descriptions truncated to 1500 chars",
+ "jobs": [
+  {
+   "absolute_url": "https://jobs.elastic.co/jobs?gh_jid=8079640&gh_jid=8079640",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": false
+    }
+   ],
+   "education": "education_optional",
+   "internal_job_id": 3500435,
+   "location": {
+    "name": "United States"
+   },
+   "metadata": [
+    {
+     "id": 32131013,
+     "name": "Requisition open date",
+     "value": "2026-07-22",
+     "value_type": "date"
+    },
+    {
+     "id": 168141,
+     "name": "Target Remote Countries / States Locations [For Job Wrapping]",
+     "value": [],
+     "value_type": "multi_select"
+    },
+    {
+     "id": 33574685,
+     "name": "Types of Hiring",
+     "value": null,
+     "value_type": "single_select"
+    },
+    {
+     "id": 20164553,
+     "name": "FADV_Account",
+     "value": "237364USA_ELASTIC US",
+     "value_type": "single_select"
+    },
+    {
+     "id": 20164588,
+     "name": "FADV_Package",
+     "value": "2112_US BASIC AMER",
+     "value_type": "single_select"
+    },
+    {
+     "id": 30595384,
+     "name": "Seniority",
+     "value": "Mid-Senior Level",
+     "value_type": "single_select"
+    }
+   ],
+   "id": 8079640,
+   "updated_at": "2026-12-05T00:07:16-05:00",
+   "requisition_id": "R12046",
+   "title": "GenAI Security - Principal Security Research Engineer ",
+   "company_name": "Elastic",
+   "first_published": "2026-07-29T12:05:41-04:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Elastic, the Search AI Company, enables everyone to find the answers they need in real time, using all their data, at scale — unleashing the potential of businesses and people. The Elastic Search AI Platform, used by more than 50% of the Fortune 500, brings together the precision of search and the intelligence of AI to enable everyone to accelerate the results that matter. By taking advantage of all structured and unstructured data — securing and protecting private information more effectively — Elastic’s complete, cloud-based solutions for search, security, and observability help organizations deliver on the promise of AI.&lt;/p&gt;&lt;/div&gt;&lt;h3&gt;&lt;strong&gt;What is The Role&lt;/strong&gt;&lt;/h3&gt;\n&lt;div class=&quot;p&quot; data-block=&quot;true&quot; data-editor=&quot;drfgl&quot; data-offset-key=&quot;bi82b-0-0&quot;&gt;\n&lt;div class=&quot;public-DraftStyleDefault-block public-DraftStyleDefault-ltr&quot; data-offset-key=&quot;bi82b-0-0&quot;&gt;\n&lt;div class=&quot;p&quot; data-block=&quot;true&quot; data-editor=&quot;b5ec8&quot; data-offset-key=&quot;bi82b-0-0&quot;&gt;\n&lt;div class=&quot;public-DraftStyleDefault-block public-DraftStyleDefault-ltr&quot; data-offset-key=&quot;bi82b-0-0&quot;&gt;\n&lt;div class=&quot;p&quot; data-block=&quot;true&quot; data-editor=&quot;ca6k3&quot; data-offset-key=&quot;bi82b-0-0&quot;&gt;\n&lt;div class=&quot;public-DraftStyleDefault-block public-DraftStyleDefault-ltr&quot; da...[truncated]",
+   "departments": [
+    {
+     "id": 69092,
+     "name": "Security - Protections",
+     "child_ids": [],
+     "parent_id": 69101
+    }
+   ],
+   "offices": [
+    {
+     "id": 73204,
+     "name": "United States",
+     "location": null,
+     "child_ids": [
+      51927,
+      69277,
+      85933,
+      87403,
+      20729,
+      20746,
+      20743,
+      44935,
+      44931,
+      44937,
+      44936
+     ],
+     "parent_id": 79984
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": null,
+   "ai_opt_out_request_url": "http://app.greenhouse.io/ai_opt_out_request/job_post/8079640/ai_opt_out"
+  },
+  {
+   "absolute_url": "https://jobs.elastic.co/jobs?gh_jid=8247144&gh_jid=8247144",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": false
+    }
+   ],
+   "education": "education_optional",
+   "internal_job_id": 3568301,
+   "location": {
+    "name": "United States"
+   },
+   "metadata": [
+    {
+     "id": 32131013,
+     "name": "Requisition open date",
+     "value": "2026-10-01",
+     "value_type": "date"
+    },
+    {
+     "id": 168141,
+     "name": "Target Remote Countries / States Locations [For Job Wrapping]",
+     "value": [],
+     "value_type": "multi_select"
+    },
+    {
+     "id": 33574685,
+     "name": "Types of Hiring",
+     "value": null,
+     "value_type": "single_select"
+    },
+    {
+     "id": 20164553,
+     "name": "FADV_Account",
+     "value": null,
+     "value_type": "single_select"
+    },
+    {
+     "id": 20164588,
+     "name": "FADV_Package",
+     "value": null,
+     "value_type": "single_select"
+    },
+    {
+     "id": 30595384,
+     "name": "Seniority",
+     "value": "Mid-Senior Level",
+     "value_type": "single_select"
+    }
+   ],
+   "id": 8247144,
+   "updated_at": "2026-12-05T00:07:41-05:00",
+   "requisition_id": "R12441",
+   "title": "Lead Data Engineer",
+   "company_name": "Elastic",
+   "first_published": "2026-10-06T14:39:27-04:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Elastic, the Search AI Company, enables everyone to find the answers they need in real time, using all their data, at scale — unleashing the potential of businesses and people. The Elastic Search AI Platform, used by more than 50% of the Fortune 500, brings together the precision of search and the intelligence of AI to enable everyone to accelerate the results that matter. By taking advantage of all structured and unstructured data — securing and protecting private information more effectively — Elastic’s complete, cloud-based solutions for search, security, and observability help organizations deliver on the promise of AI.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;public-DraftStyleDefault-block public-DraftStyleDefault-ltr&quot; data-offset-key=&quot;faa0b-0-0&quot;&gt;&lt;strong&gt;&lt;span data-offset-key=&quot;faa0b-0-0&quot;&gt;&lt;span data-text=&quot;true&quot;&gt;What is The Role&lt;/span&gt;&lt;/span&gt;&lt;/strong&gt;&lt;/div&gt;\n&lt;div class=&quot;p&quot; data-block=&quot;true&quot; data-editor=&quot;fbl08&quot; data-offset-key=&quot;2kdet-0-0&quot;&gt;\n&lt;div class=&quot;public-DraftStyleDefault-block public-DraftStyleDefault-ltr&quot; data-offset-key=&quot;2kdet-0-0&quot;&gt;&amp;nbsp;&lt;/div&gt;\n&lt;div class=&quot;public-DraftStyleDefault-block public-DraftStyleDefault-ltr&quot; data-offset-key=&quot;2kdet-0-0&quot;&gt;&lt;span data-offset-key=&quot;2kdet-0-0&quot;&gt;&lt;span data-text=&quot;true&quot;&gt;W...[truncated]",
+   "departments": [
+    {
+     "id": 33961,
+     "name": "IT",
+     "child_ids": [],
+     "parent_id": 53542
+    }
+   ],
+   "offices": [
+    {
+     "id": 73204,
+     "name": "United States",
+     "location": null,
+     "child_ids": [
+      51927,
+      69277,
+      85933,
+      87403,
+      20729,
+      20746,
+      20743,
+      44935,
+      44931,
+      44937,
+      44936
+     ],
+     "parent_id": 79984
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": null,
+   "ai_opt_out_request_url": "http://app.greenhouse.io/ai_opt_out_request/job_post/8247144/ai_opt_out"
+  },
+  {
+   "absolute_url": "https://jobs.elastic.co/jobs?gh_jid=8080862&gh_jid=8080862",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": false
+    }
+   ],
+   "education": "education_optional",
+   "internal_job_id": 3500900,
+   "location": {
+    "name": "Mexico"
+   },
+   "metadata": [
+    {
+     "id": 32131013,
+     "name": "Requisition open date",
+     "value": "2026-07-22",
+     "value_type": "date"
+    },
+    {
+     "id": 168141,
+     "name": "Target Remote Countries / States Locations [For Job Wrapping]",
+     "value": [],
+     "value_type": "multi_select"
+    },
+    {
+     "id": 33574685,
+     "name": "Types of Hiring",
+     "value": null,
+     "value_type": "single_select"
+    },
+    {
+     "id": 20164553,
+     "name": "FADV_Account",
+     "value": null,
+     "value_type": "single_select"
+    },
+    {
+     "id": 20164588,
+     "name": "FADV_Package",
+     "value": null,
+     "value_type": "single_select"
+    },
+    {
+     "id": 30595384,
+     "name": "Seniority",
+     "value": "Mid-Senior Level",
+     "value_type": "single_select"
+    }
+   ],
+   "id": 8080862,
+   "updated_at": "2026-12-05T00:07:16-05:00",
+   "requisition_id": "R12051",
+   "title": "Partner Solution Architect - LATAM (Portuguese/Spanish/English-speaking)",
+   "company_name": "Elastic",
+   "first_published": "2026-07-30T15:33:25-04:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Elastic, the Search AI Company, enables everyone to find the answers they need in real time, using all their data, at scale — unleashing the potential of businesses and people. The Elastic Search AI Platform, used by more than 50% of the Fortune 500, brings together the precision of search and the intelligence of AI to enable everyone to accelerate the results that matter. By taking advantage of all structured and unstructured data — securing and protecting private information more effectively — Elastic’s complete, cloud-based solutions for search, security, and observability help organizations deliver on the promise of AI.&lt;/p&gt;&lt;/div&gt;&lt;h2&gt;What is The Role&lt;/h2&gt;\n&lt;p&gt;Are you looking to make a real impact and play a meaningful role in the growth of our company?&lt;/p&gt;\n&lt;p&gt;The Partner Solutions Architect (PSA) multiplies Elastic&#39;s technical reach through partners. An account SA wins one deal at a time. You build technical capability across a focused group of partners (SIs, resellers, MSSPs, cloud providers) so they can source pipeline, win deals, and deliver Elastic on their own.&lt;/p&gt;\n&lt;p&gt;The role has three pillars: drive partner-sourced pipeline; multiply technical capacity &amp;nbsp;and co-build repeatable solutions.&lt;/p&gt;\n&lt;p&gt;You will work a defined portfolio of managed partners, each with an agreed technical engagement plan, and be measured on outputs, partner sourced ...[truncated]",
+   "departments": [
+    {
+     "id": 220438,
+     "name": "SA - Partner SA - AMER",
+     "child_ids": [],
+     "parent_id": 220391
+    }
+   ],
+   "offices": [
+    {
+     "id": 82546,
+     "name": "Mexico",
+     "location": null,
+     "child_ids": [],
+     "parent_id": 79984
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": null,
+   "ai_opt_out_request_url": "http://app.greenhouse.io/ai_opt_out_request/job_post/8080862/ai_opt_out"
+  },
+  {
+   "absolute_url": "https://jobs.elastic.co/jobs?gh_jid=8348532&gh_jid=8348532",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": false
+    }
+   ],
+   "education": "education_optional",
+   "internal_job_id": 3608477,
+   "location": {
+    "name": "Austin, TX"
+   },
+   "metadata": [
+    {
+     "id": 32131013,
+     "name": "Requisition open date",
+     "value": "2026-11-02",
+     "value_type": "date"
+    },
+    {
+     "id": 168141,
+     "name": "Target Remote Countries / States Locations [For Job Wrapping]",
+     "value": [],
+     "value_type": "multi_select"
+    },
+    {
+     "id": 33574685,
+     "name": "Types of Hiring",
+     "value": null,
+     "value_type": "single_select"
+    },
+    {
+     "id": 20164553,
+     "name": "FADV_Account",
+     "value": null,
+     "value_type": "single_select"
+    },
+    {
+     "id": 20164588,
+     "name": "FADV_Package",
+     "value": null,
+     "value_type": "single_select"
+    },
+    {
+     "id": 30595384,
+     "name": "Seniority",
+     "value": "Associate",
+     "value_type": "single_select"
+    }
+   ],
+   "id": 8348532,
+   "updated_at": "2026-12-05T00:07:55-05:00",
+   "requisition_id": "R12672",
+   "title": "Partner Solutions Architect",
+   "company_name": "Elastic",
+   "first_published": "2026-11-09T18:17:53-05:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Elastic, the Search AI Company, enables everyone to find the answers they need in real time, using all their data, at scale — unleashing the potential of businesses and people. The Elastic Search AI Platform, used by more than 50% of the Fortune 500, brings together the precision of search and the intelligence of AI to enable everyone to accelerate the results that matter. By taking advantage of all structured and unstructured data — securing and protecting private information more effectively — Elastic’s complete, cloud-based solutions for search, security, and observability help organizations deliver on the promise of AI.&lt;/p&gt;&lt;/div&gt;&lt;h3&gt;&lt;strong&gt;What is The Role&lt;/strong&gt;&lt;/h3&gt;\n&lt;p&gt;Are you looking to kickstart or grow your career in technical presales and make a meaningful impact on the growth of our partner ecosystem?&lt;/p&gt;\n&lt;p&gt;As a &lt;strong&gt;Partner Solutions Architect&lt;/strong&gt;, you will help scale Elastic’s technical reach by enabling and supporting a defined set of partners (resellers, systems integrators, MSSPs, and cloud providers). Working under established standards and in collaboration with senior SAs and Partner Managers, you will help build partner confidence so they can effectively position, demonstrate, and deliver Elastic solutions.&lt;/p&gt;\n&lt;p&gt;This role focuses on three core pillars:&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Supporting partner deal enablem...[truncated]",
+   "departments": [
+    {
+     "id": 220438,
+     "name": "SA - Partner SA - AMER",
+     "child_ids": [],
+     "parent_id": 220391
+    }
+   ],
+   "offices": [
+    {
+     "id": 73204,
+     "name": "United States",
+     "location": null,
+     "child_ids": [
+      51927,
+      69277,
+      85933,
+      87403,
+      20729,
+      20746,
+      20743,
+      44935,
+      44931,
+      44937,
+      44936
+     ],
+     "parent_id": 79984
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": null,
+   "ai_opt_out_request_url": "http://app.greenhouse.io/ai_opt_out_request/job_post/8348532/ai_opt_out"
+  },
+  {
+   "absolute_url": "https://jobs.elastic.co/jobs?gh_jid=8223688&gh_jid=8223688",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": false
+    }
+   ],
+   "education": "education_optional",
+   "internal_job_id": 3386621,
+   "location": {
+    "name": "Canada"
+   },
+   "metadata": [
+    {
+     "id": 32131013,
+     "name": "Requisition open date",
+     "value": "2026-03-11",
+     "value_type": "date"
+    },
+    {
+     "id": 168141,
+     "name": "Target Remote Countries / States Locations [For Job Wrapping]",
+     "value": [],
+     "value_type": "multi_select"
+    },
+    {
+     "id": 33574685,
+     "name": "Types of Hiring",
+     "value": null,
+     "value_type": "single_select"
+    },
+    {
+     "id": 20164553,
+     "name": "FADV_Account",
+     "value": null,
+     "value_type": "single_select"
+    },
+    {
+     "id": 20164588,
+     "name": "FADV_Package",
+     "value": null,
+     "value_type": "single_select"
+    },
+    {
+     "id": 30595384,
+     "name": "Seniority",
+     "value": "Mid-Senior Level",
+     "value_type": "single_select"
+    }
+   ],
+   "id": 8223688,
+   "updated_at": "2026-12-05T00:07:35-05:00",
+   "requisition_id": "R11270",
+   "title": "Principal AI Engineer - Context - Agents and Context",
+   "company_name": "Elastic",
+   "first_published": "2026-09-22T12:57:27-04:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Elastic, the Search AI Company, enables everyone to find the answers they need in real time, using all their data, at scale — unleashing the potential of businesses and people. The Elastic Search AI Platform, used by more than 50% of the Fortune 500, brings together the precision of search and the intelligence of AI to enable everyone to accelerate the results that matter. By taking advantage of all structured and unstructured data — securing and protecting private information more effectively — Elastic’s complete, cloud-based solutions for search, security, and observability help organizations deliver on the promise of AI.&lt;/p&gt;&lt;/div&gt;&lt;h3&gt;&lt;strong&gt;What is The Role&lt;/strong&gt;&lt;/h3&gt;\n&lt;p&gt;The Context Engine team builds the knowledge layer that AI agents use to work with enterprise data in Elasticsearch. We extract knowledge from any data sources into a structured AI Index, serve it to agents through public APIs, MCP tools and framework integrations, and close the loop with agent traces so that what the engine knows improves from real usage. Any agent can use it: Elastic’s own Agent Builder, Claude Code, LangChain and other third-party harnesses.&lt;/p&gt;\n&lt;p&gt;As a Principal AI Engineer, you own the improvement loop of this product end to end: how agents, automations and skills behave in production, how we observe them, how we evaluate them, and how we ship changes to them safely. This is a...[truncated]",
+   "departments": [
+    {
+     "id": 303157,
+     "name": "Enterprise Search - Engineering",
+     "child_ids": [],
+     "parent_id": 69107
+    }
+   ],
+   "offices": [
+    {
+     "id": 80195,
+     "name": "United Kingdom",
+     "location": null,
+     "child_ids": [
+      20739
+     ],
+     "parent_id": 80176
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": null,
+   "ai_opt_out_request_url": "http://app.greenhouse.io/ai_opt_out_request/job_post/8223688/ai_opt_out"
+  }
+ ]
+}

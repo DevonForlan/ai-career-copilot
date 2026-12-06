@@ -1,0 +1,256 @@
+{
+ "source": "https://api.smartrecruiters.com/v1/companies/BoschGroup/postings?limit=3&q=data%20engineer",
+ "accessed": "2026-12-06",
+ "http_status": 200,
+ "total": 2388,
+ "top_level_meta": {
+  "offset": 0,
+  "limit": 3,
+  "totalFound": 2388
+ },
+ "jobs": [
+  {
+   "id": "744000165377908",
+   "name": "Asst Manager- Supply chain Eelctronics",
+   "uuid": "ee13f6fe-fe7d-4987-8281-277a388e99e2",
+   "jobAdId": "e1d9466d-2764-4d60-895e-9a390ecac184",
+   "defaultJobAd": true,
+   "refNumber": "REF302340H",
+   "company": {
+    "identifier": "BoschGroup",
+    "name": "Bosch Group"
+   },
+   "releasedDate": "2026-12-05T08:24:26.088Z",
+   "location": {
+    "city": "bangalore",
+    "country": "in",
+    "address": "building 601 & 602, p.b.3000, adugodi. hosur road,",
+    "postalCode": "560030",
+    "remote": false,
+    "hybrid": false,
+    "fullLocation": "bangalore, , India"
+   },
+   "industry": {
+    "id": "computer_software",
+    "label": "Computer Software"
+   },
+   "department": {},
+   "function": {
+    "id": "purchasing",
+    "label": "Purchasing"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "associate",
+    "label": "Associate"
+   },
+   "customField": [
+    {
+     "fieldId": "5abe2a4ab60a5e486a2d9b1d",
+     "fieldLabel": "Contract type",
+     "valueId": "1e46492b-d24f-460c-b095-38cf08a778d8",
+     "valueLabel": "Unlimited"
+    },
+    {
+     "fieldId": "5abe28e96d8bc56863dd9746",
+     "fieldLabel": "Tariff Area",
+     "valueId": "2473485f-051f-4fbc-b802-f3620b73998c",
+     "valueLabel": "India Local Grades"
+    },
+    {
+     "fieldId": "586a997ee4b05fd937b86098",
+     "fieldLabel": "Legal Entity(acronym)",
+     "valueId": "RBEI",
+     "valueLabel": "BGSW"
+    },
+    {
+     "fieldId": "586a99b5e4b0daa006ae1079",
+     "fieldLabel": "Working Location",
+     "valueId": "Bengaluru (prev. Bangalore)",
+     "valueLabel": "Bengaluru (prev. Bangalore)"
+    },
+    {
+     "fieldId": "5abe295a6d8bc56863dd9747",
+     "fieldLabel": "Global Salary Level",
+     "valueId": "427b1359-5057-4375-a2ae-6c649782296d",
+     "valueLabel": "Experienced/ Middle Tariff"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/BoschGroup/postings/744000165377908",
+   "creator": {
+    "name": "Subramaniam Sornam (GS/HRS22-IN)"
+   },
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  },
+  {
+   "id": "744000165377483",
+   "name": "Hardware Design Engineer",
+   "uuid": "39917ecb-3099-4b27-aa2a-c1aea42e6ecc",
+   "jobAdId": "238f5a99-3a56-4afc-872a-a00434f7b3e6",
+   "defaultJobAd": true,
+   "refNumber": "REF299349A",
+   "company": {
+    "identifier": "BoschGroup",
+    "name": "Bosch Group"
+   },
+   "releasedDate": "2026-12-05T08:18:12.643Z",
+   "location": {
+    "city": "bengaluru",
+    "country": "in",
+    "address": "no.123  industrial layout  hosur road  koramangala,",
+    "postalCode": "560095",
+    "remote": false,
+    "hybrid": false,
+    "fullLocation": "bengaluru, , India"
+   },
+   "industry": {
+    "id": "computer_software",
+    "label": "Computer Software"
+   },
+   "department": {},
+   "function": {
+    "id": "engineering",
+    "label": "Engineering"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "associate",
+    "label": "Associate"
+   },
+   "customField": [
+    {
+     "fieldId": "5abe2a4ab60a5e486a2d9b1d",
+     "fieldLabel": "Contract type",
+     "valueId": "1e46492b-d24f-460c-b095-38cf08a778d8",
+     "valueLabel": "Unlimited"
+    },
+    {
+     "fieldId": "5abe28e96d8bc56863dd9746",
+     "fieldLabel": "Tariff Area",
+     "valueId": "2473485f-051f-4fbc-b802-f3620b73998c",
+     "valueLabel": "India Local Grades"
+    },
+    {
+     "fieldId": "586a997ee4b05fd937b86098",
+     "fieldLabel": "Legal Entity(acronym)",
+     "valueId": "RBEI",
+     "valueLabel": "BGSW"
+    },
+    {
+     "fieldId": "586a99b5e4b0daa006ae1079",
+     "fieldLabel": "Working Location",
+     "valueId": "Bengaluru (prev. Bangalore)",
+     "valueLabel": "Bengaluru (prev. Bangalore)"
+    },
+    {
+     "fieldId": "5abe295a6d8bc56863dd9747",
+     "fieldLabel": "Global Salary Level",
+     "valueId": "427b1359-5057-4375-a2ae-6c649782296d",
+     "valueLabel": "Experienced/ Middle Tariff"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/BoschGroup/postings/744000165377483",
+   "creator": {
+    "name": "Subramaniam Sornam (GS/HRS22-IN)"
+   },
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  },
+  {
+   "id": "744000165377728",
+   "name": "SWPjM",
+   "uuid": "0ac8dbde-5dcf-4788-90c0-088215635dd3",
+   "jobAdId": "0d9678dc-6eaa-4497-8b5d-08c380117b45",
+   "defaultJobAd": true,
+   "refNumber": "REF302085L",
+   "company": {
+    "identifier": "BoschGroup",
+    "name": "Bosch Group"
+   },
+   "releasedDate": "2026-12-05T08:06:04.395Z",
+   "location": {
+    "city": "bangalore",
+    "country": "in",
+    "address": "building 601 & 602, p.b.3000, adugodi. hosur road,",
+    "postalCode": "560030",
+    "remote": false,
+    "hybrid": false,
+    "fullLocation": "bangalore, , India"
+   },
+   "industry": {
+    "id": "computer_software",
+    "label": "Computer Software"
+   },
+   "department": {},
+   "function": {
+    "id": "engineering",
+    "label": "Engineering"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "not_applicable",
+    "label": "Not Applicable"
+   },
+   "customField": [
+    {
+     "fieldId": "5abe2a4ab60a5e486a2d9b1d",
+     "fieldLabel": "Contract type",
+     "valueId": "1e46492b-d24f-460c-b095-38cf08a778d8",
+     "valueLabel": "Unlimited"
+    },
+    {
+     "fieldId": "5abe28e96d8bc56863dd9746",
+     "fieldLabel": "Tariff Area",
+     "valueId": "2473485f-051f-4fbc-b802-f3620b73998c",
+     "valueLabel": "India Local Grades"
+    },
+    {
+     "fieldId": "586a997ee4b05fd937b86098",
+     "fieldLabel": "Legal Entity(acronym)",
+     "valueId": "RBEI",
+     "valueLabel": "BGSW"
+    },
+    {
+     "fieldId": "586a99b5e4b0daa006ae1079",
+     "fieldLabel": "Working Location",
+     "valueId": "Bengaluru (prev. Bangalore)",
+     "valueLabel": "Bengaluru (prev. Bangalore)"
+    },
+    {
+     "fieldId": "5abe295a6d8bc56863dd9747",
+     "fieldLabel": "Global Salary Level",
+     "valueId": "4eb55129-0528-4879-b132-1d17e25df928",
+     "valueLabel": "Senior/ Upper Tariff"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/BoschGroup/postings/744000165377728",
+   "creator": {
+    "name": "Subramaniam Sornam (GS/HRS22-IN)"
+   },
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  }
+ ]
+}
