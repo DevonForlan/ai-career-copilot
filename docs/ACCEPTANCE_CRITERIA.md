@@ -6,7 +6,7 @@
 
 | AC | 證據 |
 |---|---|
-| AC-X.4 | `scripts/check_commit.py --all`（CI 步驟）+ `.githooks/pre-commit`；`test_commit_gate_patterns` |
+| AC-X.4 | `scripts/check_commit.py --all`（本機 pre-commit 已啟用；CI 待 O-15）+ `.githooks/pre-commit`；`test_commit_gate_patterns` |
 | AC-X.5 | `python -m pytest` 105 passed，離線、MemoryBackend 取代 Credential Manager |
 | AC-1.1 | ◐ 實際啟動 `copilot.cli serve`：`/healthz` 200、外部 Host 403；伺服器只綁 127.0.0.1。`start.bat` 的 hash/安裝邏輯已分段實測；完整雙擊流程待使用者確認 |
 | AC-1.2 | `test_import_linkedin_export`、`test_import_is_idempotent`、`test_user_edits_survive_reimport_flags`（合成 zip、真實欄位名）；真實匯出檔待 O-01 |

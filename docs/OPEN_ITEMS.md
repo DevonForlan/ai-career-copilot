@@ -18,6 +18,7 @@
 | O-11 | 確認是否啟用 BitLocker | 靜態資料加密基線 | Phase 1 |
 | O-12 | （若要 Gmail 整合）決定 Google OAuth 使用 Personal mode 或 Testing mode（Personal 為一次性選擇；Testing 7 天過期） | Phase 6 | 非 MVP |
 | O-14 | 在 Settings 確認求職偏好與「需要簽證」設定後按 Save；在 KB 設定技能等級 | 目前用預設值（標示未確認）評分 | Phase 2 驗收 |
+| O-15 | 啟用 GitHub Actions CI：執行 `gh auth refresh -s workflow`（GitHub 拒絕沒有 workflow 權限的 token 建立 workflow 檔），之後把 `scripts/ci-workflow.yml` 移到 `.github/workflows/ci.yml` | 自動測試 + pip-audit + 私資料檢查 | 不阻擋功能 |
 | O-13 | 人工審閱研究文件中的價格與條款解讀（公司政策：AI 產出須人工審閱） | 合規 | 使用前 |
 
 ## B. 待技術驗證（不需使用者決定，但需真實環境）

@@ -16,7 +16,7 @@
 
 | Phase | 狀態 | 已完成 | 未完成 / 阻擋 |
 |---|---|---|---|
-| 1 Foundation & KB | ✅ 可用 | migrations（`copilot/migrations/`）、備份/還原/保留 30 份、Settings、keyring 秘密、Fernet token、KB CRUD + 技能、LinkedIn 匯出匯入器（idempotent、欄位檢查報告、敏感欄位與第三方 PII 不匯入）、CLI、`start.bat`、pre-commit 秘密/私資料閘門、CI | 真實匯出檔驗證（O-01）；UI 文字為英文（D-011 要求繁中 → 見已知問題） |
+| 1 Foundation & KB | ✅ 可用 | migrations（`copilot/migrations/`）、備份/還原/保留 30 份、Settings、keyring 秘密、Fernet token、KB CRUD + 技能、LinkedIn 匯出匯入器（idempotent、欄位檢查報告、敏感欄位與第三方 PII 不匯入）、CLI、`start.bat`、pre-commit 秘密/私資料閘門、CI 設定檔（尚未啟用：`scripts/ci-workflow.yml`，見 O-15） | 真實匯出檔驗證（O-01）；UI 文字為英文（D-011 要求繁中 → 見已知問題） |
 | 2 Jobs & Matching | ✅ 可用 | 公開 ATS 抓取（關閉/重開消失職缺、背景抓取）、規則解析 + 四態簽證、rubric-v2（地點/職稱硬篩、非技術職降分）、職缺列表/篩選/triage/詳細解釋、手動加入職缺 | 偏好未經使用者確認（O-08）；技能尚未輸入故分數偏低；T-05 人工標註校準 |
 | 3 Content Studio | ✅ 可用（MOCK AI） | 來源（URL 擷取 / 貼上）、brief（引用逐字驗證）、草稿、審查（引用、未引用數字、第一人稱經歷、機密、原創性、圖文一致）、人工核准（綁 hash）、技術圖 DSL + 即時 SVG 預覽/下載 | 真實 LLM（O-03）；hashtags/建議時間/中文翻譯（AC-3.5） |
 | 4 Publishing | ◐ 骨架 + Mock | 預設手動/LinkedIn 原生排程輔助、dry run（顯示將送出的請求，不送出）、OAuth（state 驗證、單次使用）、click 發布（需 token + 核准 + 確認碼）、outbox/對帳 UI、token 到期提醒 | 真實 OAuth 與發文（O-07, AC-4.6）；圖片貼文 UI |
