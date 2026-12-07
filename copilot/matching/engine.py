@@ -11,15 +11,18 @@ from dataclasses import asdict, dataclass, field
 
 from copilot.jobs.parse import Fact
 
-RUBRIC_VERSION = "rubric-v1"
+RUBRIC_VERSION = "rubric-v2"
 
+# v2 (2026-12-06): live probe on 936 real postings showed location (15%) and role fit (5%) were too weak —
+# Gurugram on-site and "Manager" roles ranked near the top. Shifted weight; added title exclusions and
+# strict-location hard filter. v1 → v2 diff is recorded in DECISION_LOG D-021.
 WEIGHTS = {
-    "required_skills": 0.40,
+    "required_skills": 0.35,
     "preferred_skills": 0.10,
-    "experience": 0.20,
-    "location": 0.15,
+    "experience": 0.15,
+    "location": 0.20,
     "visa": 0.10,
-    "role_fit": 0.05,
+    "role_fit": 0.10,
 }
 
 LEVEL_CREDIT = {"expert": 1.0, "proficient": 0.9, "working": 0.6, "learning": 0.25}
@@ -106,17 +109,22 @@ def _location_dim(job: dict, prefs: dict) -> tuple[Dimension, str | None]:
     remote_ok = prefs.get("remote_ok", True)
     if wp == "remote" and remote_ok:
         region_ok = not prefs.get("remote_regions") or any(r.lower() in loc for r in prefs["remote_regions"]) \
-            or "anywhere" in loc or "worldwide" in loc or "global" in loc
+            or in_target or "anywhere" in loc or "worldwide" in loc or "global" in loc
+        residual = re.sub(r"\b(remote|fully|anywhere|-|,|/|\(|\))\b", " ", loc).strip(" -,/()")
         if region_ok:
             d.score, d.matched = 1.0, [f"remote ({job.get('location')})"]
+        elif residual and residual not in ("remote",):
+            d.score, d.missing = 0.2, [f"remote restricted to another region ({job.get('location')})"]
         else:
-            d.score, d.unknown = 0.5, [f"remote but region-restricted? ({job.get('location')})"]
+            d.score, d.unknown = 0.5, [f"remote, region not stated ({job.get('location')})"]
     elif in_target and wp in ("onsite", "hybrid", "unknown"):
         d.score, d.matched = (0.9 if wp != "unknown" else 0.8), [f"{wp} in target country ({job.get('location')})"]
     elif wp == "unknown" and loc.strip():
         # A concrete city outside the targets with no remote signal is almost always on-site there.
         # (Found in the live PoC: Gurugram/Israel roles scored 0.5 here and ranked too high.)
         d.score, d.missing = 0.1, [f"located outside target countries, no remote signal ({job.get('location')})"]
+        if prefs.get("strict_location"):
+            return d, f"location outside target countries: {job.get('location')}"
     elif wp == "unknown":
         d.unknown.append("location and workplace not specified")
     else:
@@ -152,7 +160,9 @@ def _visa_dim(job: dict, facts: list[Fact], prefs: dict) -> tuple[Dimension, str
 def _role_fit(job: dict, prefs: dict) -> Dimension:
     title = job.get("title", "").lower()
     targets = [t.lower() for t in prefs.get("target_titles", [])]
-    words = lambda s: set(re.findall(r"[a-z]+", s)) - {"senior", "sr", "staff", "lead", "principal", "engineer", "ii", "iii"}
+    # Only seniority words are ignored. (Stripping "engineer" made "Data Engineer" match any title with
+    # "data" — live run: "Community Engagement Manager, Data Centres" scored role_fit 1.0.)
+    words = lambda s: set(re.findall(r"[a-z]+", s)) - {"senior", "sr", "staff", "lead", "principal", "i", "ii", "iii"}
     best = 0.0
     for t in targets:
         tw, jw = words(t), words(title)
@@ -169,10 +179,19 @@ def _role_fit(job: dict, prefs: dict) -> Dimension:
 def match(job: dict, facts: list[Fact], profile: dict, prefs: dict) -> MatchReport:
     if job.get("company", "").lower() in [c.lower() for c in prefs.get("blocked_companies", [])]:
         return MatchReport(RUBRIC_VERSION, 0.0, "company is on block list", [], "skip", [])
+    title_l = f" {job.get('title', '').lower()} "
+    for kw in prefs.get("exclude_title_keywords", []):
+        if kw and kw.lower() in title_l:
+            return MatchReport(RUBRIC_VERSION, 0.0, f"title excluded by preference ('{kw.strip()}')", [], "skip", [])
     req = [f for f in facts if f.fact_type == "skill_required"]
     pref = [f for f in facts if f.fact_type == "skill_preferred"]
     dims = [_skill_dim("required_skills", req, profile), _skill_dim("preferred_skills", pref, profile),
             _experience_dim(facts, profile)]
+    if not req and not pref:
+        # No technical skill from the taxonomy anywhere in the JD: for this profile that is evidence of a
+        # non-technical role, not neutral. (Live run: data-centre / marketing roles got 22.5 free points.)
+        for d in dims[:2]:
+            d.score, d.note = 0.2, "no technical skills detected in JD — likely a non-technical role"
     loc, loc_fail = _location_dim(job, prefs)
     visa, visa_fail = _visa_dim(job, facts, prefs)
     dims += [loc, visa, _role_fit(job, prefs)]

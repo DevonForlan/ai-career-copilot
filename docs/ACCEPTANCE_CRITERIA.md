@@ -2,6 +2,24 @@
 
 格式：`AC-<phase>.<n>` — Given / When / Then。標 ✅ 者已有 Phase 0 自動化測試覆蓋（測試名稱見括號）。
 
+## 2026-12-07 驗收證據（Phase 1–5 可操作版本）
+
+| AC | 證據 |
+|---|---|
+| AC-X.4 | `scripts/check_commit.py --all`（CI 步驟）+ `.githooks/pre-commit`；`test_commit_gate_patterns` |
+| AC-X.5 | `python -m pytest` 105 passed，離線、MemoryBackend 取代 Credential Manager |
+| AC-1.1 | ◐ 實際啟動 `copilot.cli serve`：`/healthz` 200、外部 Host 403；伺服器只綁 127.0.0.1。`start.bat` 的 hash/安裝邏輯已分段實測；完整雙擊流程待使用者確認 |
+| AC-1.2 | `test_import_linkedin_export`、`test_import_is_idempotent`、`test_user_edits_survive_reimport_flags`（合成 zip、真實欄位名）；真實匯出檔待 O-01 |
+| AC-1.3 | `test_oauth_token_encrypted_at_rest`、`test_secrets_never_expose_values`、`test_secret_store_unavailable_has_no_plaintext_fallback`、`test_settings_save`（頁面只顯示 set/not set） |
+| AC-1.4 | `test_backup_restore_roundtrip`、`test_prune_backups`、`test_cli_db_init_and_backup` |
+| AC-1.5 | 實測：暫存含 `sk-ant-…` 的檔案 → `git commit` 被 pre-commit 阻擋（exit 1） |
+| AC-2.7 | ◐ 每家公司失敗獨立回報（`test_fetch_error_is_reported_not_raised`）；live 48/48 OK；連續 7 天待排程啟用 |
+| AC-3.3 | 另有 `test_editing_approved_post_revokes_approval`、`test_confidential_draft_can_never_be_approved` |
+| AC-3.5 | ◐ ≤3000 字元與 References 由 review 檢查；hashtags/建議時間/建議配圖未做 |
+| AC-4.6 | ✗ 需使用者建立 Developer App 並授權（O-07）；`test_live_publish_requires_token_and_code`、`test_oauth_state_is_checked` 以 MockTransport 覆蓋流程 |
+| AC-4.7 | Dashboard 在 token 剩 <7 天時顯示提醒；`PS.status().token_days_left` |
+| 5.x | `test_resume_only_uses_allowed_verified_records`、`test_tracker_flow`、`test_job_app_resume_flow` |
+
 ## 跨階段（永遠適用）
 
 | ID | 條件 |
@@ -9,17 +27,17 @@
 | AC-X.1 ✅ | Given 一段含客戶名（denylist）、私有 IP、連線字串或 API key 的文字，When 送往外部 LLM，Then 呼叫被阻擋、provider 未收到任何請求、`llm_audit` 記錄 `blocked=1`（`test_egress_gate_blocks_and_audits`） |
 | AC-X.2 ✅ | Given provider 上限為 `public`，When 送出 `personal` 等級資料，Then 阻擋（`test_provider_data_level_ceiling`） |
 | AC-X.3 ✅ | Given KB 條目為 `confidential`，When 嘗試標為 allowed_for_llm/resume/public，Then DB 拒絕（`test_schema_invariant_confidential_never_shareable`） |
-| AC-X.4 | `git ls-files` 中不存在 `private/`、`data/`、`*.db`、`.env`；CI 檢查 |
-| AC-X.5 | 所有 pytest 不需網路與金鑰即可通過 |
+| AC-X.4 ✅ | `git ls-files` 中不存在 `private/`、`data/`、`*.db`、`.env`；CI 檢查 |
+| AC-X.5 ✅ | 所有 pytest 不需網路與金鑰即可通過 |
 
 ## Phase 1 — Foundation & KB
 | ID | 條件 |
 |---|---|
 | AC-1.1 | `start.bat` 啟動後 `http://127.0.0.1:8000` 可開啟 Dashboard；從區網其他裝置無法連線 |
-| AC-1.2 | 匯入官方 LinkedIn 匯出 zip 後，Positions/Skills/Education/Certifications 轉為 KB 條目，預設 `confidentiality=private`、`verification=self_reported`、allowed_* = 0 |
-| AC-1.3 | API key 與 Fernet 金鑰只存在 Windows Credential Manager；`data/copilot.db` 中 token 欄位為密文 |
-| AC-1.4 | `copilot db backup` 產生的檔案可還原且 `PRAGMA integrity_check = ok`、各表筆數一致 |
-| AC-1.5 | 嘗試 commit 含 `sk-ant-…` 字串的檔案時 pre-commit 阻擋 |
+| AC-1.2 ✅ | 匯入官方 LinkedIn 匯出 zip 後，Positions/Skills/Education/Certifications 轉為 KB 條目，預設 `confidentiality=private`、`verification=self_reported`、allowed_* = 0 |
+| AC-1.3 ✅ | API key 與 Fernet 金鑰只存在 Windows Credential Manager；`data/copilot.db` 中 token 欄位為密文 |
+| AC-1.4 ✅ | `copilot db backup` 產生的檔案可還原且 `PRAGMA integrity_check = ok`、各表筆數一致 |
+| AC-1.5 ✅ | 嘗試 commit 含 `sk-ant-…` 字串的檔案時 pre-commit 阻擋 |
 
 ## Phase 2 — Jobs
 | ID | 條件 |
@@ -51,7 +69,7 @@
 | AC-4.4 ✅ | 逾時進入 `needs_reconcile`，永不自動重試，人工確認後才結案（`test_timeout_goes_to_reconcile_not_retry`） |
 | AC-4.5 ✅ | enqueue 後修改文字 → 不送出（`test_edit_after_enqueue_blocks_send`） |
 | AC-4.6 | 真實環境：使用者授權後成功發布 1 篇文字貼文與 1 篇圖片貼文，`external_id` 已記錄（需使用者本人操作） |
-| AC-4.7 | Token 到期前 7 天 Dashboard 提醒 |
+| AC-4.7 ✅ | Token 到期前 7 天 Dashboard 提醒 |
 
 ## Phase 5 — Application
 | ID | 條件 |

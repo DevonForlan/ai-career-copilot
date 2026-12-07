@@ -14,7 +14,7 @@
 | D-007 | 2026-12-06 | 職缺來源：Greenhouse / Lever / Ashby 公開 API + 使用者維護公司清單；拒絕 LinkedIn/Indeed/Glassdoor 爬取與 JobSpy | ACCEPTED |
 | D-008 | 2026-12-06 | 匹配分數由 rubric 程式計算，LLM 只能提供附逐字證據的事實 | ACCEPTED |
 | D-009 | 2026-12-06 | 技術圖：結構化 spec → 純 Python SVG + Mermaid/DOT 文字；AI 圖片不用於架構圖 | ACCEPTED |
-| D-010 | 2026-12-06 | 發布模式預設 `click`（使用者按下才發布）；`schedule` 全自動模式預設關閉 | **PENDING-USER** |
+| D-010 | 2026-12-06 / 12-07 | 發布模式 `click`（使用者按下才發布）；API 不提供定時/自動發布；排程用 LinkedIn 原生 composer | ACCEPTED（使用者 2026-12-07 確認） |
 | D-011 | 2026-12-06 | 介面只做繁中；產出英文；不做完整雙語介面 | ACCEPTED |
 | D-012 | 2026-12-06 | 不做登入系統：只綁 127.0.0.1 | ACCEPTED |
 | D-013 | 2026-12-06 | 秘密：OAuth token 以 Fernet 加密存 SQLite，金鑰存 Windows Credential Manager | ACCEPTED |
@@ -25,6 +25,11 @@
 | D-018 | 2026-12-06 | 路線圖重排：Jobs 提前到 Phase 2 | ACCEPTED |
 | D-019 | 2026-12-06 | 不使用 MongoDB 作主資料庫；保留為 Phase 10 選配展示模組 | ACCEPTED |
 | D-020 | 2026-12-06 | 預設 LLM 模型：`claude-opus-5-5`（依 Anthropic 官方建議）；per-purpose 降級為使用者的成本決定 | PENDING-USER |
+| D-021 | 2026-12-07 | 匹配 rubric-v2：權重調整 + 職稱排除/嚴格地點硬篩 + 非技術職降分 + role_fit 修正 | ACCEPTED |
+| D-022 | 2026-12-07 | 編號 SQL migrations（`copilot/migrations/NNN_*.sql` + `schema_migrations`），取代單一 schema.sql | ACCEPTED |
+| D-023 | 2026-12-07 | 發布三模式：手動/原生排程輔助（預設）、dry run（mock，不送出）、click 發布（需 token + 核准 hash + 確認碼） | ACCEPTED |
+| D-024 | 2026-12-07 | 本機 Web 安全閘門：Host 白名單（防 DNS rebinding）+ 非 GET 需同源（防 CSRF）；不做登入 | ACCEPTED |
+| D-025 | 2026-12-07 | 無金鑰時 Mock provider 產生擷取式 brief / 模板草稿，並在 UI 與內容中明示 MOCK | ACCEPTED |
 
 ---
 
@@ -53,8 +58,7 @@
 ### D-010 發布模式（需使用者決定）
 - **背景**：原需求「已核准的文章可以根據排程透過官方 API 自動發布」。
 - **衝突證據**：LinkedIn API Terms of Use 有「Use the Content or the APIs to automate posting」之禁止（SECURITY_COMPLIANCE_RESEARCH §1，VERIFIED 條文存在；其對「人工核准後排程」的適用範圍為 UNVERIFIED 的解讀問題）。
-- **暫定**：預設 `click` —— 排程時間到時提醒，使用者按一下發布。`schedule` 模式程式已實作且有測試，但需使用者在了解風險後自行開啟。
-- **使用者需決定**：接受 click 模式，或自行承擔風險開啟 schedule。見 OPEN_ITEMS O-04。
+- **決定（2026-12-07）**：使用者在 Issue #2 指示「Keep approved click publishing default」。API 不提供定時/自動發布（outbox 的 `scheduled_for` 只用於重試退避）。需要排程時，系統提供核准後的文字，由使用者在 LinkedIn 原生 composer 排程（10 分鐘至 3 個月；官方功能，無條款疑慮）。詳見 D-023。
 
 ### D-014 Egress gate
 - **證據**：Gemini API 免費層條款允許用提示詞改善產品並可能人工審閱，且明示勿提交敏感/個人資訊（VERIFIED）。台灣不在 EEA/UK/CH 例外內。
@@ -66,3 +70,24 @@
 
 ### D-020 預設模型
 - 依官方 claude-api 參考，預設 `claude-opus-5-5`。對大量、低難度任務（JD 抽取、分類）是否改用較便宜模型屬使用者的成本取捨，COST_ANALYSIS 提供試算；在使用者決定前程式預設不自動降級。
+
+### D-021 匹配 rubric-v2
+- **證據**：2026-12-06 live probe（936 筆）：地點權重 15% 時 Gurugram 現場職缺 72.8 分；"Manager" 類排名過高。2026-12-07 全量 live run（8,492 筆）又發現：(1) role_fit 把 "engineer" 當停用字，"Data Engineer" 退化為 `{data}`，"Community Engagement Manager, Data Centres" role_fit = 1.0；(2) JD 偵測不到任何技術技能時兩個技能維度給中性 0.5，非技術職平白得 22.5 分。
+- **決定**：權重 req 0.35 / pref 0.10 / exp 0.15 / loc 0.20 / visa 0.10 / role 0.10；`exclude_title_keywords` 與 `strict_location` 為硬篩；遠端但限定其他地區 → 0.2；非目標國家且無遠端訊號 → 0.1（strict 時硬篩）；JD 無技術技能 → 技能維度 0.2；role_fit 只忽略年資字詞。均有回歸測試。
+- **重新評估**：T-05 人工標註 50 筆後。
+
+### D-022 Migrations
+- **理由**：Phase 1 起需要在使用者既有資料上加欄位/表。單一 schema.sql 無法升級既有 DB。採 stdlib 可實作的最小方案：依檔名排序執行、每檔一個交易、`sqlite3.complete_statement` 切句（避免註解內分號誤切）。不引入 Alembic（需 SQLAlchemy，違反 D-003）。
+
+### D-023 發布模式
+- **手動 / 原生排程輔助（預設，永遠可用）**：複製核准文字 → LinkedIn 發文或用原生排程 → 回到系統按「Mark as published」。不需 API、不需 token。
+- **Dry run**：顯示將送出的 Posts API 請求（token 遮蔽），**不送出、不改狀態**；記錄一筆 workflow_event。
+- **Click 發布**：需 (1) 真實 OAuth token（`w_member_social`）、(2) 核准 hash 與目前文字一致、(3) 使用者重新輸入由 hash 導出的 6 碼確認碼、(4) 設定 `publish_mode=click`。走 outbox（冪等鍵、needs_reconcile）。
+- **不做**：API 定時/自動發布（API Terms §3.1 item 26）。
+
+### D-024 本機 Web 安全閘門
+- **威脅**：使用者瀏覽的惡意網站對 `http://127.0.0.1:8000` 送出表單（CSRF）或透過 DNS rebinding 讀取頁面。
+- **控制**：middleware 只接受 Host 為 `127.0.0.1`/`localhost`；非 GET 請求若帶 Origin/Referer 必須為本機。伺服器只綁 127.0.0.1。皆有測試（`test_foreign_host_rejected`、`test_cross_origin_post_rejected`）。
+
+### D-025 Mock provider
+- **理由**：使用者尚未提供金鑰（O-03），但需要可操作的 Content Studio。Mock 以來源原句產生 brief（因此引用驗證可通過）、以模板產生草稿，開頭固定 `[MOCK DRAFT — …]`，UI 顯示 MOCK 標章；審查會照常標出原創性不足（逐字引用）——這是正確行為，提醒使用者改寫。

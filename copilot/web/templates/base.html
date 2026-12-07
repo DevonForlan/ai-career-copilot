@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}AI Career Copilot{% endblock %}</title>
+<link rel="stylesheet" href="/static/app.css"><script src="/static/htmx.min.js"></script></head>
+<body>
+<header>
+  <span class="brand">AI Career Copilot</span>
+  {% set p = request.url.path %}
+  <a href="/" class="{{ 'on' if p == '/' }}">Dashboard</a>
+  <a href="/kb" class="{{ 'on' if p.startswith('/kb') }}">Knowledge base</a>
+  <a href="/jobs" class="{{ 'on' if p.startswith('/jobs') }}">Jobs</a>
+  <a href="/content" class="{{ 'on' if p.startswith('/content') }}">Content</a>
+  <a href="/apps" class="{{ 'on' if p.startswith('/apps') }}">Applications</a>
+  <a href="/resumes" class="{{ 'on' if p.startswith('/resumes') }}">Resumes</a>
+  <a href="/outbox" class="{{ 'on' if p.startswith('/outbox') }}">Outbox</a>
+  <a href="/settings" class="{{ 'on' if p.startswith('/settings') }}">Settings</a>
+  <span class="right">LLM: {% if nav_llm == 'mock' %}<span class="badge-mock">MOCK</span>{% else %}{{ nav_llm }}{% endif %} · local only (127.0.0.1)</span>
+</header>
+<main>
+{% if msg %}<div class="flash ok">{{ msg }}</div>{% endif %}
+{% if err %}<div class="flash err">{{ err }}</div>{% endif %}
+{% block content %}{% endblock %}
+</main></body></html>

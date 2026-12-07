@@ -1,6 +1,6 @@
 # Data Model
 
-> 唯一真實來源：[`copilot/schema.sql`](../../copilot/schema.sql)。修改資料表時兩份文件一起改。
+> 唯一真實來源：[`copilot/migrations/`](../../copilot/migrations/)（`001_base.sql` 基礎、`002_phase1.sql` Phase 1–5）。新增變更請加新的 `NNN_*.sql`，不要改已套用的檔案；同時更新本文件（D-022）。
 
 ## 1. 原則
 
@@ -62,9 +62,24 @@ erDiagram
 - `llm_audit`：保留 1 年。
 - 備份：每日 30 份滾動。
 
-## 6. Phase 1 待補
+## 6. 002_phase1 新增（2026-12-07）
+
+| 物件 | 用途 |
+|---|---|
+| `setting(key, value JSON)` | 非秘密設定：preferences、profile、providers、linkedin、budget、resume_header（預設值在 `copilot/settings.py`） |
+| `oauth_token(provider, ciphertext, scope, subject, expires_at)` | Fernet 加密的 OAuth token；金鑰在 Windows Credential Manager |
+| `kb_item.external_key` + 部分唯一索引 | 匯入冪等：同一列 LinkedIn 匯出不會產生兩筆 KB |
+| `import_run(kind, file_name, file_sha256, report)` | 匯入紀錄與欄位檢查報告（只含欄位名與筆數，不含連絡人內容） |
+| `job.triage` | new / shortlisted / applying / ignored（與 application 分開） |
+| `post.visual_spec`, `post.extras` | 技術圖 DSL 原文；hashtags/建議時間等（預留） |
+| `application.url`, `application.notes` | 追蹤器欄位 |
+| `resume_version` | 每次生成的履歷（Markdown、sha256、檔案路徑、真實性報告） |
+| `v_job_list` | 未關閉職缺 + 分數 + hard_fail + 簽證事實，供列表頁 |
+
+LinkedIn 匯出 schema：真實匯出檔到手後在此記錄實際 CSV 檔名與欄位（O-01）。
+
+## 7. 待補
 
 - `contact` / `interaction`（Networking CRM，欄位見 NETWORKING_RESEARCH）
 - `learning_item`、`interview_story`（可先用 `kb_item.kind` 承載）
-- `oauth_token`（加密欄位）
 - FTS5 虛擬表：`kb_fts`、`source_fts`、`job_fts`

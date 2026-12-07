@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<h1>Outbox</h1>
+<p class="muted">Every outbound action (only LinkedIn posts today) passes through here with an idempotency key, so a retry can never create a duplicate post. {{ pub.mode_label }}.</p>
+<table><tr><th>#</th><th>Action</th><th>State</th><th>Attempts</th><th>External id / error</th><th></th></tr>
+{% for i in items %}<tr><td>{{ i.id }}</td><td>{{ i.action }}<div class="small muted">{{ i.idempotency_key[:40] }}…</div></td><td><span class="pill">{{ i.state }}</span></td><td>{{ i.attempts }}</td>
+<td class="small">{{ i.external_id or '' }} <span class="err">{{ i.last_error or '' }}</span></td>
+<td>{% if i.state == 'needs_reconcile' %}<form method="post" action="/outbox/{{ i.id }}/reconcile"><p class="small">The request timed out — check your LinkedIn profile. Did the post appear?</p>
+<input name="external_id" placeholder="post URN/URL if it appeared"><button name="was_published" value="yes">Yes, it's there</button> <button name="was_published" value="no">No — retry later</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">Empty.</td></tr>{% endfor %}</table>
+{% endblock %}

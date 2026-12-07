@@ -9,7 +9,7 @@
 | 1 | **Egress gate**：每個外部 LLM 呼叫先掃描機密（regex + denylist），預設阻擋 | `copilot/providers/llm.py: EgressGate` | ✅ PoC + 測試 |
 | 2 | **Provider 資料等級上限**：例如 Gemini 免費層 `max_data_level="public"` | 同上 | ✅ PoC + 測試 |
 | 3 | **LLM 稽核紀錄**：provider、purpose、payload sha256、是否阻擋（不存明文） | `llm_audit` 表 | ✅ |
-| 4 | **資料層不變式**：機密資料不可標為可分享 | `schema.sql` CHECK | ✅ 測試 |
+| 4 | **資料層不變式**：機密資料不可標為可分享 | `migrations/001_base.sql` CHECK | ✅ 測試 |
 | 5 | **真實資料隔離**：`private/`、`data/`、`*.db`、`.env*` git-ignored；測試只用合成資料 | `.gitignore`、`tests/fixtures/` | ✅ |
 | 6 | **對外動作單一出口 + 人工核准 + 冪等** | `outbox`、`workflow.assert_approved` | ✅ |
 | 7 | **讀取者/行動者分離**：讀 JD/網頁/Email 的模型無工具、只輸出 JSON schema；引文/證據由程式驗證 | `brief.build_brief`、`parse.verify_evidence` | ✅ |

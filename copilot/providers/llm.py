@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import sqlite3
 from dataclasses import dataclass
 from typing import Protocol
@@ -99,19 +100,51 @@ class MockLLM:
         self.calls.append(req)
         if req.purpose in self.canned:
             return LLMResponse(self.canned[req.purpose], self.model, self.name)
+        if req.purpose == "research_brief":
+            return LLMResponse(json.dumps(_mock_extractive_brief(req.prompt)), self.model, self.name)
+        if req.purpose == "post_draft":
+            return LLMResponse(_mock_template_draft(req.prompt), self.model, self.name)
         if req.json_schema is not None:
             return LLMResponse(json.dumps({"mock": True, "purpose": req.purpose}), self.model, self.name)
         return LLMResponse(f"[mock:{req.purpose}] " + req.prompt[:200], self.model, self.name)
+
+
+_SRC_RX = re.compile(r'<source id="([^"]+)">\n(.*?)\n</source>', re.S)
+
+
+def _mock_extractive_brief(prompt: str, per_source: int = 3) -> dict:
+    """No model: pick informative sentences verbatim (so quote verification passes). Labelled MOCK."""
+    claims = []
+    for sid, text in _SRC_RX.findall(prompt):
+        sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", text) if 40 <= len(s.strip()) <= 300]
+        sents.sort(key=lambda s: (not re.search(r"\d", s), -len(s)))   # prefer concrete sentences
+        for s in sents[:per_source]:
+            claims.append({"claim": s, "source_id": sid, "quote": s, "kind": "fact"})
+    topic = re.search(r"TOPIC: (.*)", prompt)
+    return {"claims": claims, "angles": [f"[MOCK] Explain {topic.group(1) if topic else 'the topic'} with the cited facts"]}
+
+
+def _mock_template_draft(prompt: str) -> str:
+    topic = re.search(r"TOPIC: (.*)", prompt)
+    claims = re.findall(r"^\[(C\d+)\] (.*?) \(source (\S+)\)$", prompt, re.M)
+    lines = ["[MOCK DRAFT — no LLM configured. Rewrite in your own words before approving.]", "",
+             topic.group(1) if topic else "Untitled", ""]
+    lines += [f"• {c[1]} [{c[0]}]" for c in claims[:5]]
+    lines += ["", "What has your experience been?", "", "References"]
+    lines += [f"[{c[0]}] {c[2]}" for c in claims[:5]]
+    return "\n".join(lines)
 
 
 class AnthropicLLM:
     """Real adapter (not exercised by tests). Requires `pip install anthropic` and ANTHROPIC_API_KEY."""
     name, is_local = "anthropic", False
 
-    def __init__(self, model: str = "claude-opus-5-5"):
+    def __init__(self, model: str = "claude-opus-5-5", api_key: str | None = None):
         import anthropic  # imported lazily so the package works without the SDK
         self.model = model
-        self.client = anthropic.Anthropic()  # resolves ANTHROPIC_API_KEY or an `ant auth login` profile
+        # api_key from Windows Credential Manager when configured; otherwise the SDK resolves
+        # ANTHROPIC_API_KEY or an `ant auth login` profile.
+        self.client = anthropic.Anthropic(api_key=api_key) if api_key else anthropic.Anthropic()
 
     def complete(self, req: LLMRequest) -> LLMResponse:
         kwargs = {}
@@ -124,6 +157,47 @@ class AnthropicLLM:
             raise RuntimeError(f"model refused ({getattr(msg.stop_details, 'category', None)})")
         text = "".join(b.text for b in msg.content if b.type == "text")
         return LLMResponse(text, self.model, self.name)
+
+
+class OllamaLLM:
+    """Local model via Ollama's HTTP API — data never leaves the machine (set OLLAMA_NO_CLOUD=1 on the server)."""
+    name, is_local = "ollama", True
+
+    def __init__(self, model: str, base_url: str = "http://localhost:11434", timeout: float = 300):
+        self.model, self.base_url, self.timeout = model, base_url.rstrip("/"), timeout
+
+    def complete(self, req: LLMRequest) -> LLMResponse:
+        import urllib.request
+        body = {"model": self.model, "stream": False,
+                "messages": [{"role": "system", "content": req.system}, {"role": "user", "content": req.prompt}]}
+        if req.json_schema is not None:
+            body["format"] = req.json_schema
+        r = urllib.request.Request(self.base_url + "/api/chat", data=json.dumps(body).encode(),
+                                   headers={"Content-Type": "application/json"}, method="POST")
+        with urllib.request.urlopen(r, timeout=self.timeout) as resp:
+            data = json.loads(resp.read())
+        return LLMResponse(data["message"]["content"], self.model, self.name)
+
+
+def from_settings(conn) -> tuple[LLMProvider, str]:
+    """Build the configured provider. Returns (provider, label). Falls back to mock with a reason."""
+    from copilot import secrets, settings
+    p = settings.get(conn, "providers")
+    kind = p.get("llm", "mock")
+    if kind == "anthropic":
+        try:
+            key = secrets.get("anthropic_api_key")
+        except secrets.SecretStoreUnavailable:
+            key = None
+        if not key and not os.getenv("ANTHROPIC_API_KEY"):
+            return MockLLM(), "mock (Anthropic selected but no API key configured)"
+        try:
+            return AnthropicLLM(p.get("llm_model") or "claude-opus-5-5", key), f"anthropic:{p.get('llm_model')}"
+        except ImportError:
+            return MockLLM(), "mock (anthropic SDK not installed: pip install anthropic)"
+    if kind == "ollama" and p.get("ollama_model"):
+        return OllamaLLM(p["ollama_model"], p.get("ollama_url") or "http://localhost:11434"), f"ollama:{p['ollama_model']}"
+    return MockLLM(), "mock"
 
 
 def from_env() -> LLMProvider:

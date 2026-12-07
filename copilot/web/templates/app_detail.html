@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block content %}
+<h1>{{ a.company }} — {{ a.title }}</h1>
+<p><span class="pill">{{ a.status }}</span> {% if a.job_id %}· <a href="/jobs/{{ a.job_id }}">job #{{ a.job_id }}</a>{% endif %} {% if a.url %}· <a href="{{ a.url }}" target="_blank" rel="noopener">posting ↗</a>{% endif %} {% if a.applied_at %}· applied {{ a.applied_at }}{% endif %}</p>
+<div class="two"><div>
+<div class="card"><h2>Status</h2><form class="row" method="post" action="/apps/{{ a.id }}/status">
+<div><select name="status">{% for s in statuses %}<option {{ 'selected' if s==a.status }}>{{ s }}</option>{% endfor %}</select></div><div style="flex:2"><input name="note" placeholder="note"></div><div style="flex:0"><button class="primary">Update</button></div></form>
+<h3>Timeline</h3><table>{% for e in events %}<tr class="small"><td>{{ e.occurred_at }}</td><td>{{ e.from_status or '' }} → {{ e.to_status }}</td><td>{{ e.source }}</td><td>{{ e.note or '' }}</td></tr>{% endfor %}</table></div>
+<div class="card"><h2>Details</h2><form method="post" action="/apps/{{ a.id }}/update">
+<label>URL</label><input name="url" value="{{ a.url or '' }}"><div class="row"><div><label>Next action</label><input name="next_action" value="{{ a.next_action or '' }}"></div><div><label>Due</label><input type="date" name="next_action_due" value="{{ a.next_action_due or '' }}"></div></div>
+<label>Notes</label><textarea name="notes">{{ a.notes or '' }}</textarea><button>Save</button></form>
+<form method="post" action="/apps/{{ a.id }}/delete" onsubmit="return confirm('Delete?')" style="margin-top:8px"><button class="danger">Delete</button></form></div>
+</div><div>
+<div class="card"><h2>Paste a recruiter email</h2><p class="small muted">Classified locally with rules (not sent to any AI). It only proposes a status; never moves backwards.</p>
+<form hx-post="/apps/{{ a.id }}/email" hx-target="#emailres"><input name="subject" placeholder="Subject"><textarea name="body" rows="6" placeholder="Email body" style="margin-top:6px"></textarea><button>Classify</button></form><div id="emailres"></div></div>
+<div class="card"><h2>Resume</h2>
+<form method="post" action="/resume/build"><input type="hidden" name="application_id" value="{{ a.id }}">{% if a.job_id %}<input type="hidden" name="job_id" value="{{ a.job_id }}">{% endif %}<button class="primary">Generate tailored resume</button></form>
+{% for r in resumes %}<div><a href="/resumes/{{ r.id }}">#{{ r.id }} {{ r.label }}</a> <span class="small muted">{{ r.created_at }}</span> {{ '(current)' if a.resume_version == r.id|string }}</div>{% endfor %}</div>
+</div></div>
+{% endblock %}

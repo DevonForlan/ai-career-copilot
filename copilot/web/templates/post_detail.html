@@ -1,0 +1,67 @@
+{% extends "base.html" %}{% block content %}
+<h1>{{ post.topic }}</h1>
+<p><span class="pill">{{ post.state }}</span> · LLM: {% if llm_label.startswith('mock') %}<span class="badge-mock">{{ llm_label }}</span>{% else %}{{ llm_label }}{% endif %}
+ {% if post.state not in ('published','archived') %}<form class="inline" method="post" action="/content/{{ post.id }}/archive"><button class="small">Archive</button></form>{% endif %}</p>
+<div class="two">
+<div>
+ <div class="card"><h2>1 · Sources <span class="small muted">(untrusted text — used as data only)</span></h2>
+ {% for s in sources %}<div class="row"><div style="flex:4"><b>S{{ s.id }}</b> {{ s.title or s.url }} <span class="small muted">{{ (s.text or '')|length }} chars</span></div>
+ <form method="post" action="/content/{{ post.id }}/source/{{ s.id }}/remove" style="flex:0"><button class="small">remove</button></form></div>{% else %}<p class="muted">No sources yet. Prefer primary sources (official docs, release notes).</p>{% endfor %}
+ <form method="post" action="/content/{{ post.id }}/source"><label>URL (fetched once, readable text extracted)</label><input name="url" type="url" placeholder="https://www.mongodb.com/docs/…">
+ <label>…or paste text</label><textarea name="text" rows="3"></textarea><input name="title" placeholder="title for pasted text (optional)" style="margin-top:6px"><button style="margin-top:6px">Add source</button></form></div>
+
+ <div class="card"><h2>2 · Research brief</h2>
+ {% if post.state in ('idea','brief_ready','drafting','changes_requested','failed') %}<form method="post" action="/content/{{ post.id }}/research"><button {{ 'class=primary' if post.state=='idea' }}>{{ 'Build' if not brief else 'Rebuild' }} brief</button></form>{% endif %}
+ {% if brief %}<p class="small muted">provider: {{ brief.provider }}</p>
+ {% for c in brief.claims %}<div style="margin:6px 0"><b>[{{ c.id }}]</b> {{ c.claim }} <span class="small muted">({{ c.source_id }}, {{ c.kind }})</span><div class="small muted">“{{ c.quote }}”</div></div>{% endfor %}
+ {% if brief.rejected %}<details><summary>{{ brief.rejected|length }} claim(s) rejected — quote not found in source</summary>{% for r in brief.rejected %}<div class="small">{{ r.claim }}</div>{% endfor %}</details>{% endif %}
+ {% if brief.angles %}<h3>Angles</h3><ul>{% for a in brief.angles %}<li>{{ a }}</li>{% endfor %}</ul>{% endif %}{% endif %}</div>
+
+ <div class="card"><h2>4 · Technical diagram</h2>
+ <form method="post" action="/content/{{ post.id }}/visual">
+ <textarea class="code" name="dsl_src" rows="8" hx-post="/visual/preview" hx-trigger="keyup changed delay:600ms, load" hx-target="#preview">{{ dsl_src or sample_dsl }}</textarea>
+ <p class="small muted">Syntax: <code>id[Label](kind) -> other[Label](kind): edge label</code>; kinds: source, stream, store, service, ai. Rendered locally as SVG — no AI image generation for architecture.</p>
+ <button>Save diagram</button> {% if dsl_src %}<a class="btn" href="/content/{{ post.id }}/visual.svg">Download SVG</a>{% endif %}</form>
+ <div id="preview" style="margin-top:8px">{% if rendered.svg %}<div class="svgbox">{{ rendered.svg|safe }}</div>{% endif %}</div>
+ {% if rendered.mermaid %}<details><summary>Mermaid</summary><pre>{{ rendered.mermaid }}</pre></details>{% endif %}</div>
+</div>
+<div>
+ <div class="card"><h2>3 · Draft</h2>
+ {% if brief and post.state in ('brief_ready','drafting','changes_requested','failed') %}<form class="row" method="post" action="/content/{{ post.id }}/draft"><div style="flex:3"><input name="notes" placeholder="angle / tone notes (optional)"></div><div style="flex:0"><button>Generate draft</button></div></form>{% endif %}
+ <form method="post" action="/content/{{ post.id }}/edit"><textarea name="draft" rows="16">{{ post.draft or '' }}</textarea>
+ <div class="small muted">{{ (post.draft or '')|length }} characters · editing an approved post removes the approval</div>
+ {% if post.state not in ('published','archived','publishing') %}<button>Save edits</button>{% endif %}</form>
+ {% if post.state == 'drafting' %}<form method="post" action="/content/{{ post.id }}/review" style="margin-top:8px"><button class="primary">Run review</button></form>{% endif %}</div>
+
+ <div class="card"><h2>5 · Review &amp; approval</h2>
+ {% if review %}<p>{% if review.passed %}<span class="pill good">automated checks passed</span>{% else %}<span class="pill bad">issues found</span>{% endif %} <span class="small muted">{{ review.char_count }} chars</span></p>
+ {% if review.unresolved_citations %}<div class="err">Unknown citations: {{ review.unresolved_citations|join(', ') }}</div>{% endif %}
+ {% for s in review.uncited_risky_sentences %}<div class="warn small">Uncited number/claim: “{{ s }}”</div>{% endfor %}
+ {% for s in review.experience_claims %}<div class="err small">First-person claim without a verified KB record: “{{ s }}”</div>{% endfor %}
+ {% for f in review.confidentiality %}<div class="err small">Confidential content ({{ f.kind }}): {{ f.match }}</div>{% endfor %}
+ {% if not review.originality.passed %}<div class="warn small">Too close to a source (originality): {{ review.originality|tojson }}</div>{% endif %}
+ {% if review.visual_consistency and review.visual_consistency.not_mentioned_in_post %}<div class="warn small">Diagram components not mentioned in the text: {{ review.visual_consistency.not_mentioned_in_post|join(', ') }}</div>{% endif %}
+ {% if post.state == 'in_review' %}
+ <form method="post" action="/content/{{ post.id }}/approve" style="margin-top:8px">{% if not review.passed %}<label class="inline"><input type="checkbox" name="acknowledge" value="true"> I reviewed the issues above and approve anyway</label>{% endif %}<button class="primary">Approve this exact text</button></form>
+ <form method="post" action="/content/{{ post.id }}/changes" class="row" style="margin-top:6px"><div><input name="note" placeholder="what to change"></div><div style="flex:0"><button>Request changes</button></div></form>{% endif %}
+ {% else %}<p class="muted">Run the review after drafting.</p>{% endif %}</div>
+
+ <div class="card"><h2>6 · Publish</h2>
+ {% if approved_valid and post.state in ('approved','scheduled','failed') %}
+ <h3>A. Post or schedule it yourself (recommended)</h3>
+ <ol class="small"><li>Copy the text below.</li><li>LinkedIn → Start a post → paste (attach the SVG/PNG if any).</li><li>Post, or click the clock icon to schedule (10 min – 3 months ahead).</li><li>Come back and mark it published.</li></ol>
+ <textarea readonly rows="5" onclick="this.select()">{{ post.draft }}</textarea>
+ <button type="button" onclick="navigator.clipboard.writeText(this.previousElementSibling.value);this.textContent='Copied ✓'">Copy text</button>
+ <form method="post" action="/content/{{ post.id }}/manual-published" class="row" style="margin-top:8px"><div><input name="url" placeholder="post URL (optional)"></div><div style="flex:0"><button>Mark as published</button></div></form>
+ <h3>B. Dry run (shows the API request, sends nothing)</h3>
+ <form hx-post="/content/{{ post.id }}/dryrun" hx-target="#dry"><button>Show request</button></form><div id="dry"></div>
+ <h3>C. Publish via LinkedIn API (click, never automatic)</h3>
+ {% if pub.live_ready %}<form method="post" action="/content/{{ post.id }}/publish-live" onsubmit="return confirm('Publish this post to your LinkedIn profile now?')">
+ <p class="small">Type the confirmation code <b>{{ code }}</b> to publish the approved version now.</p><div class="row"><div><input name="code" autocomplete="off"></div><div style="flex:0"><button class="primary">Publish now</button></div></div></form>
+ {% else %}<p class="small muted">Not connected — {{ pub.mode_label }}. Connect in <a href="/settings#linkedin">Settings → LinkedIn</a> (needs your own LinkedIn developer app).</p>{% endif %}
+ {% elif post.state == 'published' %}<p class="ok">Published.</p>
+ {% else %}<p class="muted">Available after you approve the post.</p>{% endif %}</div>
+
+ <div class="card"><details><summary>History ({{ events|length }})</summary><table>{% for e in events %}<tr class="small"><td>{{ e.at }}</td><td>{{ e.from_state or '' }} → {{ e.to_state }}</td><td>{{ e.actor }}</td><td>{{ e.detail or '' }}</td></tr>{% endfor %}</table></details></div>
+</div></div>
+{% endblock %}

@@ -1,0 +1,2 @@
+{% if state.running %}<p class="warn">Fetching… ({{ state.log|length }} companies done)</p>{% elif state.finished_at %}<p class="small ok">Last fetch finished {{ state.finished_at }}.</p>{% endif %}
+{% if state.log %}<details><summary>Fetch log</summary><pre>{{ state.log|join('\n') }}</pre></details>{% endif %}

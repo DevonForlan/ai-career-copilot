@@ -1,0 +1,24 @@
+# Inactive copy of the CI workflow. GitHub refused the push because the local gh token lacks the `workflow` scope.
+# To enable: run `gh auth refresh -s workflow`, then `git mv scripts/ci-workflow.yml .github/workflows/ci.yml`, commit, push.
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: python -m pip install -r requirements.txt pip-audit
+      - name: No private data or secrets tracked
+        run: python scripts/check_commit.py --all
+      - name: Tests (offline; network tests are opt-in)
+        run: python -m pytest -q
+      - name: Dependency vulnerability audit
+        run: python -m pip_audit -r requirements.txt --progress-spinner off

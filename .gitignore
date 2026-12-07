@@ -21,6 +21,8 @@ data/
 exports/
 linkedin_export*/
 Basic_LinkedInDataExport*/
+*LinkedInDataExport*.zip
+Complete_LinkedInDataExport*/
 
 # ---- Generated output ----
 output/
@@ -47,3 +49,4 @@ htmlcov/
 Thumbs.db
 .DS_Store
 *.log
+logs/

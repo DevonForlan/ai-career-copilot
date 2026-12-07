@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% block content %}
+<h1>Import your LinkedIn data export</h1>
+<div class="card">
+<p><b>How to get the archive (official LinkedIn feature — you do this yourself in your browser):</b></p>
+<ol>
+<li>Open <a href="https://www.linkedin.com/mypreferences/d/download-my-data" target="_blank" rel="noopener">linkedin.com → Settings → Data privacy → Get a copy of your data</a>.</li>
+<li>Select the first option, <b>“Download larger data archive …”</b> (the full archive — includes positions, education, skills, certifications, projects), then click <b>Request archive</b> and complete any password / identity check LinkedIn asks for.</li>
+<li>LinkedIn emails you when it is ready (the first part in minutes, the full archive can take up to ~24 hours). Download the .zip — leave it in your Downloads folder.</li>
+<li>Come back here: the archive appears below. Click <b>Import</b>.</li>
+</ol>
+<p class="small muted">The zip is copied to <code>private/linkedin_export/</code> (git-ignored) and parsed locally. Nothing is uploaded or sent to any AI service. Connections and messages are <b>not</b> imported — only column names and fill counts are recorded for the field check. Imported records start as <i>private / self_reported</i> and not allowed on resumes until you review them.</p>
+</div>
+<div class="card"><h3>Found in {{ downloads }}</h3>
+{% for f in found %}<form class="row" method="post" action="/kb/import/path"><div style="flex:3">{{ f.name }} <span class="small muted">{{ (f.stat().st_size/1024)|round(1) }} KB</span></div><input type="hidden" name="path" value="{{ f }}"><div style="flex:0"><button class="primary">Import</button></div></form>
+{% else %}<p class="muted">No LinkedIn export zip found yet ({{ downloads }}).</p>{% endfor %}
+{% if staged %}<h3>Already staged</h3>{% for f in staged %}<form class="row" method="post" action="/kb/import/path"><div style="flex:3">{{ f.name }}</div><input type="hidden" name="path" value="{{ f }}"><div style="flex:0"><button>Re-import</button></div></form>{% endfor %}{% endif %}
+<h3>Or upload / give a path</h3>
+<form class="row" method="post" action="/kb/import/upload" enctype="multipart/form-data"><div><input type="file" name="file" accept=".zip"></div><div style="flex:0"><button>Upload &amp; import</button></div></form>
+<form class="row" method="post" action="/kb/import/path"><div><input name="path" placeholder="C:\Users\…\Downloads\Complete_LinkedInDataExport_….zip"></div><div style="flex:0"><button>Import path</button></div></form>
+</div>
+<h2>Field check (recent imports)</h2>
+{% for r in runs %}<div class="card"><b>#{{ r.id }} {{ r.file_name }}</b> <span class="small muted">{{ r.imported_at }} · sha256 {{ r.file_sha256[:12] }}</span>
+<div>created {{ r.report.created }}, updated {{ r.report.updated }}, skipped {{ r.report.skipped }}, skills linked {{ r.report.skills_linked }}</div>
+{% for w in r.report.warnings %}<div class="warn small">⚠ {{ w }}</div>{% endfor %}
+{% if r.report.connections_schema %}<div class="small"><b>Connections.csv schema (not imported):</b> {{ r.report.connections_schema|tojson }}</div>{% endif %}
+<details><summary>Files and columns</summary><table><tr><th>File</th><th>Rows</th><th>Action</th><th>Columns</th></tr>
+{% for f, info in r.report.files.items() %}<tr><td>{{ f }}</td><td>{{ info.rows }}</td><td>{{ info.action }}</td><td class="small">{{ info.columns|join(', ') }}</td></tr>{% endfor %}</table></details></div>
+{% else %}<p class="muted">No imports yet.</p>{% endfor %}
+{% endblock %}

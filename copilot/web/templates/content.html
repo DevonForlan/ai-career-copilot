@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}
+<h1>Content Studio</h1>
+<form class="card row" method="post" action="/content/new">
+ <div style="flex:3"><label>Topic</label><input name="topic" required placeholder="e.g. What MongoDB change streams guarantee (and what they don't)"></div>
+ <div><label>Pillar</label><input name="pillar" placeholder="MongoDB / AI / Career"></div>
+ <div><label>Type</label><select name="post_type">{% for t in ['deep_dive','lessons','comparison','troubleshooting','news_take','career'] %}<option>{{ t }}</option>{% endfor %}</select></div>
+ <div style="flex:0"><button class="primary">New post</button></div>
+</form>
+<form method="get" class="row" style="margin-bottom:10px"><div style="flex:0"><select name="state" onchange="this.form.submit()"><option value="">all states</option>{% for s in states %}<option {{ 'selected' if s==state }}>{{ s }}</option>{% endfor %}</select></div></form>
+<table><tr><th>Topic</th><th>State</th><th>Updated</th></tr>
+{% for p in posts %}<tr><td><a href="/content/{{ p.id }}">{{ p.topic }}</a> <span class="small muted">{{ p.pillar }} {{ p.post_type }}</span></td><td><span class="pill">{{ p.state }}</span></td><td class="small">{{ p.updated_at }}</td></tr>
+{% else %}<tr><td colspan="3" class="muted">No posts yet.</td></tr>{% endfor %}</table>
+<p class="small muted">Flow: sources → research brief (every claim must quote a source) → draft → automated review (citations, uncited numbers, first-person claims, confidentiality, originality) → <b>your approval</b> → you post or schedule in LinkedIn's own composer (or click-publish if connected). Nothing posts automatically.</p>
+{% endblock %}

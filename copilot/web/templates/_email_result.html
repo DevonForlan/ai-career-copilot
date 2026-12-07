@@ -1,0 +1,5 @@
+<div class="card" style="margin-top:8px"><b>{{ r.category }}</b>{% if r.proposed_status %} → proposes <span class="pill">{{ r.proposed_status }}</span>{% endif %}
+{% if r.evidence %}<div class="small muted">“{{ r.evidence }}”</div>{% endif %}
+{% if r.applied %}<p class="ok">Status updated to {{ r.applied }} — <a href="/apps/{{ app_id }}">reload</a></p>
+{% elif r.would_apply %}<form hx-post="/apps/{{ app_id }}/email" hx-target="#emailres"><input type="hidden" name="apply" value="1"><input type="hidden" name="subject" value="{{ subject }}"><input type="hidden" name="body" value="{{ body }}"><button class="primary">Apply: {{ r.current }} → {{ r.proposed_status }}</button></form>
+{% else %}<p class="small muted">No status change (current: {{ r.current }}).</p>{% endif %}</div>

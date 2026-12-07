@@ -6,7 +6,7 @@
 
 ```
 copilot/
-  schema.sql, db.py            資料層 ✅
+  migrations/, db.py           資料層 ✅
   cli.py                       Task Scheduler 進入點（Phase 1）
   web/                         FastAPI app + Jinja2 templates + HTMX（Phase 1）
   providers/

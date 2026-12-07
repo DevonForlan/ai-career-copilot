@@ -24,7 +24,7 @@ MVP = Phase 1–5 的 P0 項目（見 MVP_SCOPE）。
 
 ---
 
-## Phase 1 — Foundation & Personal Knowledge Base（P0）
+## Phase 1 — Foundation & Personal Knowledge Base（P0）✅ 2026-12-07（真實匯出檔驗證待 O-01）
 - **Objective**：可在本機啟動的後台；真實個人資料安全地進入 KB。
 - **Scope**：FastAPI + Jinja2 + HTMX 骨架；Settings；KB CRUD；LinkedIn 官方匯出匯入；denylist；keyring + Fernet；EgressGate 接上真實 provider（一個）；CLI（db init/backup）；pre-commit secret scan；CI（windows-latest）。
 - **Dependencies**：Phase 0 schema。使用者提供：LinkedIn 資料匯出（**建議 2026-12-20 前下載**）、denylist 內容、LLM provider 選擇與 API key。
@@ -37,7 +37,7 @@ MVP = Phase 1–5 的 P0 項目（見 MVP_SCOPE）。
 - **Risks**：LinkedIn 匯出格式變動（2026-12-20 起 Connections 欄位縮減）→ 匯入器容錯。
 - **Completion Definition**：使用者能把真實經歷匯入並標記可見度；所有 AC-1 通過。
 
-## Phase 2 — Job Discovery & Matching（P0）
+## Phase 2 — Job Discovery & Matching（P0）✅ 2026-12-07（T-05 校準待做）
 - **Objective**：每日自動產生有證據的職缺排名。
 - **Scope**：`config/companies.yaml`（從 `examples/companies.example.yaml` 起步）；3 種 ATS fetcher；排程；job list/detail UI；shortlist；LLM 輔助抽取（證據驗證）作為選配；人工標註 50 筆作為校準集。
 - **Dependencies**：Phase 1（KB 技能 → `user_skill`）。
@@ -49,7 +49,7 @@ MVP = Phase 1–5 的 P0 項目（見 MVP_SCOPE）。
 - **Risks**：規則解析漏抓；公司更換 ATS → fetcher 回報 404 時提示更新 token。
 - **Completion**：連續 7 天排程成功；抽查準確率達標。
 
-## Phase 3 — Content Studio（P0）
+## Phase 3 — Content Studio（P0）◐ 2026-12-07 可操作（MOCK AI；AC-3.5 extras 待做）
 - **Objective**：從選題到可核准草稿 ≤ 90 分鐘。
 - **Scope**：Topic/Source 管理、RSS 抓取（feedparser + 文字抽取）、brief、草稿、review、技術圖、Draft Review 頁、寫作風格 profile（使用者提供 3–5 篇寫作樣本）。
 - **Dependencies**：Phase 1（EgressGate、KB）、Phase 2（技能需求可作選題參考，非阻塞）。
@@ -59,7 +59,7 @@ MVP = Phase 1–5 的 P0 項目（見 MVP_SCOPE）。
 - **External APIs**：LLM、（選配）Search API。
 - **Risks**：LLM 草稿風格不自然 → 風格 profile + 人工修改；原創性門檻誤判 → 校準。
 
-## Phase 4 — LinkedIn Publishing（P0）
+## Phase 4 — LinkedIn Publishing（P0）◐ 2026-12-07 骨架 + Mock（真實 OAuth/發文待 O-07）
 - **Objective**：核准的文章一鍵發布，不重複、不遺失。
 - **Scope**：Developer App 設定指南、OIDC、Posts（文字/單圖）、Documents（P1）、outbox、click 模式、排程提醒、token 到期提醒、成效手動輸入。
 - **Dependencies**：Phase 3；**使用者建立 LinkedIn Developer App（需關聯 Company Page）並完成授權**。
@@ -69,7 +69,7 @@ MVP = Phase 1–5 的 P0 項目（見 MVP_SCOPE）。
 - **External APIs**：LinkedIn OIDC + Share on LinkedIn。
 - **Risks**：API 版本每年淘汰 → `LINKEDIN_API_VERSION` 設定 + 到期提醒；自動發文合規（OPEN_ITEMS O-04）。
 
-## Phase 5 — Application Studio（P0/P1）
+## Phase 5 — Application Studio（P0/P1）✅ 2026-12-07（PDF ATS 驗證 T-07 待做）
 - **Scope**：Tailored DOCX + PDF、真實性報告、版本管理（每份履歷存檔 + hash）、cover letter / recruiter message 草稿（P1）、手動追蹤器 UI。
 - **Acceptance**：AC-5.x。**Risks**：PDF 在 Windows 的相依性（見 RESUME_GENERATION_RESEARCH 的建議方案）。
 

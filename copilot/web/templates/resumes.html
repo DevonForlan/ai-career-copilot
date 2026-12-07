@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<h1>Resumes</h1>
+<div class="card"><p>Resumes are assembled only from knowledge-base records marked <b>allowed on resume</b> with verification <i>verified</i> or <i>self_reported</i>. Tailoring selects and orders your bullets for a JD — it never writes new claims.</p>
+<p class="small">Header: {{ header.name }} {% if header.email %}· {{ header.email }}{% endif %} — edit in <a href="/settings#header">Settings</a>.</p>
+<form method="post" action="/resume/build"><button class="primary">Generate general (untailored) resume</button></form>
+<p class="small muted">To tailor for a job, open the job and click “Generate tailored resume”.</p></div>
+<table><tr><th>#</th><th>Label</th><th>Created</th><th>Files</th></tr>
+{% for v in versions %}<tr><td>{{ v.id }}</td><td><a href="/resumes/{{ v.id }}">{{ v.label }}</a></td><td class="small">{{ v.created_at }}</td><td class="small"><a href="/resumes/{{ v.id }}/download/docx">DOCX</a> · <a href="/resumes/{{ v.id }}/download/md">MD</a>{% if v.pdf_path %} · <a href="/resumes/{{ v.id }}/download/pdf">PDF</a>{% endif %}</td></tr>
+{% else %}<tr><td colspan="4" class="muted">None yet.</td></tr>{% endfor %}</table>
+{% endblock %}

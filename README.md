@@ -6,7 +6,7 @@
 
 ## 狀態
 
-**Phase 0（研究、架構、PoC）完成，待審閱** — 詳見 [`docs/CURRENT_STATE.md`](docs/CURRENT_STATE.md)。
+**Phase 1–5 可操作版本（2026-12-07）**：本機 Web 後台、知識庫、職缺搜尋與匹配、Content Studio、技術圖、履歷、求職追蹤。AI 預設 MOCK — 詳見 [`docs/CURRENT_STATE.md`](docs/CURRENT_STATE.md)。
 
 ## 文件導覽
 
@@ -26,7 +26,8 @@
 docs/               產品、研究、架構文件
   research/         Phase 0 研究報告（每份含來源與驗證狀態）
   architecture/     系統設計
-copilot/            應用程式原始碼（Phase 0 PoC 核心，Phase 1 起擴充 UI/CLI）
+copilot/            應用程式（各領域 service.py、web/ 後台、migrations/、cli.py）
+scripts/            備份/還原/每日排程/commit 閘門
 poc/                Phase 0 端到端 PoC runner
 tests/              pytest 測試；tests/fixtures/ 只放合成或去識別化資料
 examples/           PoC 產出範例
@@ -35,13 +36,22 @@ private/            【git-ignored】真實履歷、工作經歷、機密筆記
 data/               【git-ignored】SQLite 資料庫與快取
 ```
 
-## 快速開始（PoC）
+## 啟動（Windows 一鍵）
+
+雙擊 **`start.bat`** → 自動建立 `.venv`、安裝套件、啟動 <http://127.0.0.1:8000/> 並開啟瀏覽器（只接受本機連線；關閉視窗即停止）。
 
 ```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python -m pytest -q
+.venv\Scripts\python -m copilot.cli jobs fetch                 # 抓取公司清單職缺並評分
+.venv\Scripts\python -m copilot.cli kb import-linkedin --scan-downloads   # 匯入「下載」資料夾中的 LinkedIn 官方匯出 zip
+.venv\Scripts\python -m copilot.cli db backup                  # 備份到 data\backups\ 
+powershell -ExecutionPolicy Bypass -File scripts\install_tasks.ps1   # （可選）每日 08:30 抓職缺+備份
+```
+
+## 開發 / 測試
+
+```powershell
+.venv\Scripts\python -m pytest -q   # 離線、不需金鑰
+git config core.hooksPath .githooks  # 啟用 commit 前秘密/私資料檢查
 python -m poc.run_all          # 以 mock / fixtures 跑全部 PoC，不呼叫任何付費或對外寫入 API
 python -m poc.run_all --live --board greenhouse:mongodb   # 另外唯讀抓取真實公開職缺
 ```

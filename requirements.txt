@@ -1,6 +1,15 @@
-﻿# Runtime (Phase 0 PoC)
+# Runtime
+fastapi>=0.115
+uvicorn[standard]>=0.30
+Jinja2>=3.1
+python-multipart>=0.0.9
 python-docx>=1.1
 PyYAML>=6.0
+keyring>=25.0          # Windows Credential Manager for API keys
+cryptography>=43.0     # Fernet encryption of OAuth tokens at rest
+trafilatura>=1.12      # readable text from source URLs (Content Studio)
+truststore>=0.9        # use the Windows certificate store for HTTPS
 # Optional providers (install when enabling): anthropic
 # Dev
 pytest>=8.0
+httpx>=0.27            # FastAPI TestClient

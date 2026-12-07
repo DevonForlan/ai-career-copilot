@@ -18,7 +18,7 @@ Update `docs/CURRENT_STATE.md`, `docs/OPEN_ITEMS.md`, `docs/DECISION_LOG.md` (if
 
 ## Layout
 
-`copilot/` package (schema.sql is the data-model source of truth — keep `docs/architecture/DATA_MODEL.md` in sync), `poc/run_all.py` end-to-end runner, `tests/` (synthetic fixtures + real public job samples), `docs/` (research, architecture, product). Set `PYTHONUTF8=1` in any .bat / scheduled task (cp950 console issue).
+`copilot/` package (numbered SQL files in `copilot/migrations/` are the data-model source of truth — add a new `NNN_*.sql`, never edit an applied one, and keep `docs/architecture/DATA_MODEL.md` in sync; each domain has a `service.py`; the dashboard is `copilot/web/app.py` + `templates/`; `copilot/cli.py` for scheduled tasks; start with `start.bat`), `poc/run_all.py` end-to-end runner, `tests/` (synthetic fixtures + real public job samples), `docs/` (research, architecture, product). Set `PYTHONUTF8=1` in any .bat / scheduled task (cp950 console issue).
 
 ## Technical boundaries (see DECISION_LOG for rationale)
 

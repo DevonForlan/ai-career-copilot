@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% block content %}
+<h1>Dashboard</h1>
+{% if not prefs_confirmed %}<div class="flash err">Job preferences are still defaults (unconfirmed). Review them in <a href="/settings">Settings</a> — matching uses them.</div>{% endif %}
+{% if pub.token_days_left is not none and pub.token_days_left < 7 %}<div class="flash err">Your LinkedIn token expires in {{ pub.token_days_left }} day(s) (no refresh for self-serve apps) — reconnect in <a href="/settings#linkedin">Settings</a>.</div>{% endif %}
+{% if reconcile %}<div class="flash err">{{ reconcile }} publish attempt(s) need you to confirm whether they appeared on LinkedIn — <a href="/outbox">Outbox</a>.</div>{% endif %}
+<div class="grid">
+  <div class="card"><div class="muted">Knowledge base</div><div class="stat">{{ kb.values()|sum }}</div>
+    <div class="small">{% for k,v in kb.items() %}{{ k }} {{ v }}{{ ', ' if not loop.last }}{% endfor %} · {{ skills }} skills</div>
+    <div class="small">{% if imports %}Last LinkedIn import: {{ imports[0].imported_at }}{% else %}<a href="/kb/import">Import LinkedIn export</a>{% endif %}</div></div>
+  <div class="card"><div class="muted">Open jobs (watchlist)</div><div class="stat">{{ job_total }}</div>
+    <div class="small">{{ companies }} companies · <a href="/jobs">browse</a></div></div>
+  <div class="card"><div class="muted">Applications</div><div class="stat">{{ funnel.values()|sum }}</div>
+    <div class="small">{% for k,v in funnel.items() %}{{ k }} {{ v }}{{ ', ' if not loop.last }}{% endfor %}</div></div>
+  <div class="card"><div class="muted">LinkedIn publishing</div><div>{{ pub.mode_label }}</div>
+    <div class="small">{% if pub.token_days_left is not none %}token expires in {{ pub.token_days_left }} days{% else %}not connected{% endif %}</div></div>
+</div>
+<div class="two">
+<div class="card"><h2>Top matches (score ≥ threshold)</h2>
+{% if top_jobs %}<table><tr><th>Score</th><th>Role</th><th>Location</th><th>Visa</th></tr>
+{% for j in top_jobs %}<tr><td class="score">{{ j.score }}</td><td><a href="/jobs/{{ j.id }}">{{ j.title }}</a><div class="small muted">{{ j.company }}</div></td><td class="small">{{ j.location }}</td><td class="small">{{ j.visa or '—' }}</td></tr>{% endfor %}</table>
+{% else %}<p class="muted">No scored jobs yet. Go to <a href="/jobs">Jobs</a> → import watchlist → fetch.</p>{% endif %}</div>
+<div><div class="card"><h2>Follow-ups due</h2>
+{% for a in followups %}<div><a href="/apps/{{ a.id }}">{{ a.company }} — {{ a.title }}</a> <span class="pill mid">{{ a.next_action_due }}</span> {{ a.next_action }}</div>{% else %}<p class="muted">Nothing due.</p>{% endfor %}</div>
+<div class="card"><h2>Recent posts</h2>
+{% for p in posts %}<div><a href="/content/{{ p.id }}">{{ p.topic }}</a> <span class="pill">{{ p.state }}</span></div>{% else %}<p class="muted">No posts yet — <a href="/content">start one</a>.</p>{% endfor %}</div></div>
+</div>
+{% endblock %}
