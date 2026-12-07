@@ -39,11 +39,12 @@ def backoff_seconds(attempt: int, retry_after: str | None = None, rng=random.ran
     return int(exp / 2 + rng() * exp / 2)   # "equal jitter"
 
 
-def enqueue_post(conn: sqlite3.Connection, post_id: int, author_urn: str) -> int:
+def enqueue_post(conn: sqlite3.Connection, post_id: int, author_urn: str, image_urn: str | None = None,
+                 alt_text: str = "") -> int:
     post = workflow.get_post(conn, post_id)
     workflow.assert_approved(post)
     key = f"linkedin-post:{post_id}:{post['approved_hash']}"
-    payload = {"post_id": post_id, "body": linkedin.build_post(author_urn, post["draft"])}
+    payload = {"post_id": post_id, "body": linkedin.build_post(author_urn, post["draft"], image_urn, alt_text)}
     conn.execute("INSERT OR IGNORE INTO outbox(idempotency_key, action, payload, next_attempt_at) VALUES (?,?,?,?)",
                  (key, "linkedin.post", json.dumps(payload), post["scheduled_for"] or _iso(_utcnow())))
     return conn.execute("SELECT id FROM outbox WHERE idempotency_key=?", (key,)).fetchone()[0]

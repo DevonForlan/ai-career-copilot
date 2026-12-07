@@ -1,10 +1,10 @@
 {% extends "base.html" %}{% block content %}
-<h1>Outbox</h1>
-<p class="muted">Every outbound action (only LinkedIn posts today) passes through here with an idempotency key, so a retry can never create a duplicate post. {{ pub.mode_label }}.</p>
-<table><tr><th>#</th><th>Action</th><th>State</th><th>Attempts</th><th>External id / error</th><th></th></tr>
-{% for i in items %}<tr><td>{{ i.id }}</td><td>{{ i.action }}<div class="small muted">{{ i.idempotency_key[:40] }}…</div></td><td><span class="pill">{{ i.state }}</span></td><td>{{ i.attempts }}</td>
+<h1>寄件匣</h1>
+<p class="muted">每個對外動作（目前只有 LinkedIn 貼文）都會帶著 idempotency key 經過這裡，因此重試絕不會產生重複貼文。{{ pub.mode_label }}。</p>
+<table><tr><th>#</th><th>動作</th><th>狀態</th><th>嘗試次數</th><th>外部 id / 錯誤</th><th></th></tr>
+{% for i in items %}<tr><td>{{ i.id }}</td><td>{{ i.action }}<div class="small muted">{{ i.idempotency_key[:40] }}…</div></td><td><span class="pill">{{ i.state|zh }}</span></td><td>{{ i.attempts }}</td>
 <td class="small">{{ i.external_id or '' }} <span class="err">{{ i.last_error or '' }}</span></td>
-<td>{% if i.state == 'needs_reconcile' %}<form method="post" action="/outbox/{{ i.id }}/reconcile"><p class="small">The request timed out — check your LinkedIn profile. Did the post appear?</p>
-<input name="external_id" placeholder="post URN/URL if it appeared"><button name="was_published" value="yes">Yes, it's there</button> <button name="was_published" value="no">No — retry later</button></form>{% endif %}</td></tr>
-{% else %}<tr><td colspan="6" class="muted">Empty.</td></tr>{% endfor %}</table>
+<td>{% if i.state == 'needs_reconcile' %}<form method="post" action="/outbox/{{ i.id }}/reconcile"><p class="small">請求逾時 — 請到你的 LinkedIn 個人檔案確認。貼文有出現嗎？</p>
+<input name="external_id" placeholder="若已出現，填入貼文 URN/URL"><button name="was_published" value="yes">有，已經出現</button> <button name="was_published" value="no">沒有 — 稍後重試</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">空的。</td></tr>{% endfor %}</table>
 {% endblock %}

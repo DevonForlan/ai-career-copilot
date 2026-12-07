@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% block content %}
+<h1>職涯洞察</h1>
+<p class="small muted">全部由本機資料即時計算（{{ m.total }} 個通過硬篩選的開放職缺{% if min_score %}，分數 ≥ {{ min_score }}{% endif %}）。分數來自固定 rubric，不是 LLM 產生。</p>
+<form method="get" class="row" style="margin-bottom:8px"><div style="flex:0"><label>最低分數</label><input name="min_score" type="number" value="{{ min_score|int }}" style="width:90px"></div><div style="flex:0;align-self:end"><button>套用</button></div></form>
+<div class="grid">
+<div class="card"><h2>技能需求 vs 我的技能</h2>
+<table><tr><th>技能</th><th>職缺數</th><th>佔比</th><th>我的等級</th></tr>
+{% for s in m.skills %}<tr><td>{{ s.skill }}</td><td>{{ s.jobs }}</td>
+<td><div style="background:#dbe7f7;width:{{ [s.share,100]|min }}%;min-width:2px;height:10px;display:inline-block"></div> {{ s.share }}%</td>
+<td>{% if s.my_level %}<span class="pill">{{ s.my_level|zh }}</span>{% else %}<span class="pill bad">缺口</span>{% endif %}</td></tr>{% endfor %}</table></div>
+<div class="card"><h2>建議學習（依缺口）</h2>
+{% for g in courses %}<p><b>{{ g.skill }}</b> <span class="small muted">— {{ g.jobs }} 個職缺需要</span><br>
+{% for c in g.courses %}<a href="{{ c.url }}" target="_blank" rel="noopener">{{ c.title }}</a><br>{% endfor %}</p>
+{% else %}<p class="muted">目前沒有可對應課程的技能缺口（或尚無評分資料）。</p>{% endfor %}
+<p class="small muted">課程清單只收官方免費資源（copilot/insights/courses.yaml）。</p></div>
+<div class="card"><h2>地點</h2><table>{% for l in m.locations %}<tr><td>{{ l.location }}</td><td>{{ l.n }}</td></tr>{% endfor %}</table></div>
+<div class="card"><h2>簽證擔保</h2><table>{% for v in m.visa %}<tr><td>{{ v.visa|zh }}</td><td>{{ v.n }}</td></tr>{% endfor %}</table>
+<h2>被硬篩選剔除</h2><table>{% for f in m.hard_fails %}<tr><td>{{ f.reason }}</td><td>{{ f.n }}</td></tr>{% endfor %}</table></div>
+<div class="card"><h2>分數分布</h2><table>{% for b in m.buckets %}<tr><td>{{ b.bucket }}–{{ b.bucket + 9 }}</td><td><div style="background:#cfe3d4;width:{{ (b.n / ((m.buckets|map(attribute='n')|max) or 1) * 100)|round }}%;height:10px"></div></td><td>{{ b.n }}</td></tr>{% endfor %}</table></div>
+<div class="card"><h2>公司（最高分）</h2><table>{% for c in m.companies %}<tr><td>{{ c.company }}</td><td>{{ c.n }} 職缺</td><td>{{ c.best }}</td></tr>{% endfor %}</table></div>
+<div class="card"><h2>應徵漏斗</h2>{% for k,v in funnel.items() %}<span class="pill">{{ k|zh }} {{ v }}</span> {% else %}<p class="muted">尚無應徵紀錄。</p>{% endfor %}</div>
+</div>
+<div class="card" id="calibration"><h2>評分校準（T-05）</h2>
+<p class="small">你標註「適合 / 也許 / 不適合」，系統計算目前 rubric（{{ cal.rubric }}）與你的判斷一致程度。標註不會自動改變權重；調整 rubric 需人工決定並記錄在 DECISION_LOG。目標：至少 {{ cal.target }} 筆。</p>
+<p>已標註 <b>{{ cal.n }}</b>（適合 {{ cal.good }}、也許 {{ cal.maybe }}、不適合 {{ cal.bad }}）。
+{% if cal.auc is not none %}排序一致度（AUC）<b>{{ cal.auc }}</b>（0.5 = 隨機，1 = 完全一致）；最佳門檻 {{ cal.threshold }} 分，準確率 {{ (cal.accuracy*100)|round(1) }}%。{% else %}至少各需 1 筆「適合」與「不適合」才能計算。{% endif %}</p>
+{% if cal.disagreements %}<h3>與你判斷不一致的職缺</h3><table>{% for r in cal.disagreements %}<tr><td><a href="/jobs/{{ r.job_id }}">{{ r.company }} — {{ r.title }}</a></td><td>{{ r.label|zh }}</td><td>{{ r.score }}</td><td class="small">{{ r.reason or '' }}</td></tr>{% endfor %}</table>{% endif %}
+<h3>待標註（各分數區間抽樣）</h3>
+<table>{% for j in queue %}<tr><td><a href="/jobs/{{ j.id }}">{{ j.company }} — {{ j.title }}</a><div class="small muted">{{ j.location }}</div></td><td>{{ j.score }}</td>
+<td><form method="post" action="/jobs/{{ j.id }}/label" class="row" style="gap:4px"><input name="reason" placeholder="理由（可空白）" style="width:140px">
+<button name="label" value="good">適合</button><button name="label" value="maybe">也許</button><button name="label" value="bad">不適合</button></form></td></tr>
+{% else %}<tr><td class="muted">沒有待標註職缺。</td></tr>{% endfor %}</table></div>
+{% endblock %}

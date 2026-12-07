@@ -1,16 +1,16 @@
 {% extends "base.html" %}{% block content %}
-<h1>Applications</h1>
-<p class="small muted">A tracker only — this app never submits applications or sends messages. Funnel: {% for k,v in funnel.items() %}{{ k }} {{ v }}{{ ' · ' if not loop.last }}{% endfor %}</p>
+<h1>應徵紀錄</h1>
+<p class="small muted">僅供追蹤 — 本程式絕不會送出應徵或發送訊息。漏斗：{% for k,v in funnel.items() %}{{ k }} {{ v }}{{ ' · ' if not loop.last }}{% endfor %}</p>
 <form class="card row" method="post" action="/apps/new">
- <div><label>Company</label><input name="company" required></div><div><label>Title</label><input name="title" required></div>
+ <div><label>公司</label><input name="company" required></div><div><label>職稱</label><input name="title" required></div>
  <div><label>URL</label><input name="url"></div>
- <div><label>Status</label><select name="status">{% for s in statuses %}<option {{ 'selected' if s=='interested' }}>{{ s }}</option>{% endfor %}</select></div>
- <div><label>Next action</label><input name="next_action"></div><div><label>Due</label><input type="date" name="next_action_due"></div>
- <div style="flex:0"><button class="primary">Track</button></div>
+ <div><label>狀態</label><select name="status">{% for s in statuses %}<option value="{{ s }}" {{ 'selected' if s=='interested' }}>{{ s|zh }}</option>{% endfor %}</select></div>
+ <div><label>下一步</label><input name="next_action"></div><div><label>期限</label><input type="date" name="next_action_due"></div>
+ <div style="flex:0"><button class="primary">追蹤</button></div>
 </form>
-<form method="get" style="margin-bottom:8px"><select name="status" onchange="this.form.submit()" style="width:auto"><option value="">all</option>{% for s in statuses %}<option {{ 'selected' if s==status }}>{{ s }}</option>{% endfor %}</select></form>
-<table><tr><th>Company / role</th><th>Status</th><th>Next action</th><th>Updated</th></tr>
-{% for a in apps %}<tr><td><a href="/apps/{{ a.id }}">{{ a.company }} — {{ a.title }}</a></td><td><span class="pill">{{ a.status }}</span></td>
+<form method="get" style="margin-bottom:8px"><select name="status" onchange="this.form.submit()" style="width:auto"><option value="">全部</option>{% for s in statuses %}<option value="{{ s }}" {{ 'selected' if s==status }}>{{ s|zh }}</option>{% endfor %}</select></form>
+<table><tr><th>公司 / 職位</th><th>狀態</th><th>下一步</th><th>更新時間</th></tr>
+{% for a in apps %}<tr><td><a href="/apps/{{ a.id }}">{{ a.company }} — {{ a.title }}</a></td><td><span class="pill">{{ a.status|zh }}</span></td>
 <td class="small">{{ a.next_action or '' }} {% if a.next_action_due %}<span class="pill {{ 'bad' if a.next_action_due <= today else '' }}">{{ a.next_action_due }}</span>{% endif %}</td><td class="small">{{ a.updated_at }}</td></tr>
-{% else %}<tr><td colspan="4" class="muted">Nothing tracked yet. Use “Track as application” on a job, or the form above.</td></tr>{% endfor %}</table>
+{% else %}<tr><td colspan="4" class="muted">尚未追蹤任何應徵。請在職缺頁使用「追蹤為應徵紀錄」，或使用上方表單。</td></tr>{% endfor %}</table>
 {% endblock %}

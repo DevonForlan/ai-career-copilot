@@ -1,6 +1,6 @@
 # Data Model
 
-> 唯一真實來源：[`copilot/migrations/`](../../copilot/migrations/)（`001_base.sql` 基礎、`002_phase1.sql` Phase 1–5）。新增變更請加新的 `NNN_*.sql`，不要改已套用的檔案；同時更新本文件（D-022）。
+> 唯一真實來源：[`copilot/migrations/`](../../copilot/migrations/)（`001_base.sql` 基礎、`002_phase1.sql` Phase 1–5、`003_phase6.sql`、`004_job_indexes.sql`）。新增變更請加新的 `NNN_*.sql`，不要改已套用的檔案；同時更新本文件（D-022）。
 
 ## 1. 原則
 
@@ -78,7 +78,24 @@ erDiagram
 
 LinkedIn 匯出 schema：真實匯出檔到手後在此記錄實際 CSV 檔名與欄位（O-01）。
 
-## 7. 待補
+## 7. 003_phase6 / 004 新增（2026-12-07）
+
+| 表 / 欄位 | 用途 |
+|---|---|
+| `inmail_ledger` | 手動 InMail 帳本（餘額 = SUM(delta)）；Premium 無 API |
+| `premium_insight` | 使用者手動抄錄的 Premium 洞察 |
+| `job_label` | 人工「適合/也許/不適合」標註，供 rubric 校準（T-05），不自動回饋 |
+| `cover_letter` | 求職信版本 + 真實性報告（引用的 KB id、缺口、無依據數字/技能） |
+| `interview_answer` | 英語面試練習答案 + 規則式回饋 |
+| `topic_idea` | 自動選題（職缺需求 / RSS）；只存標題/連結/日期 |
+| `calendar_entry` | 面試行程（匯出 .ics） |
+| `llm_audit.cost_usd`, `llm_audit.ok` | 每次 LLM 呼叫的回報費用與成功與否 → 每月上限 |
+| 004 索引 | `job(company, closed_at)`、`job` 覆蓋索引、`job_fact(job_id, fact_type, value)`、`job_match(hard_fail, score)`：9k 筆時公司清單 22 s → 0 s、職缺清單 2.5 s → 0.4 s |
+
+`post.extras`（JSON）現在包含：`hashtags`、`suggested_time`、`zh`（中文對照，標示 provider/mock）、`image`（path/sha256/bytes/alt）、`image_approved_sha`。
+本機檔案：`private/resumes/`（履歷副本）、`private/denylist_candidates.json`、`data/images/`、`output/applications/`——皆 git-ignored。
+
+## 8. 待補
 
 - `contact` / `interaction`（Networking CRM，欄位見 NETWORKING_RESEARCH）
 - `learning_item`、`interview_story`（可先用 `kb_item.kind` 承載）

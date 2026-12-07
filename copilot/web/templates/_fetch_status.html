@@ -1,2 +1,2 @@
-{% if state.running %}<p class="warn">Fetching… ({{ state.log|length }} companies done)</p>{% elif state.finished_at %}<p class="small ok">Last fetch finished {{ state.finished_at }}.</p>{% endif %}
-{% if state.log %}<details><summary>Fetch log</summary><pre>{{ state.log|join('\n') }}</pre></details>{% endif %}
+{% if state.running %}<p class="warn">抓取中…（已完成 {{ state.log|length }} 間公司）</p>{% elif state.finished_at %}<p class="small ok">上次抓取完成於 {{ state.finished_at }}。</p>{% endif %}
+{% if state.log %}<details><summary>抓取紀錄</summary><pre>{{ state.log|join('\n') }}</pre></details>{% endif %}

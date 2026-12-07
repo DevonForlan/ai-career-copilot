@@ -1,0 +1,40 @@
+{% extends "base.html" %}{% block content %}
+<h1>整合與設定狀態</h1>
+<p class="small muted">集中檢視所有外部整合。「本人」欄位是只有你能完成的步驟（登入、身分驗證、OAuth 同意、付款、真實偏好）。</p>
+<table><tr><th>項目</th><th>狀態</th><th>說明</th><th>下一步</th><th>誰</th></tr>
+{% for r in rows %}<tr><td>{{ r.name }}</td><td><span class="pill">{{ r.state|zh }}</span></td><td class="small">{{ r.detail }}</td>
+<td class="small">{% if r.action.startswith('http') %}<a href="{{ r.action }}" target="_blank" rel="noopener">{{ r.action }}</a>{% else %}{{ r.action }}{% endif %}</td><td class="small">{{ r.who }}</td></tr>{% endfor %}</table>
+<p class="small"><a href="/integrations?bitlocker=1">唯讀檢查 BitLocker 狀態</a> · <form method="post" action="/integrations/llm-test" style="display:inline"><button>測試 AI provider（送出一句固定的公開測試句）</button></form></p>
+
+<div class="grid">
+<div class="card" id="resumes"><h2>匯入既有履歷（本機解析）</h2>
+<p class="small">DOCX / PDF / TXT / MD。只在本機解析，不送任何服務；匯入紀錄一律「未驗證、私人、不可用於履歷/公開/LLM」，含 denylist 詞（含待審候選詞）者標為機密。</p>
+<form method="post" action="/kb/import-resumes" class="row"><input name="folder" placeholder="資料夾或檔案完整路徑" required><button class="primary">匯入</button></form>
+<table>{% for r in resume_runs %}<tr><td class="small">{{ r.imported_at }}</td><td class="small">{{ r.file_name }}</td></tr>{% endfor %}</table></div>
+
+<div class="card" id="denylist"><h2>機密詞候選（待你審閱）</h2>
+<p class="small">由你指定資料夾的「子資料夾名稱」產生（不開啟檔案內容），存於 private/（不進 git）。接受後才加入 denylist；待審期間匯入履歷時已視為機密。</p>
+{% if candidates %}<form method="post" action="/settings/denylist/candidates"><table><tr><th>詞</th><th>來源</th><th>接受</th><th>拒絕</th></tr>
+{% for c in candidates %}<tr><td>{{ c.term }}</td><td class="small">{{ c.origin }}</td><td><input type="checkbox" name="accept" value="{{ c.term }}" checked></td><td><input type="checkbox" name="reject" value="{{ c.term }}"></td></tr>{% endfor %}</table>
+<button class="primary">送出</button></form>{% else %}<p class="muted">沒有待審候選詞。命令列：<code>python -m copilot.cli kb denylist-candidates --dir &lt;專案資料夾&gt;</code></p>{% endif %}</div>
+
+<div class="card" id="calendar"><h2>面試行程（.ics，不需 Google 授權）</h2>
+<form method="post" action="/integrations/calendar"><div class="row"><input name="title" placeholder="標題（例：ACME 技術面試）" required>
+<input name="starts_at" type="datetime-local" required><input name="minutes" type="number" value="60" style="width:80px"></div>
+<div class="row"><select name="application_id"><option value="">（不關聯應徵）</option>{% for a in apps %}<option value="{{ a.id }}">{{ a.company }} — {{ a.title }}</option>{% endfor %}</select>
+<input name="location" placeholder="地點 / 會議連結"><button class="primary">新增</button></div></form>
+<table>{% for e in cal %}<tr><td>{{ e.starts_at.replace('T',' ') }}</td><td>{{ e.title }}</td><td class="small">{{ e.company or '' }}</td><td><a href="/integrations/calendar/{{ e.id }}.ics">下載 .ics</a></td></tr>{% else %}<tr><td class="muted">尚無行程。</td></tr>{% endfor %}</table></div>
+
+<div class="card"><h2>Gmail（未連線 — Mock 信箱）</h2>
+<p class="small">以下為合成信件，示範招募信分類。真實連線需你建立 Google Cloud 專案並同意唯讀授權；系統永遠不要求寄信權限，分類結果只「提議」狀態，由你按下才套用（應徵紀錄頁可貼上真實信件）。</p>
+<table><tr><th>主旨</th><th>分類</th><th>建議狀態</th></tr>{% for m in inbox %}<tr><td class="small">{{ m.subject }}</td><td>{{ m.result.category }}</td><td>{{ (m.result.proposed_status or '—')|zh }}</td></tr>{% endfor %}</table></div>
+
+<div class="card" id="feeds"><h2>選題 RSS 來源</h2>
+<form method="post" action="/integrations/feeds"><textarea name="urls" rows="4">{{ feeds|join('\n') }}</textarea><button class="primary">儲存</button></form>
+<p class="small muted">只存標題/連結/日期；內容視為不可信資料。</p></div>
+
+<div class="card"><h2>AI provider</h2><p class="small">目前：<b>{{ providers.llm }}</b>；每月上限 ${{ providers.monthly_usd_cap }}；單次上限 ${{ providers.per_call_usd }}（claude_cli）。在「設定」頁變更。</p>
+<ul class="small"><li><b>claude_cli</b>：使用本機 Claude Code 登入；<b>只送公開資料</b>（個資/機密被 EgressGate 擋下）。</li>
+<li><b>ollama</b>：本機模型，資料不出電腦，可用於求職信潤飾。</li><li><b>anthropic</b>：需 API key（按量計費）。</li></ul></div>
+</div>
+{% endblock %}

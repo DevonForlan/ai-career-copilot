@@ -91,3 +91,24 @@
 
 ### D-025 Mock provider
 - **理由**：使用者尚未提供金鑰（O-03），但需要可操作的 Content Studio。Mock 以來源原句產生 brief（因此引用驗證可通過）、以模板產生草稿，開頭固定 `[MOCK DRAFT — …]`，UI 顯示 MOCK 標章；審查會照常標出原創性不足（逐字引用）——這是正確行為，提醒使用者改寫。
+
+### D-026 Claude Code CLI provider（只送公開資料）
+- **背景**：使用者要求在不擅自付費下測試真實 LLM（O-03）。研究：`research/CLAUDE_CODE_HEADLESS_RESEARCH.md`。
+- **決定**：新增 `claude_cli` provider：`claude -p --output-format json --tools "" --strict-mcp-config --no-session-persistence --max-budget-usd`，在空的暫存資料夾執行（不載入專案 CLAUDE.md），子程序移除 `ANTHROPIC_API_KEY`（否則會改走按量計費）。`max_data_level="public"`：此登入可能是公司帳號，依公司政策個資/機密不得送出 → EgressGate 強制。每月上限 `monthly_usd_cap`（預設 US$5，依 `llm_audit.cost_usd` 加總）、單次上限 `per_call_usd`。
+- **實證**：2026-12-07 公開合成句 1 次成功（7.3 s、US$0.000126）；`personal` 等級請求被擋。
+- **未定**：預設 provider 仍為 mock，由使用者切換。
+
+### D-027 匹配 rubric-v3：限定國家的遠端
+- **證據**：live 9,114 筆中，"Remote - Canada"、"Remote, Germany" 類職缺因被視為「可在台灣遠端」而拿滿分地點 + 簽證分，排名前列；這類職缺通常要求當地居留/工作許可。
+- **決定**：`remote_scope()`：home（含 home_country）/ global（anywhere、APAC、EMEA…或未指明國家）/ country。只有 home/global 視為不需簽證；country → 地點 0.8、簽證依 JD（未說明 0.4）並列為待確認。新增 `preferences.home_country="Taiwan"`。
+- **結果**：≥60 分職缺 664 → 464；前段改為 Remote Global、新加坡/日本/澳洲實體職缺。
+
+### D-028 既有履歷匯入：本機解析、一律未驗證
+- **決定**：`kb/resume_import.py` 解析 DOCX/PDF/TXT/MD（雙語標題、PDF 私用區符號項目）；聯絡資訊區塊不匯入；所有紀錄 `unverified + private + allowed_*=0`；含 denylist 或**待審候選詞**者存為 confidential；匯入報告只含計數與區段名，不含內文。履歷內容不送任何 LLM（含 Claude Code 本身：CC 只看計數）。
+- **年資**：由履歷工作期間聯集計算（5 年），標 `_tentative`，待本人確認。
+
+### D-029 圖片貼文綁定核准
+- 圖片（技術圖 SVG → 瀏覽器 canvas 轉 PNG，或上傳 PNG）存於 `data/images/`；核准時記錄圖片 sha256；核准後不可更換；live 發布前重新比對，不一致即拒絕。Dry run 列出 initializeUpload / PUT / Posts 三個步驟（不送出）。
+
+### D-030 Gmail / Calendar 替代方案
+- Calendar：本機 `calendar_entry` + `.ics` 匯出（不需 Google 授權、不發邀請）。Gmail：未連線，合成 mock 信箱走同一規則分類；真實整合時只用唯讀 scope（建議 gmail.metadata，必要時 readonly），永不申請 send/compose/modify，分類結果仍只「提議」。

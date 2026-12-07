@@ -1,62 +1,66 @@
 {% extends "base.html" %}{% block content %}
-<h1>Settings</h1>
+<h1>設定</h1>
 <div class="two"><div>
-<form class="card" method="post" action="/settings/preferences" id="prefs"><h2>Job preferences {% if not prefs._confirmed %}<span class="pill mid">defaults — not confirmed yet</span>{% endif %}</h2>
-<label>Target countries (comma separated)</label><textarea name="target_countries" rows="2">{{ prefs.target_countries|join(', ') }}</textarea>
-<label>Accepted remote regions</label><input name="remote_regions" value="{{ prefs.remote_regions|join(', ') }}">
-<label>Target titles</label><textarea name="target_titles" rows="3">{{ prefs.target_titles|join(', ') }}</textarea>
-<label>Exclude titles containing</label><textarea name="exclude_title_keywords" rows="2">{{ prefs.exclude_title_keywords|join(', ') }}</textarea>
-<label>Blocked companies</label><input name="blocked_companies" value="{{ prefs.blocked_companies|join(', ') }}">
-<div style="margin-top:8px"><label class="inline"><input type="checkbox" name="remote_ok" value="true" {{ 'checked' if prefs.remote_ok }}> remote OK</label>
-<label class="inline"><input type="checkbox" name="remote_from_home_country_ok" value="true" {{ 'checked' if prefs.remote_from_home_country_ok }}> remote from home country (no visa)</label>
-<label class="inline"><input type="checkbox" name="needs_sponsorship" value="true" {{ 'checked' if prefs.needs_sponsorship }}> I need visa sponsorship for relocation</label>
-<label class="inline"><input type="checkbox" name="strict_location" value="true" {{ 'checked' if prefs.strict_location }}> hide jobs outside target countries</label></div>
-<div class="row"><div><label>Salary floor (optional)</label><input name="salary_floor" type="number" value="{{ prefs.salary_floor or '' }}"></div><div><label>Currency</label><input name="salary_currency" value="{{ prefs.salary_currency or '' }}"></div><div><label>Dashboard min score</label><input name="min_score_dashboard" type="number" value="{{ prefs.min_score_dashboard }}"></div></div>
-<div class="row"><div><label>Total years of experience</label><input name="total_years" type="number" step="0.5" value="{{ profile.total_years or '' }}"></div><div style="flex:2"><label>Evidence (e.g. kb:12)</label><input name="years_evidence" value="{{ profile.years_evidence or '' }}"></div></div>
-<button class="primary" style="margin-top:8px">Save preferences</button></form>
+<form class="card" method="post" action="/settings/preferences" id="prefs"><h2>求職偏好 {% if not prefs._confirmed %}<span class="pill mid">預設值 — 尚未確認</span>{% endif %}</h2>
+<label>目標國家（以逗號分隔）</label><textarea name="target_countries" rows="2">{{ prefs.target_countries|join(', ') }}</textarea>
+<label>可接受的遠端地區</label><input name="remote_regions" value="{{ prefs.remote_regions|join(', ') }}">
+<label>目標職稱</label><textarea name="target_titles" rows="3">{{ prefs.target_titles|join(', ') }}</textarea>
+<label>排除含有下列字詞的職稱</label><textarea name="exclude_title_keywords" rows="2">{{ prefs.exclude_title_keywords|join(', ') }}</textarea>
+<label>封鎖的公司</label><input name="blocked_companies" value="{{ prefs.blocked_companies|join(', ') }}">
+<div style="margin-top:8px"><label class="inline"><input type="checkbox" name="remote_ok" value="true" {{ 'checked' if prefs.remote_ok }}> 接受遠端</label>
+<label class="inline"><input type="checkbox" name="remote_from_home_country_ok" value="true" {{ 'checked' if prefs.remote_from_home_country_ok }}> 從本國遠端工作（不需簽證）</label>
+<label class="inline"><input type="checkbox" name="needs_sponsorship" value="true" {{ 'checked' if prefs.needs_sponsorship }}> 我需要公司協助辦理移居工作簽證</label>
+<label class="inline"><input type="checkbox" name="strict_location" value="true" {{ 'checked' if prefs.strict_location }}> 隱藏目標國家以外的職缺</label></div>
+<div class="row"><div><label>最低薪資（選填）</label><input name="salary_floor" type="number" value="{{ prefs.salary_floor or '' }}"></div><div><label>幣別</label><input name="salary_currency" value="{{ prefs.salary_currency or '' }}"></div><div><label>儀表板最低分數</label><input name="min_score_dashboard" type="number" value="{{ prefs.min_score_dashboard }}"></div></div>
+<div class="row"><div><label>總工作年資</label><input name="total_years" type="number" step="0.5" value="{{ profile.total_years or '' }}"></div><div style="flex:2"><label>證據（例如 kb:12）</label><input name="years_evidence" value="{{ profile.years_evidence or '' }}"></div></div>
+<button class="primary" style="margin-top:8px">儲存偏好</button></form>
 
-<form class="card" method="post" action="/settings/header" id="header"><h2>Resume header <span class="small muted">(local only)</span></h2>
-<div class="row"><div><label>Name</label><input name="name" value="{{ header.name }}"></div><div><label>Location</label><input name="location" value="{{ header.location }}"></div></div>
+<form class="card" method="post" action="/settings/header" id="header"><h2>履歷抬頭 <span class="small muted">（僅存於本機）</span></h2>
+<div class="row"><div><label>姓名</label><input name="name" value="{{ header.name }}"></div><div><label>所在地</label><input name="location" value="{{ header.location }}"></div></div>
 <div class="row"><div><label>Email</label><input name="email" value="{{ header.email }}"></div><div><label>LinkedIn URL</label><input name="linkedin" value="{{ header.linkedin }}"></div><div><label>GitHub</label><input name="github" value="{{ header.github }}"></div></div>
-<button>Save header</button></form>
+<button>儲存抬頭</button></form>
 
-<form class="card" method="post" action="/settings/denylist" id="denylist"><h2>Confidentiality denylist</h2>
-<p class="small muted">One term per line: customer names, project code names, internal hostnames. Anything matching is blocked from LLM calls and flagged in post reviews. Stored in <code>private/denylist.txt</code> (git-ignored).</p>
-<textarea class="code" name="terms" rows="6">{{ denylist }}</textarea><button>Save denylist</button></form>
+<form class="card" method="post" action="/settings/denylist" id="denylist"><h2>機密詞彙封鎖清單</h2>
+<p class="small muted">每行一個詞彙：客戶名稱、專案代號、內部主機名稱。符合的內容會被阻擋，不會傳送給 LLM，並會在貼文審查中標示。儲存在 <code>private/denylist.txt</code>（已加入 git-ignore）。</p>
+<textarea class="code" name="terms" rows="6">{{ denylist }}</textarea><button>儲存封鎖清單</button></form>
 </div><div>
 <form class="card" method="post" action="/settings/providers" id="providers"><h2>AI provider</h2>
-<div class="row"><div><label>Provider</label><select name="llm">{% for p in ['mock','anthropic','ollama'] %}<option {{ 'selected' if p==providers.llm }}>{{ p }}</option>{% endfor %}</select></div>
-<div><label>Anthropic model</label><input name="llm_model" value="{{ providers.llm_model }}"></div></div>
-<div class="row"><div><label>Ollama URL (local)</label><input name="ollama_url" value="{{ providers.ollama_url }}"></div><div><label>Ollama model</label><input name="ollama_model" value="{{ providers.ollama_model }}" placeholder="e.g. qwen3:8b"></div></div>
-<p class="small muted"><b>mock</b> = no AI, extractive/templated output clearly labelled MOCK. <b>anthropic</b> = cloud; every call passes the confidentiality gate and is audit-logged (hash only). <b>ollama</b> = runs on this PC.</p>
-<button>Save provider</button></form>
+<div class="row"><div><label>Provider</label><select name="llm">{% for p in ['mock','claude_cli','ollama','anthropic'] %}<option value="{{ p }}" {{ 'selected' if p==providers.llm }}>{{ p|zh }}</option>{% endfor %}</select></div>
+<div><label>Anthropic 模型</label><input name="llm_model" value="{{ providers.llm_model }}"></div></div>
+<div class="row"><div><label>Ollama URL（本機）</label><input name="ollama_url" value="{{ providers.ollama_url }}"></div><div><label>Ollama 模型</label><input name="ollama_model" value="{{ providers.ollama_model }}" placeholder="例如 qwen3:8b"></div></div>
+<div class="row"><div><label>Claude Code 模型（claude_cli，空白=預設）</label><input name="claude_cli_model" value="{{ providers.claude_cli_model }}" placeholder="claude-haiku-5-5"></div>
+<div><label>單次上限 USD</label><input name="per_call_usd" type="number" step="0.01" value="{{ providers.per_call_usd }}"></div>
+<div><label>每月上限 USD（雲端）</label><input name="monthly_usd_cap" type="number" step="0.5" value="{{ providers.monthly_usd_cap }}"></div></div>
+<p class="small muted"><b>claude_cli</b> = 本機 Claude Code 登入（headless）；<b>只允許公開資料</b>，個資/機密一律被擋。<a href="/integrations">測試連線</a></p>
+<p class="small muted"><b>mock</b> = 不使用 AI，產生擷取式/範本式輸出，並明確標示為 MOCK。<b>anthropic</b> = 雲端；每次呼叫都會經過機密性關卡，並記錄稽核紀錄（只存 hash）。<b>ollama</b> = 在這台電腦上執行。</p>
+<button>儲存 provider</button></form>
 
-<div class="card" id="keys"><h2>API keys &amp; app credentials</h2>
+<div class="card" id="keys"><h2>API key 與 app 憑證</h2>
 {% if store_err %}<p class="err">{{ store_err }}</p>{% endif %}
-<p class="small muted">Saved to Windows Credential Manager (never in files, the database or git). Only “set / not set” is shown.</p>
+<p class="small muted">儲存在 Windows 認證管理員（Credential Manager）中（絕不寫入檔案、資料庫或 git）。畫面上只顯示「已設定 / 未設定」。</p>
 {% for name, ok in key_status.items() %}<form class="row" method="post" action="/settings/secret"><input type="hidden" name="name" value="{{ name }}">
-<div style="flex:2"><label>{{ name }} {% if ok %}<span class="pill good">set</span>{% else %}<span class="pill">not set</span>{% endif %}</label><input type="password" name="value" autocomplete="off"></div>
-<div style="flex:0"><button>Save</button></div>{% if ok %}<div style="flex:0"><button class="danger" name="action" value="delete">Delete</button></div>{% endif %}</form>{% endfor %}</div>
+<div style="flex:2"><label>{{ name }} {% if ok %}<span class="pill good">已設定</span>{% else %}<span class="pill">未設定</span>{% endif %}</label><input type="password" name="value" autocomplete="off"></div>
+<div style="flex:0"><button>儲存</button></div>{% if ok %}<div style="flex:0"><button class="danger" name="action" value="delete">刪除</button></div>{% endif %}</form>{% endfor %}</div>
 
 <div class="card" id="linkedin"><h2>LinkedIn</h2>
 <p>{{ pub.mode_label }}</p>
-{% if pub.token %}<p class="small">Connected: {{ pub.token.subject }} · scope {{ pub.token.scope }} · expires {{ pub.token.expires_at }} ({{ pub.token_days_left }} days; LinkedIn self-serve tokens last 60 days and cannot be refreshed — reconnect when expired)</p>
-<form method="post" action="/auth/linkedin/disconnect"><button class="danger">Disconnect (delete token)</button></form>
-{% elif pub.client_configured %}<a class="btn primary" href="/auth/linkedin/start">Connect LinkedIn (official sign-in)</a>
-{% else %}<p class="small muted">Optional. Needs your own LinkedIn developer app with “Sign In with LinkedIn using OpenID Connect” + “Share on LinkedIn” products; add redirect URL <code>{{ li.redirect_uri }}</code>, then save the client id/secret above.</p>{% endif %}
+{% if pub.token %}<p class="small">已連線：{{ pub.token.subject }} · scope {{ pub.token.scope }} · 到期 {{ pub.token.expires_at }}（剩 {{ pub.token_days_left }} 天；LinkedIn 自助式 token 有效期 60 天且無法 refresh — 到期後請重新連線）</p>
+<form method="post" action="/auth/linkedin/disconnect"><button class="danger">中斷連線（刪除 token）</button></form>
+{% elif pub.client_configured %}<a class="btn primary" href="/auth/linkedin/start">連線 LinkedIn（官方登入）</a>
+{% else %}<p class="small muted">選用。需要你自己的 LinkedIn developer app，並啟用「Sign In with LinkedIn using OpenID Connect」與「Share on LinkedIn」產品；加入 redirect URL <code>{{ li.redirect_uri }}</code>，然後在上方儲存 client id/secret。</p>{% endif %}
 <form method="post" action="/settings/linkedin"><div class="row">
-<div><label>Plan</label><select name="plan">{% for p in ['unset','free','premium'] %}<option {{ 'selected' if p==li.plan }}>{{ p }}</option>{% endfor %}</select></div>
-<div><label>API publishing</label><select name="publish_mode"><option value="click" {{ 'selected' if li.publish_mode=='click' }}>click-to-publish</option><option value="off" {{ 'selected' if li.publish_mode=='off' }}>off (assisted only)</option></select></div>
-<div><label>API version</label><input name="api_version" value="{{ li.api_version }}"></div></div>
-<label>Redirect URI</label><input name="redirect_uri" value="{{ li.redirect_uri }}"><button style="margin-top:6px">Save</button></form>
-<p class="small muted">There is no automatic or timed API posting: LinkedIn's API Terms prohibit automating posting. To schedule, use LinkedIn's own composer scheduler.</p></div>
+<div><label>方案</label><select name="plan">{% for p in ['unset','free','premium_career','premium_business','premium_all_in_one','sales_navigator_core','recruiter_lite'] %}<option value="{{ p }}" {{ 'selected' if p==li.plan }}>{{ p|zh }}</option>{% endfor %}</select> <a class="small" href="/premium">InMail 管理</a></div>
+<div><label>API 發布</label><select name="publish_mode"><option value="click" {{ 'selected' if li.publish_mode=='click' }}>點擊發布</option><option value="off" {{ 'selected' if li.publish_mode=='off' }}>關閉（僅輔助模式）</option></select></div>
+<div><label>API 版本</label><input name="api_version" value="{{ li.api_version }}"></div></div>
+<label>Redirect URI</label><input name="redirect_uri" value="{{ li.redirect_uri }}"><button style="margin-top:6px">儲存</button></form>
+<p class="small muted">沒有任何自動或定時的 API 發文：LinkedIn 的 API 條款禁止自動化發文。若要排程，請使用 LinkedIn 自己撰寫介面中的排程功能。</p></div>
 
-<form class="card" method="post" action="/settings/budget" id="budget"><h2>Budget</h2><div class="row"><div><select name="option">{% for o in ['unset','free_only','low','standard'] %}<option {{ 'selected' if o==budget.option }}>{{ o }}</option>{% endfor %}</select></div><div style="flex:0"><button>Save</button></div></div>
-<p class="small muted">No paid service is ever purchased by this app. See docs/COST_ANALYSIS.md.</p></form>
+<form class="card" method="post" action="/settings/budget" id="budget"><h2>預算</h2><div class="row"><div><select name="option">{% for o in ['unset','free_only','low','standard'] %}<option value="{{ o }}" {{ 'selected' if o==budget.option }}>{{ o|zh }}</option>{% endfor %}</select></div><div style="flex:0"><button>儲存</button></div></div>
+<p class="small muted">本程式絕不會購買任何付費服務。請參閱 docs/COST_ANALYSIS.md。</p></form>
 
-<div class="card" id="backup"><h2>Database &amp; backups</h2><p class="small">DB: <code>{{ db_path }}</code></p>
-<form method="post" action="/settings/backup"><button>Back up now</button></form>
+<div class="card" id="backup"><h2>資料庫與備份</h2><p class="small">DB：<code>{{ db_path }}</code></p>
+<form method="post" action="/settings/backup"><button>立即備份</button></form>
 {% for b in backups %}<div class="small">{{ b.name }}</div>{% endfor %}
-<p class="small muted">Restore: stop the app, then run <code>scripts\restore.bat data\backups\&lt;file&gt;</code>.</p></div>
+<p class="small muted">還原：先停止程式，然後執行 <code>scripts\restore.bat data\backups\&lt;file&gt;</code>。</p></div>
 </div></div>
 {% endblock %}

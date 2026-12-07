@@ -20,6 +20,26 @@
 | AC-4.7 | Dashboard 在 token 剩 <7 天時顯示提醒；`PS.status().token_days_left` |
 | 5.x | `test_resume_only_uses_allowed_verified_records`、`test_tracker_flow`、`test_job_app_resume_flow` |
 
+## 2026-12-07 第三輪驗收證據（Phase 6 擴充）
+
+| 項目 | 證據 | 狀態 |
+|---|---|---|
+| 繁中 UI（D-011） | 17 個既有範本 + 7 個新範本繁中化；狀態值以 `zh` filter 顯示中文、送出值不變 | DONE |
+| 履歷匯入（O-05） | `tests/test_phase6.py::test_resume_import_*`；真實 6 檔 → 80 筆未驗證紀錄（只看計數） | DONE（待本人審閱） |
+| AC-3.5 hashtags / 建議時間 / 中文對照 | `test_extras_hashtags_and_times`；中文對照在 mock 下標 MOCK | DONE（翻譯品質需真實 LLM） |
+| 圖片貼文 + dry run | `test_image_bound_to_approval`、`test_live_publish_with_image_uploads_then_posts`（MockTransport：POST→PUT→POST） | DONE（未對 LinkedIn 實測） |
+| 自動選題 + 多來源 | `test_topic_refresh_and_use`；live：MongoDB blog + AWS Database blog RSS，18 個題目（8 需求 + 10 RSS） | DONE |
+| Premium / InMail | `test_inmail_ledger_and_grant_cap`；`/premium` | DONE（方案待本人確認） |
+| 評分校準 | `test_calibration_auc`；`/insights#calibration` | 介面 DONE；需 ≥50 筆標註 |
+| 求職信 / 應徵包 | `test_cover_letter_only_uses_allowed_records_and_lists_gaps`（zip 含 resume.docx/md、cover_letter.md、CHECKLIST.md） | DONE（不投遞） |
+| Gmail / Calendar | `.ics` 測試 `test_ics_export`；mock 信箱 | Calendar 替代 DONE；Gmail BLOCKED（本人 OAuth） |
+| 英語面試 / 課程推薦 | `test_interview_questions_and_feedback`；課程 34 個官方連結，32 個 HTTP 200（2 個對腳本回 403） | DONE |
+| 職涯分析 Dashboard | `/insights`（技能需求/缺口、地點、簽證、硬篩原因、分數分布、公司、漏斗） | DONE |
+| 真實 LLM | `claude_cli` 公開合成句 1 次（US$0.000126）；EgressGate 擋 personal | PARTIAL（預設仍 mock） |
+| Live ATS 回歸 | 60 家全部成功，9,114 筆開放職缺；rubric-v3 後 2,149 通過硬篩、464 ≥60 | DONE |
+| Web smoke | 實際啟動：15 個頁面 200；`/jobs` 0.4 s；外部 Host 403；跨站 POST 403 | DONE |
+| 測試 | `pytest` 134 passed（離線） | DONE |
+
 ## 跨階段（永遠適用）
 
 | ID | 條件 |

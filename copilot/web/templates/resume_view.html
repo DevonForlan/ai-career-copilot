@@ -1,10 +1,10 @@
 {% extends "base.html" %}{% block content %}
-<h1>Resume #{{ v.id }} — {{ v.label }}</h1>
-<p><a class="btn primary" href="/resumes/{{ v.id }}/download/docx">Download DOCX</a> <a class="btn" href="/resumes/{{ v.id }}/download/md">Markdown</a>{% if v.pdf_path %} <a class="btn" href="/resumes/{{ v.id }}/download/pdf">PDF</a>{% else %} <span class="small muted">PDF: install pandoc + typst to enable</span>{% endif %}</p>
+<h1>履歷 #{{ v.id }} — {{ v.label }}</h1>
+<p><a class="btn primary" href="/resumes/{{ v.id }}/download/docx">下載 DOCX</a> <a class="btn" href="/resumes/{{ v.id }}/download/md">Markdown</a>{% if v.pdf_path %} <a class="btn" href="/resumes/{{ v.id }}/download/pdf">PDF</a>{% else %} <span class="small muted">PDF：安裝 pandoc + typst 後即可使用</span>{% endif %}</p>
 {% for w in v.truthfulness.warnings %}<div class="flash err">{{ w }}</div>{% endfor %}
-<div class="two"><div class="card"><h2>Preview</h2><pre>{{ v.content_md }}</pre></div>
-<div class="card"><h2>Truthfulness report</h2><p class="small muted">Every bullet maps to a knowledge-base record.</p>
+<div class="two"><div class="card"><h2>預覽</h2><pre>{{ v.content_md }}</pre></div>
+<div class="card"><h2>真實性報告</h2><p class="small muted">每一條項目都對應到一筆知識庫紀錄。</p>
 <table>{% for b in v.truthfulness.bullets %}<tr class="small"><td>{{ b.bullet }}</td><td><a href="/kb/{{ b.record_id.split(':')[1] }}/edit">{{ b.record_id }}</a></td><td>{{ b.verification }}</td></tr>{% endfor %}</table>
-{% if v.truthfulness.keyword_coverage %}<h3>JD keyword coverage</h3>{% for k, ok in v.truthfulness.keyword_coverage.items() %}<span class="pill {{ 'good' if ok else 'bad' }}">{{ k }}</span> {% endfor %}{% endif %}
-{% if v.truthfulness.excluded %}<h3>Excluded</h3>{% for e in v.truthfulness.excluded %}<div class="small">{{ e.record_id }} — {{ e.reason }}</div>{% endfor %}{% endif %}</div></div>
+{% if v.truthfulness.keyword_coverage %}<h3>JD 關鍵字涵蓋率</h3>{% for k, ok in v.truthfulness.keyword_coverage.items() %}<span class="pill {{ 'good' if ok else 'bad' }}">{{ k }}</span> {% endfor %}{% endif %}
+{% if v.truthfulness.excluded %}<h3>已排除</h3>{% for e in v.truthfulness.excluded %}<div class="small">{{ e.record_id }} — {{ e.reason }}</div>{% endfor %}{% endif %}</div></div>
 {% endblock %}

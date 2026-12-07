@@ -74,8 +74,19 @@ def dry_run(conn, post_id: int) -> dict:
     headers = L.rest_headers("<redacted>", cfg["api_version"])
     conn.execute("INSERT INTO workflow_event(entity, from_state, to_state, actor, detail) VALUES (?,?,?,?,?)",
                  (f"post:{post_id}", post["state"], post["state"], "human", "dry run (nothing sent)"))
-    return {"mock": True, "method": "POST", "url": L.POSTS_URL, "headers": headers,
-            "body": L.build_post(author, post["draft"]), "note": "DRY RUN — nothing was sent to LinkedIn."}
+    from copilot.content import extras as X
+    img = X.approved_image(post)
+    steps = []
+    image_urn = None
+    if img:
+        data, meta = img
+        image_urn = "urn:li:image:DRY-RUN"
+        steps = [{"method": "POST", "url": L.IMAGES_INIT_URL, "headers": headers,
+                  "body": {"initializeUploadRequest": {"owner": author}}},
+                 {"method": "PUT", "url": "<uploadUrl returned by step 1>", "bytes": len(data), "sha256": meta["sha256"]}]
+    return {"mock": True, "method": "POST", "url": L.POSTS_URL, "headers": headers, "image_steps": steps,
+            "body": L.build_post(author, post["draft"], image_urn, (img[1].get("alt") if img else "")),
+            "note": "DRY RUN — nothing was sent to LinkedIn."}
 
 
 def publish_live(conn, post_id: int, typed_code: str, transport=None) -> dict:
@@ -88,8 +99,15 @@ def publish_live(conn, post_id: int, typed_code: str, transport=None) -> dict:
         raise PermissionError("confirmation code does not match the approved version")
     tok = secrets.load_token(conn, PROVIDER)
     author = st["token"]["subject"]
-    item = O.enqueue_post(conn, post_id, author)
-    result = O.process(conn, item, transport or L.UrllibTransport(), tok["access_token"], st["config"]["api_version"])
+    from copilot.content import extras as X
+    img = X.approved_image(post)                 # raises if the image changed after approval
+    image_urn = None
+    tr = transport or L.UrllibTransport()
+    if img and not conn.execute("SELECT 1 FROM outbox WHERE idempotency_key=?",
+                                (f"linkedin-post:{post_id}:{post['approved_hash']}",)).fetchone():
+        image_urn = L.upload_image(tr, tok["access_token"], st["config"]["api_version"], author, img[0])
+    item = O.enqueue_post(conn, post_id, author, image_urn, img[1].get("alt", "") if img else "")
+    result = O.process(conn, item, tr, tok["access_token"], st["config"]["api_version"])
     row = conn.execute("SELECT state, external_id, last_error FROM outbox WHERE id=?", (item,)).fetchone()
     return {"outbox_id": item, "result": result, **dict(row)}
 

@@ -1,10 +1,10 @@
 {% extends "base.html" %}{% block content %}
-<h1>Resumes</h1>
-<div class="card"><p>Resumes are assembled only from knowledge-base records marked <b>allowed on resume</b> with verification <i>verified</i> or <i>self_reported</i>. Tailoring selects and orders your bullets for a JD — it never writes new claims.</p>
-<p class="small">Header: {{ header.name }} {% if header.email %}· {{ header.email }}{% endif %} — edit in <a href="/settings#header">Settings</a>.</p>
-<form method="post" action="/resume/build"><button class="primary">Generate general (untailored) resume</button></form>
-<p class="small muted">To tailor for a job, open the job and click “Generate tailored resume”.</p></div>
-<table><tr><th>#</th><th>Label</th><th>Created</th><th>Files</th></tr>
+<h1>履歷</h1>
+<div class="card"><p>履歷只會由標記為 <b>可用於履歷</b>、且驗證狀態為 <i>verified</i> 或 <i>self_reported</i> 的知識庫紀錄組成。客製化只會針對 JD 挑選並排序你的條列項目 — 絕不會寫出新的主張。</p>
+<p class="small">履歷抬頭：{{ header.name }} {% if header.email %}· {{ header.email }}{% endif %} — 到<a href="/settings#header">設定</a>編輯。</p>
+<form method="post" action="/resume/build"><button class="primary">產生通用（未客製化）履歷</button></form>
+<p class="small muted">若要針對某個職缺客製化，請開啟該職缺並點「產生客製化履歷」。</p></div>
+<table><tr><th>#</th><th>標籤</th><th>建立時間</th><th>檔案</th></tr>
 {% for v in versions %}<tr><td>{{ v.id }}</td><td><a href="/resumes/{{ v.id }}">{{ v.label }}</a></td><td class="small">{{ v.created_at }}</td><td class="small"><a href="/resumes/{{ v.id }}/download/docx">DOCX</a> · <a href="/resumes/{{ v.id }}/download/md">MD</a>{% if v.pdf_path %} · <a href="/resumes/{{ v.id }}/download/pdf">PDF</a>{% endif %}</td></tr>
-{% else %}<tr><td colspan="4" class="muted">None yet.</td></tr>{% endfor %}</table>
+{% else %}<tr><td colspan="4" class="muted">尚無履歷。</td></tr>{% endfor %}</table>
 {% endblock %}

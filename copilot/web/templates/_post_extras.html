@@ -1,0 +1,26 @@
+<div class="card" id="extras"><h2>發文附加資訊</h2>
+<form method="post" action="/content/{{ post.id }}/extras" style="display:inline"><button>產生 hashtags / 建議時間</button></form>
+<form method="post" action="/content/{{ post.id }}/translate" style="display:inline"><button>產生中文對照（僅供閱讀，不發布）</button></form>
+<form method="post" action="/content/{{ post.id }}/hashtags" class="row"><input name="tags" value="{{ (ex.hashtags or [])|join(' ') }}" placeholder="#MongoDB #AI"><button>儲存 hashtags</button></form>
+{% if ex.suggested_time %}<p class="small"><b>建議發布時間</b>（{{ ex.suggested_time.basis }}）：{{ ex.suggested_time.slots|join('；') }}</p>{% endif %}
+{% if ex.zh %}<details><summary>中文對照 {% if ex.zh.mock %}<span class="badge-mock">MOCK</span>{% endif %}<span class="small muted">（{{ ex.zh.provider }}）</span></summary><p style="white-space:pre-wrap">{{ ex.zh.text }}</p></details>{% endif %}
+</div>
+<div class="card" id="image"><h2>圖片貼文</h2>
+{% if ex.image %}<p><img src="/content/{{ post.id }}/image.png?s={{ ex.image.sha256[:8] }}" style="max-width:100%;border:1px solid #ddd"></p>
+<p class="small">{{ ex.image.bytes }} bytes · alt：{{ ex.image.alt or '（未填）' }} · {% if ex.image_approved_sha == ex.image.sha256 %}<span class="pill">已隨核准綁定</span>{% else %}<span class="pill bad">尚未核准</span>{% endif %}</p>
+{% if editable %}<form method="post" action="/content/{{ post.id }}/image/remove"><button>移除圖片</button></form>{% endif %}{% endif %}
+{% if editable %}{% if post.visual_spec %}<form method="post" action="/content/{{ post.id }}/image" id="pngform">
+<input type="hidden" name="data_url"><input name="alt" placeholder="替代文字（alt，建議填寫）" value="{{ ex.image.alt if ex.image else '' }}">
+<button type="button" class="primary" onclick="svgToPng({{ post.id }})">將技術圖轉成 PNG 並附加</button></form>
+<script>
+async function svgToPng(id){
+  const svg = await (await fetch('/content/'+id+'/visual.svg')).text();
+  const img = new Image(); const url = URL.createObjectURL(new Blob([svg], {type:'image/svg+xml'}));
+  img.onload = () => { const s = 2, c = document.createElement('canvas');
+    c.width = (img.naturalWidth||1200)*s; c.height = (img.naturalHeight||628)*s;
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(img,0,0,c.width,c.height);
+    URL.revokeObjectURL(url); const f = document.getElementById('pngform'); f.data_url.value = c.toDataURL('image/png'); f.submit(); };
+  img.src = url; }
+</script>{% else %}<p class="small muted">先在上方建立技術圖，即可轉成 PNG。</p>{% endif %}
+{% else %}<p class="small muted">已核准的貼文不能更換圖片；如需更換請先「要求修改」。</p>{% endif %}
+<p class="small muted">核准時圖片的 sha256 會與文字一起綁定；發布前若圖片被更動會被拒絕。Dry run 會列出圖片上傳步驟。</p></div>

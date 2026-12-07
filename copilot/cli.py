@@ -30,7 +30,9 @@ def main(argv=None) -> int:
     g = sub.add_parser("db"); g.add_argument("action", choices=["init", "backup", "restore"]); g.add_argument("file", nargs="?")
     g = sub.add_parser("jobs"); g.add_argument("action", choices=["import-watchlist", "fetch", "score"])
     g.add_argument("path", nargs="?", default=str(db.ROOT / "examples" / "companies.example.yaml")); g.add_argument("--all", action="store_true")
-    g = sub.add_parser("kb"); g.add_argument("action", choices=["import-linkedin"]); g.add_argument("--path"); g.add_argument("--scan-downloads", action="store_true")
+    g = sub.add_parser("kb"); g.add_argument("action", choices=["import-linkedin", "import-resumes", "denylist-candidates"])
+    g.add_argument("--path"); g.add_argument("--scan-downloads", action="store_true")
+    g.add_argument("--dir", action="append", default=[], help="folder to read (resumes) or whose sub-folder NAMES become denylist candidates")
     g = sub.add_parser("publish"); g.add_argument("action", choices=["reminders"])
     g = sub.add_parser("auth"); g.add_argument("action", choices=["check"])
     g = sub.add_parser("serve"); g.add_argument("--port", type=int, default=8000)
@@ -74,6 +76,26 @@ def main(argv=None) -> int:
             print("scored:", JS.parse_and_score(c)); return 1 if bad and bad == len(JS.companies(c, "target")) else 0
         if a.action == "score":
             print("scored:", JS.parse_and_score(c)); return 0
+
+    if a.group == "kb" and a.action == "denylist-candidates":
+        from copilot.kb import denylist_candidates as DC
+        terms = DC.gather([Path(d) for d in a.dir])
+        print(f"found {len(terms)} candidate terms, {DC.add_candidates(terms)} new; review them in Settings (pending until accepted)")
+        return 0
+
+    if a.group == "kb" and a.action == "import-resumes":
+        from copilot.kb import resume_import as RI
+        c = _conn(a)
+        files = [f for d in a.dir for f in RI.find_resumes(Path(d))] + ([Path(a.path)] if a.path else [])
+        if not files:
+            print("no .docx/.pdf/.txt/.md resumes found; give --dir <folder> or --path <file>"); return 1
+        for f in files:
+            rep = RI.import_resume(c, RI.stage(f))
+            secs = ", ".join(f"{k}:{v['entries'] or v['lines']}" for k, v in rep.sections.items() if k != "_preamble")
+            print(f"  {f.name}: created={rep.created} duplicates={rep.duplicates} confidential={rep.confidential} "
+                  f"skills+={len(rep.skills_suggested)} [{secs}] {' '.join(rep.warnings)}")
+        print("All records are 'unverified' + private: review them in Knowledge base before use.")
+        return 0
 
     if a.group == "kb":
         from copilot.kb import linkedin_export as LX

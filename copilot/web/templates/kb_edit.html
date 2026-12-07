@@ -1,31 +1,31 @@
 {% extends "base.html" %}{% block content %}
-<h1>{{ 'Edit' if item_id else 'New' }} record</h1>
+<h1>{{ '編輯' if item_id else '新增' }}紀錄</h1>
 <form class="card" method="post" action="/kb/save">
 {% if item_id %}<input type="hidden" name="item_id" value="{{ item_id }}">{% endif %}
 <div class="row">
- <div><label>Kind</label><select name="kind">{% for k in kinds %}<option {{ 'selected' if k==item.kind }}>{{ k }}</option>{% endfor %}</select></div>
- <div style="flex:3"><label>Title</label><input name="title" value="{{ item.title }}" required></div>
- <div><label>Parent (for achievements)</label><select name="parent_id"><option value="">—</option>{% for p in parents %}<option value="{{ p.id }}" {{ 'selected' if p.id==item.parent_id }}>{{ p.title[:50] }}</option>{% endfor %}</select></div>
+ <div><label>類別</label><select name="kind">{% for k in kinds %}<option value="{{ k }}" {{ 'selected' if k==item.kind }}>{{ k|zh }}</option>{% endfor %}</select></div>
+ <div style="flex:3"><label>標題</label><input name="title" value="{{ item.title }}" required></div>
+ <div><label>上層紀錄（成就用）</label><select name="parent_id"><option value="">—</option>{% for p in parents %}<option value="{{ p.id }}" {{ 'selected' if p.id==item.parent_id }}>{{ p.title[:50] }}</option>{% endfor %}</select></div>
 </div>
-<label>Body (JSON — e.g. {"company":"…","title":"…","start":"2021-03","end":null,"text":"…"})</label>
+<label>內容（JSON — 例如 {"company":"…","title":"…","start":"2021-03","end":null,"text":"…"}）</label>
 <textarea class="code" name="body" rows="10">{{ body_json }}</textarea>
 <div class="row">
- <div><label>Evidence source</label><input name="evidence_source" value="{{ item.evidence_source or '' }}" placeholder="linkedin_export, certificate URL, payslip (kept local)…"></div>
- <div><label>Verification</label><select name="verification">{% for v in verifs %}<option {{ 'selected' if v==item.verification }}>{{ v }}</option>{% endfor %}</select></div>
- <div><label>Confidentiality</label><select name="confidentiality">{% for l in levels %}<option {{ 'selected' if l==item.confidentiality }}>{{ l }}</option>{% endfor %}</select></div>
+ <div><label>證據來源</label><input name="evidence_source" value="{{ item.evidence_source or '' }}" placeholder="linkedin_export、證書 URL、薪資單（僅存於本機）…"></div>
+ <div><label>驗證狀態</label><select name="verification">{% for v in verifs %}<option value="{{ v }}" {{ 'selected' if v==item.verification }}>{{ v|zh }}</option>{% endfor %}</select></div>
+ <div><label>機密等級</label><select name="confidentiality">{% for l in levels %}<option value="{{ l }}" {{ 'selected' if l==item.confidentiality }}>{{ l|zh }}</option>{% endfor %}</select></div>
 </div>
 <div style="margin-top:10px">
- <label class="inline"><input type="checkbox" name="allowed_for_resume" value="true" {{ 'checked' if item.allowed_for_resume }}> allowed on resume</label>
- <label class="inline"><input type="checkbox" name="allowed_for_public" value="true" {{ 'checked' if item.allowed_for_public }}> allowed in public posts</label>
- <label class="inline"><input type="checkbox" name="allowed_for_llm" value="true" {{ 'checked' if item.allowed_for_llm }}> may be sent to a cloud LLM</label>
+ <label class="inline"><input type="checkbox" name="allowed_for_resume" value="true" {{ 'checked' if item.allowed_for_resume }}> 可用於履歷</label>
+ <label class="inline"><input type="checkbox" name="allowed_for_public" value="true" {{ 'checked' if item.allowed_for_public }}> 可用於公開貼文</label>
+ <label class="inline"><input type="checkbox" name="allowed_for_llm" value="true" {{ 'checked' if item.allowed_for_llm }}> 可傳送給雲端 LLM</label>
 </div>
-<p class="small muted">Confidential/secret records can never be used on resumes, in posts or sent to an LLM (enforced by the database).</p>
-<button class="primary">Save</button> <a class="btn" href="/kb">Back</a>
+<p class="small muted">機密（confidential）/ 極機密（secret）紀錄永遠不能用於履歷、貼文，也絕不會傳送給 LLM（由資料庫強制執行）。</p>
+<button class="primary">儲存</button> <a class="btn" href="/kb">返回</a>
 </form>
 {% if item_id %}
-{% if item.kind in ('experience','project') %}<div class="card"><h3>Achievements</h3>
-{% for ch in children %}<div><a href="/kb/{{ ch.id }}/edit">{{ ch.title }}</a> <span class="pill">{{ ch.verification }}</span> {{ '· resume' if ch.allowed_for_resume }}</div>{% else %}<p class="muted">None.</p>{% endfor %}
-<a class="btn" href="/kb/new?kind=achievement&parent_id={{ item_id }}">Add achievement</a></div>{% endif %}
-<form method="post" action="/kb/{{ item_id }}/delete" onsubmit="return confirm('Delete this record?')"><button class="danger">Delete record</button></form>
+{% if item.kind in ('experience','project') %}<div class="card"><h3>成就</h3>
+{% for ch in children %}<div><a href="/kb/{{ ch.id }}/edit">{{ ch.title }}</a> <span class="pill">{{ ch.verification|zh }}</span> {{ '· 履歷' if ch.allowed_for_resume }}</div>{% else %}<p class="muted">無。</p>{% endfor %}
+<a class="btn" href="/kb/new?kind=achievement&parent_id={{ item_id }}">新增成就</a></div>{% endif %}
+<form method="post" action="/kb/{{ item_id }}/delete" onsubmit="return confirm('確定要刪除這筆紀錄？')"><button class="danger">刪除紀錄</button></form>
 {% endif %}
 {% endblock %}

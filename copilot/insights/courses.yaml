@@ -1,0 +1,74 @@
+# Curated, mostly free official learning resources per taxonomy skill (copilot/jobs/parse.py SKILLS keys).
+# Official vendor/project sites only. Link check 2026-12-07: 32/34 HTTP 200; dev.mysql.com and quickstarts.snowflake.com
+# answer 403 to scripted requests (bot protection) but open normally in a browser.
+skills:
+  MongoDB:
+    - {title: "MongoDB University — learning paths (free)", url: "https://learn.mongodb.com/"}
+  MongoDB Atlas:
+    - {title: "MongoDB University — Atlas courses (free)", url: "https://learn.mongodb.com/"}
+  Sharding:
+    - {title: "MongoDB Manual — Sharding", url: "https://www.mongodb.com/docs/manual/sharding/"}
+  Replica Sets / HA:
+    - {title: "MongoDB Manual — Replication", url: "https://www.mongodb.com/docs/manual/replication/"}
+  PostgreSQL:
+    - {title: "PostgreSQL Tutorial (official docs)", url: "https://www.postgresql.org/docs/current/tutorial.html"}
+  MySQL:
+    - {title: "MySQL Tutorial (official docs)", url: "https://dev.mysql.com/doc/refman/8.4/en/tutorial.html"}
+  Redis:
+    - {title: "Redis University / Redis learn", url: "https://redis.io/learn/"}
+  Elasticsearch:
+    - {title: "Elastic — Getting started", url: "https://www.elastic.co/guide/en/elasticsearch/reference/current/getting-started.html"}
+  Kafka:
+    - {title: "Apache Kafka — Quickstart", url: "https://kafka.apache.org/quickstart"}
+    - {title: "Confluent Developer courses (free)", url: "https://developer.confluent.io/courses/"}
+  CDC:
+    - {title: "Debezium tutorial", url: "https://debezium.io/documentation/reference/stable/tutorial.html"}
+  Spark:
+    - {title: "Apache Spark — Quick Start", url: "https://spark.apache.org/docs/latest/quick-start.html"}
+  Flink:
+    - {title: "Apache Flink — Learn Flink", url: "https://nightlies.apache.org/flink/flink-docs-stable/docs/learn-flink/overview/"}
+  Airflow:
+    - {title: "Apache Airflow — Tutorials", url: "https://airflow.apache.org/docs/apache-airflow/stable/tutorial/index.html"}
+  dbt:
+    - {title: "dbt Learn (free courses)", url: "https://learn.getdbt.com/"}
+  Snowflake:
+    - {title: "Snowflake Quickstarts", url: "https://quickstarts.snowflake.com/"}
+  Databricks:
+    - {title: "Databricks Academy (free self-paced)", url: "https://www.databricks.com/learn/training/home"}
+  Python:
+    - {title: "The Python Tutorial (official)", url: "https://docs.python.org/3/tutorial/"}
+  Go:
+    - {title: "A Tour of Go", url: "https://go.dev/tour/"}
+  Java:
+    - {title: "Dev.java — Learn Java", url: "https://dev.java/learn/"}
+  Kubernetes:
+    - {title: "Kubernetes — Tutorials", url: "https://kubernetes.io/docs/tutorials/"}
+  Docker:
+    - {title: "Docker — Get started", url: "https://docs.docker.com/get-started/"}
+  Terraform:
+    - {title: "HashiCorp — Terraform tutorials", url: "https://developer.hashicorp.com/terraform/tutorials"}
+  AWS:
+    - {title: "AWS Skill Builder (free tier)", url: "https://skillbuilder.aws/"}
+  GCP:
+    - {title: "Google Cloud Skills Boost", url: "https://www.cloudskillsboost.google/"}
+  Azure:
+    - {title: "Microsoft Learn — Azure", url: "https://learn.microsoft.com/en-us/training/azure/"}
+  Observability:
+    - {title: "OpenTelemetry — Getting started", url: "https://opentelemetry.io/docs/getting-started/"}
+    - {title: "Prometheus — Getting started", url: "https://prometheus.io/docs/prometheus/latest/getting_started/"}
+  LLM:
+    - {title: "Anthropic Academy / courses", url: "https://www.anthropic.com/learn"}
+  RAG:
+    - {title: "MongoDB — Atlas Vector Search & RAG", url: "https://www.mongodb.com/docs/atlas/atlas-vector-search/rag/"}
+  Vector Search:
+    - {title: "MongoDB — Atlas Vector Search", url: "https://www.mongodb.com/docs/atlas/atlas-vector-search/vector-search-overview/"}
+  Generative AI:
+    - {title: "Anthropic Academy / courses", url: "https://www.anthropic.com/learn"}
+  Linux:
+    - {title: "Linux Foundation — Introduction to Linux (free)", url: "https://training.linuxfoundation.org/training/introduction-to-linux/"}
+  Bash/Shell:
+    - {title: "GNU Bash manual", url: "https://www.gnu.org/software/bash/manual/"}
+  SQL:
+    - {title: "PostgreSQL Tutorial — The SQL Language", url: "https://www.postgresql.org/docs/current/tutorial-sql.html"}
+  Technical Writing:
+    - {title: "Google — Technical Writing courses (free)", url: "https://developers.google.com/tech-writing"}

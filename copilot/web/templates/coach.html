@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block content %}
+<h1>求職教練</h1>
+<p class="small muted">英語面試練習。回饋由本機規則計算（長度、STAR 結構、量化、I/we、贅詞）——答案含個人經歷，不送外部 LLM。</p>
+<form method="get" class="card row"><div><label>依職缺產生題目</label><select name="job_id"><option value="">（通用題目）</option>
+{% for j in jobs %}<option value="{{ j.id }}" {{ 'selected' if job and job.id == j.id }}>{{ j.score }} · {{ j.company }} — {{ j.title }}</option>{% endfor %}</select></div>
+<div style="flex:0;align-self:end"><button class="primary">產生題目</button></div></form>
+{% for q in qs %}<details class="card"><summary><span class="pill">{{ q.category|zh }}</span> {{ q.question }}</summary>
+{% if q.jd_evidence %}<p class="small muted">JD：{{ q.jd_evidence }}</p>{% endif %}
+<form method="post" action="/coach/answer"><input type="hidden" name="question" value="{{ q.question }}"><input type="hidden" name="category" value="{{ q.category }}">
+<input type="hidden" name="job_id" value="{{ job.id if job else '' }}">
+<textarea name="answer" rows="7" placeholder="用英文作答；只寫真實經歷與你能證明的數字。" required></textarea><button class="primary">評分</button></form></details>{% endfor %}
+<div class="card" id="history"><h2>練習紀錄</h2>
+{% for h in history %}<details><summary><b>{{ h.feedback.score }}</b> 分 · {{ h.question[:90] }} <span class="small muted">{{ h.created_at }}{% if h.company %} · {{ h.company }}{% endif %}</span></summary>
+<p class="small" style="white-space:pre-wrap">{{ h.answer }}</p>
+<ul>{% for t in h.feedback.tips %}<li>{{ t }}</li>{% endfor %}</ul>
+<p class="small muted">{{ h.feedback.words }} 字 · I {{ h.feedback.i }} / we {{ h.feedback.we }} · STAR {% for k,v in h.feedback.star.items() %}{{ k[0]|upper }}{{ '✓' if v else '✗' }} {% endfor %}</p></details>
+{% else %}<p class="muted">尚無練習紀錄。</p>{% endfor %}</div>
+<div class="card"><h2>課程推薦</h2>{% for g in courses %}<p><b>{{ g.skill }}</b>：{% for c in g.courses %}<a href="{{ c.url }}" target="_blank" rel="noopener">{{ c.title }}</a>{{ '、' if not loop.last }}{% endfor %}</p>{% else %}<p class="muted">尚無缺口資料。</p>{% endfor %}</div>
+{% endblock %}

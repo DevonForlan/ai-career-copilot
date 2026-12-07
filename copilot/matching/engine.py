@@ -11,11 +11,13 @@ from dataclasses import asdict, dataclass, field
 
 from copilot.jobs.parse import Fact
 
-RUBRIC_VERSION = "rubric-v2"
+RUBRIC_VERSION = "rubric-v3"
 
 # v2 (2026-12-06): live probe on 936 real postings showed location (15%) and role fit (5%) were too weak —
 # Gurugram on-site and "Manager" roles ranked near the top. Shifted weight; added title exclusions and
 # strict-location hard filter. v1 → v2 diff is recorded in DECISION_LOG D-021.
+# v3 (2026-12-07): "Remote, Canada"-style postings are remote *within that country* (residency / work permit
+# needed), not work-from-Taiwan. Only global/regional/home-country remote counts as needing no visa (D-027).
 WEIGHTS = {
     "required_skills": 0.35,
     "preferred_skills": 0.10,
@@ -111,7 +113,9 @@ def _location_dim(job: dict, prefs: dict) -> tuple[Dimension, str | None]:
         region_ok = not prefs.get("remote_regions") or any(r.lower() in loc for r in prefs["remote_regions"]) \
             or in_target or "anywhere" in loc or "worldwide" in loc or "global" in loc
         residual = re.sub(r"\b(remote|fully|anywhere|-|,|/|\(|\))\b", " ", loc).strip(" -,/()")
-        if region_ok:
+        if region_ok and remote_scope(job, prefs) == "country":
+            d.score, d.matched = 0.8, [f"remote within a target country ({job.get('location')}) — residency likely required"]
+        elif region_ok:
             d.score, d.matched = 1.0, [f"remote ({job.get('location')})"]
         elif residual and residual not in ("remote",):
             d.score, d.missing = 0.2, [f"remote restricted to another region ({job.get('location')})"]
@@ -134,14 +138,33 @@ def _location_dim(job: dict, prefs: dict) -> tuple[Dimension, str | None]:
     return d, None
 
 
+GLOBAL_REMOTE = ("anywhere", "worldwide", "global", "apac", "asia", "emea", "international")
+
+
+def remote_scope(job: dict, prefs: dict) -> str | None:
+    """None if not remote; 'home' / 'global' if it can plausibly be done from the home country; else 'country'."""
+    if job.get("workplace") != "remote":
+        return None
+    loc = (job.get("location") or "").lower()
+    home = (prefs.get("home_country") or "Taiwan").lower()
+    if home in loc:
+        return "home"
+    if any(g in loc for g in GLOBAL_REMOTE) or not re.sub(r"[^a-z]|remote", "", loc):
+        return "global"
+    return "country"
+
+
 def _visa_dim(job: dict, facts: list[Fact], prefs: dict) -> tuple[Dimension, str | None]:
     d = Dimension("visa", 0.5, WEIGHTS["visa"])
     visa = next((f for f in facts if f.fact_type == "visa"), None)
     status = visa.value if visa else "UNKNOWN"
     needs = prefs.get("needs_sponsorship", True)
-    remote = job.get("workplace") == "remote"
+    scope = remote_scope(job, prefs)
+    remote = scope in ("home", "global")         # country-restricted remote still needs the right to work there
     if visa and visa.evidence:
         d.evidence.append({"jd": visa.evidence, "status": status})
+    if scope == "country" and needs:
+        d.unknown.append("remote role limited to one country — usually requires residency/work permit there")
     if not needs or (remote and prefs.get("remote_from_home_country_ok", True)):
         d.score, d.note = 1.0, "sponsorship not needed for this arrangement"
         if remote and needs:

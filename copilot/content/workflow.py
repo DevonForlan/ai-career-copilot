@@ -101,5 +101,5 @@ def _now(conn) -> str:
 
 
 def save_json(conn, post_id: int, column: str, obj) -> None:
-    assert column in ("brief", "review")
+    assert column in ("brief", "review", "extras")      # column names are never user input
     conn.execute(f"UPDATE post SET {column}=? WHERE id=?", (json.dumps(obj, ensure_ascii=False), post_id))

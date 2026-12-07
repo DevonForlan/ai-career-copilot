@@ -72,6 +72,20 @@ companies:
   - {name: Palantir, category: data-platform, ats: lever, token: palantir, status: verified, name_check: false, jobs_2026_12_06: 302}
   - {name: Spotify, category: tech, ats: lever, token: spotify, status: verified, name_check: false, jobs_2026_12_06: 110}
 
+  # --- Added 2026-12-07 (live probe: HTTP 200 + jobs > 0; Greenhouse board name checked; Ashby first title checked) ---
+  - {name: Tiger Data (Timescale), category: database, ats: ashby, token: tigerdata, status: verified, name_check: true, jobs_2026_12_07: 3}
+  - {name: PingCAP, category: database, ats: greenhouse, token: pingcap, status: verified, name_check: true, jobs_2026_12_07: 6, note: "board name 'TiDB'"}
+  - {name: Neo4j, category: database, ats: greenhouse, token: neo4j, status: verified, name_check: true, jobs_2026_12_07: 64}
+  - {name: MotherDuck, category: database, ats: ashby, token: motherduck, status: verified, name_check: true, jobs_2026_12_07: 5}
+  - {name: Materialize, category: streaming, ats: ashby, token: materialize, status: verified, name_check: true, jobs_2026_12_07: 5}
+  - {name: Tinybird, category: data, ats: lever, token: tinybird, status: verified, name_check: false, jobs_2026_12_07: 1}
+  - {name: LangChain, category: ai, ats: ashby, token: langchain, status: verified, name_check: true, jobs_2026_12_07: 103}
+  - {name: Perplexity, category: ai, ats: ashby, token: perplexity, status: verified, name_check: true, jobs_2026_12_07: 143}
+  - {name: Scale AI, category: ai, ats: greenhouse, token: scaleai, status: verified, name_check: true, jobs_2026_12_07: 160}
+  - {name: Glean, category: ai, ats: greenhouse, token: gleanwork, status: verified, name_check: true, jobs_2026_12_07: 116}
+  - {name: PagerDuty, category: devops, ats: greenhouse, token: pagerduty, status: verified, name_check: true, jobs_2026_12_07: 51}
+  - {name: New Relic, category: observability, ats: greenhouse, token: newrelic, status: verified, name_check: true, jobs_2026_12_07: 40}
+
   # --- Unverified: find the correct ATS/token by hand (check the company careers page "Apply" link host) ---
   - {name: Confluent, category: streaming, ats: unknown, token: null, status: unverified, note: "Ashby board 'confluent' exists but returned 0 jobs; GH/Lever 404"}
   - {name: Mercari, category: tech-japan, ats: unknown, token: null, status: unverified, note: "Greenhouse board 'mercari' exists (name Mercari) but 0 jobs; Lever 404"}

@@ -1,29 +1,33 @@
 {% extends "base.html" %}{% block content %}
 {% set j = d.job %}
 <h1>{{ j.title }}</h1>
-<p><b>{{ j.company }}</b> · {{ j.location }} · {{ j.workplace }} · <span class="pill">{{ j.triage }}</span> {% if j.url %}· <a href="{{ j.url }}" target="_blank" rel="noopener">original posting ↗</a>{% endif %}{% if j.closed_at %} · <span class="err">closed {{ j.closed_at }}</span>{% endif %}</p>
+<p><b>{{ j.company }}</b> · {{ j.location }} · {{ j.workplace }} · <span class="pill">{{ j.triage|zh }}</span> {% if j.url %}· <a href="{{ j.url }}" target="_blank" rel="noopener">職缺原文 ↗</a>{% endif %}{% if j.closed_at %} · <span class="err">已於 {{ j.closed_at }} 關閉</span>{% endif %}</p>
 <div class="row" style="margin-bottom:12px">
- <form method="post" action="/jobs/{{ j.id }}/triage" style="flex:0"><button name="triage" value="shortlisted">★ Shortlist</button></form>
- <form method="post" action="/jobs/{{ j.id }}/triage" style="flex:0"><button name="triage" value="ignored">✕ Ignore</button></form>
- {% if app_id %}<a class="btn" style="flex:0" href="/apps/{{ app_id }}">Open application #{{ app_id }}</a>{% else %}<form method="post" action="/apps/from-job/{{ j.id }}" style="flex:0"><button>Track as application</button></form>{% endif %}
- <form method="post" action="/resume/build" style="flex:0"><input type="hidden" name="job_id" value="{{ j.id }}">{% if app_id %}<input type="hidden" name="application_id" value="{{ app_id }}">{% endif %}<button class="primary">Generate tailored resume</button></form>
+ <form method="post" action="/jobs/{{ j.id }}/triage" style="flex:0"><button name="triage" value="shortlisted">★ 加入候選</button></form>
+ <form method="post" action="/jobs/{{ j.id }}/triage" style="flex:0"><button name="triage" value="ignored">✕ 忽略</button></form>
+ {% if app_id %}<a class="btn" style="flex:0" href="/apps/{{ app_id }}">開啟應徵紀錄 #{{ app_id }}</a>{% else %}<form method="post" action="/apps/from-job/{{ j.id }}" style="flex:0"><button>追蹤為應徵紀錄</button></form>{% endif %}
+ <form method="post" action="/resume/build" style="flex:0"><input type="hidden" name="job_id" value="{{ j.id }}">{% if app_id %}<input type="hidden" name="application_id" value="{{ app_id }}">{% endif %}<button class="primary">產生客製化履歷</button></form>
+ <a class="btn" style="flex:0" href="/apply/{{ j.id }}">求職信 / 應徵包</a>
+ <a class="btn" style="flex:0" href="/coach?job_id={{ j.id }}">面試練習</a>
+ <form method="post" action="/jobs/{{ j.id }}/label" style="flex:0" title="校準評分用（洞察頁）"><input type="hidden" name="next" value="/jobs/{{ j.id }}">
+  <button name="label" value="good">👍 適合</button><button name="label" value="maybe">也許</button><button name="label" value="bad">👎 不適合</button></form>
 </div>
-<p class="small muted">Tracking or generating a resume never submits anything. You apply yourself on the company site.</p>
+<p class="small muted">追蹤或產生履歷都不會送出任何東西。請你自己到公司網站應徵。</p>
 <div class="two">
-<div class="card"><h2>Match {% if d.score is not none %}{{ d.score }}/100{% endif %}</h2>
-{% if d.hard_fail %}<p class="err">Filtered out: {{ d.hard_fail }}</p>{% endif %}
+<div class="card"><h2>配對 {% if d.score is not none %}{{ d.score }}/100{% endif %}</h2>
+{% if d.hard_fail %}<p class="err">已篩除：{{ d.hard_fail }}</p>{% endif %}
 {% if d.match %}<p><b>{{ d.match.recommendation }}</b> <span class="small muted">({{ d.match.rubric_version }})</span></p>
-<table><tr><th>Dimension</th><th>Score × weight</th><th>Details</th></tr>
+<table><tr><th>面向</th><th>分數 × 權重</th><th>細節</th></tr>
 {% for dm in d.match.dimensions %}<tr><td>{{ dm.name }}</td><td>{{ dm.score }} × {{ dm.weight }}</td><td class="small">
 {% if dm.matched %}<div class="ok">✓ {{ dm.matched|join(', ') }}</div>{% endif %}{% if dm.missing %}<div class="err">✕ {{ dm.missing|join(', ') }}</div>{% endif %}
 {% if dm.unknown %}<div class="warn">? {{ dm.unknown|join(', ') }}</div>{% endif %}{% if dm.note %}<div class="muted">{{ dm.note }}</div>{% endif %}
 {% for ev in dm.evidence %}{% if ev.jd %}<div class="muted">“{{ ev.jd }}”</div>{% endif %}{% endfor %}</td></tr>{% endfor %}</table>
-{% if d.match.resume_suggestions %}<h3>Resume suggestions</h3><ul>{% for s in d.match.resume_suggestions %}<li>{{ s }}</li>{% endfor %}</ul>{% endif %}
-{% else %}<p class="muted">Not scored yet.</p>{% endif %}
-<h3>Extracted facts (rules, with evidence)</h3>
+{% if d.match.resume_suggestions %}<h3>履歷建議</h3><ul>{% for s in d.match.resume_suggestions %}<li>{{ s }}</li>{% endfor %}</ul>{% endif %}
+{% else %}<p class="muted">尚未評分。</p>{% endif %}
+<h3>擷取出的事實（規則判斷，附證據）</h3>
 <table>{% for f in d.facts %}<tr><td class="small">{{ f.fact_type }}</td><td>{{ f.value }}</td><td class="small muted">{{ f.evidence or '' }}</td></tr>{% endfor %}</table>
-{% if resumes %}<h3>Resumes for this job</h3>{% for r in resumes %}<div><a href="/resumes/{{ r.id }}">#{{ r.id }} {{ r.label }}</a> <span class="small muted">{{ r.created_at }}</span></div>{% endfor %}{% endif %}
+{% if resumes %}<h3>此職缺的履歷</h3>{% for r in resumes %}<div><a href="/resumes/{{ r.id }}">#{{ r.id }} {{ r.label }}</a> <span class="small muted">{{ r.created_at }}</span></div>{% endfor %}{% endif %}
 </div>
-<div class="card"><h2>Description</h2><div class="small" style="white-space:pre-wrap;max-height:900px;overflow:auto">{{ j.description }}</div></div>
+<div class="card"><h2>職缺說明</h2><div class="small" style="white-space:pre-wrap;max-height:900px;overflow:auto">{{ j.description }}</div></div>
 </div>
 {% endblock %}

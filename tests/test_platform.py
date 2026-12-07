@@ -15,7 +15,7 @@ def test_migrations_idempotent_and_recorded(tmp_path):
     p = tmp_path / "a.db"
     c = db.connect(p)
     names = [r[0] for r in c.execute("SELECT name FROM schema_migrations ORDER BY name")]
-    assert names == ["001_base.sql", "002_phase1.sql"]
+    assert names == ["001_base.sql", "002_phase1.sql", "003_phase6.sql", "004_job_indexes.sql"]
     assert db.migrate(c) == []                       # second run applies nothing
     cols = {r[1] for r in c.execute("PRAGMA table_info(kb_item)")}
     assert "external_key" in cols

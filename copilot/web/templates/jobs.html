@@ -1,33 +1,33 @@
 {% extends "base.html" %}{% block content %}
-<h1>Jobs</h1>
+<h1>職缺</h1>
 <div class="card">
 <div class="row">
- <form method="post" action="/jobs/fetch" style="flex:0"><button class="primary" {{ 'disabled' if state.running }}>Fetch watchlist now</button></form>
- <form method="post" action="/jobs/score" style="flex:0"><button>Re-score all</button></form>
- <div class="small muted">{{ companies|length }} companies in watchlist · public ATS APIs (Greenhouse / Lever / Ashby), one polite request per company · no LinkedIn scraping</div>
+ <form method="post" action="/jobs/fetch" style="flex:0"><button class="primary" {{ 'disabled' if state.running }}>立即抓取追蹤清單</button></form>
+ <form method="post" action="/jobs/score" style="flex:0"><button>全部重新評分</button></form>
+ <div class="small muted">追蹤清單中有 {{ companies|length }} 間公司 · 使用公開 ATS API（Greenhouse / Lever / Ashby），每間公司只發一次有禮貌的請求 · 不爬取 LinkedIn</div>
 </div>
 <div hx-get="/jobs/fetch/status" hx-trigger="{{ 'every 3s' if state.running else 'load' }}" hx-swap="innerHTML">{% include "_fetch_status.html" %}</div>
-<details {{ 'open' if not companies }}><summary>Watchlist &amp; manual job</summary>
-<form class="row" method="post" action="/jobs/watchlist"><div style="flex:3"><label>Company YAML (path relative to the project)</label><input name="path" value="examples/companies.example.yaml"></div>
-<div><label class="inline"><input type="checkbox" name="include_unverified" value="true"> include unverified</label></div><div style="flex:0"><button>Import watchlist</button></div></form>
-<form method="post" action="/jobs/manual"><h3>Add a job manually (e.g. one you saw on LinkedIn — paste the text)</h3>
-<div class="row"><div><label>Company</label><input name="company" required></div><div><label>Title</label><input name="title" required></div><div><label>Location</label><input name="location" placeholder="Singapore / Remote - APAC"></div><div><label>URL</label><input name="url"></div></div>
-<label>Description</label><textarea name="description" rows="5"></textarea><button>Add &amp; score</button></form>
+<details {{ 'open' if not companies }}><summary>追蹤清單與手動新增職缺</summary>
+<form class="row" method="post" action="/jobs/watchlist"><div style="flex:3"><label>公司 YAML（相對於專案的路徑）</label><input name="path" value="examples/companies.example.yaml"></div>
+<div><label class="inline"><input type="checkbox" name="include_unverified" value="true"> 包含未驗證的公司</label></div><div style="flex:0"><button>匯入追蹤清單</button></div></form>
+<form method="post" action="/jobs/manual"><h3>手動新增職缺（例如你在 LinkedIn 上看到的 — 貼上文字）</h3>
+<div class="row"><div><label>公司</label><input name="company" required></div><div><label>職稱</label><input name="title" required></div><div><label>地點</label><input name="location" placeholder="Singapore / Remote - APAC"></div><div><label>URL</label><input name="url"></div></div>
+<label>職缺說明</label><textarea name="description" rows="5"></textarea><button>新增並評分</button></form>
 </details></div>
 <form class="card row" method="get">
- <div style="flex:2"><label>Search</label><input name="q" value="{{ q }}"></div>
- <div><label>Min score</label><input name="min_score" type="number" value="{{ min_score }}"></div>
- <div><label>Triage</label><select name="triage"><option value="">active (not ignored)</option>{% for t in ['new','shortlisted','applying','ignored'] %}<option {{ 'selected' if t==triage }}>{{ t }}</option>{% endfor %}</select></div>
- <div><label>Visa</label><select name="visa"><option value="">any</option>{% for v in ['CONFIRMED_AVAILABLE','NOT_SPECIFIED','UNKNOWN','CONFIRMED_UNAVAILABLE'] %}<option {{ 'selected' if v==visa }}>{{ v }}</option>{% endfor %}</select></div>
- <div><label class="inline"><input type="checkbox" name="hard" value="1" {{ 'checked' if hard }}> show filtered-out ({{ hard_fail_n }})</label></div>
- <div style="flex:0"><button>Apply</button></div>
+ <div style="flex:2"><label>搜尋</label><input name="q" value="{{ q }}"></div>
+ <div><label>最低分數</label><input name="min_score" type="number" value="{{ min_score }}"></div>
+ <div><label>分類</label><select name="triage"><option value="">進行中（未忽略）</option>{% for t in ['new','shortlisted','applying','ignored'] %}<option value="{{ t }}" {{ 'selected' if t==triage }}>{{ t|zh }}</option>{% endfor %}</select></div>
+ <div><label>簽證</label><select name="visa"><option value="">不限</option>{% for v in ['CONFIRMED_AVAILABLE','NOT_SPECIFIED','UNKNOWN','CONFIRMED_UNAVAILABLE'] %}<option value="{{ v }}" {{ 'selected' if v==visa }}>{{ v|zh }}</option>{% endfor %}</select></div>
+ <div><label class="inline"><input type="checkbox" name="hard" value="1" {{ 'checked' if hard }}> 顯示已篩除的職缺（{{ hard_fail_n }}）</label></div>
+ <div style="flex:0"><button>套用</button></div>
 </form>
-<table><tr><th>Score</th><th>Role</th><th>Location</th><th>Visa</th><th>Triage</th><th></th></tr>
+<table><tr><th>分數</th><th>職位</th><th>地點</th><th>簽證</th><th>分類</th><th></th></tr>
 {% for j in jobs %}<tr>
 <td class="score">{% if j.score is not none %}<span class="pill {{ 'good' if j.score>=75 else 'mid' if j.score>=60 else '' }}">{{ j.score }}</span>{% else %}—{% endif %}</td>
 <td><a href="/jobs/{{ j.id }}">{{ j.title }}</a><div class="small muted">{{ j.company }} · {{ j.source }}</div>{% if j.hard_fail %}<div class="small err">✕ {{ j.hard_fail }}</div>{% endif %}</td>
 <td class="small">{{ j.location }}<div class="muted">{{ j.workplace }}</div></td><td class="small">{{ j.visa or '—' }}</td>
-<td id="t{{ j.id }}"><span class="pill">{{ j.triage }}</span></td>
-<td class="small"><form class="inline" hx-post="/jobs/{{ j.id }}/triage" hx-target="#t{{ j.id }}"><button name="triage" value="shortlisted">★</button> <button name="triage" value="ignored">✕</button></form></td></tr>
-{% else %}<tr><td colspan="6" class="muted">No jobs match. Import the watchlist and fetch, or relax the filters.</td></tr>{% endfor %}</table>
+<td id="t{{ j.id }}"><span class="pill">{{ j.triage|zh }}</span></td>
+<td class="small"><form class="inline" hx-post="/jobs/{{ j.id }}/triage" hx-target="#t{{ j.id }}"><button name="triage" value="shortlisted" title="加入候選">★</button> <button name="triage" value="ignored" title="忽略">✕</button></form></td></tr>
+{% else %}<tr><td colspan="6" class="muted">沒有符合的職缺。請匯入追蹤清單並抓取，或放寬篩選條件。</td></tr>{% endfor %}</table>
 {% endblock %}

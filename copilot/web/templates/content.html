@@ -1,14 +1,15 @@
 {% extends "base.html" %}{% block content %}
-<h1>Content Studio</h1>
+<h1>內容工作室</h1>
+<p><a class="btn" href="/content/ideas">💡 自動選題（職缺需求 + RSS）</a></p>
 <form class="card row" method="post" action="/content/new">
- <div style="flex:3"><label>Topic</label><input name="topic" required placeholder="e.g. What MongoDB change streams guarantee (and what they don't)"></div>
- <div><label>Pillar</label><input name="pillar" placeholder="MongoDB / AI / Career"></div>
- <div><label>Type</label><select name="post_type">{% for t in ['deep_dive','lessons','comparison','troubleshooting','news_take','career'] %}<option>{{ t }}</option>{% endfor %}</select></div>
- <div style="flex:0"><button class="primary">New post</button></div>
+ <div style="flex:3"><label>主題</label><input name="topic" required placeholder="例如：MongoDB change streams 保證什麼（以及不保證什麼）"></div>
+ <div><label>主軸</label><input name="pillar" placeholder="MongoDB / AI / Career"></div>
+ <div><label>類型</label><select name="post_type">{% for t in ['deep_dive','lessons','comparison','troubleshooting','news_take','career'] %}<option>{{ t }}</option>{% endfor %}</select></div>
+ <div style="flex:0"><button class="primary">新增貼文</button></div>
 </form>
-<form method="get" class="row" style="margin-bottom:10px"><div style="flex:0"><select name="state" onchange="this.form.submit()"><option value="">all states</option>{% for s in states %}<option {{ 'selected' if s==state }}>{{ s }}</option>{% endfor %}</select></div></form>
-<table><tr><th>Topic</th><th>State</th><th>Updated</th></tr>
-{% for p in posts %}<tr><td><a href="/content/{{ p.id }}">{{ p.topic }}</a> <span class="small muted">{{ p.pillar }} {{ p.post_type }}</span></td><td><span class="pill">{{ p.state }}</span></td><td class="small">{{ p.updated_at }}</td></tr>
-{% else %}<tr><td colspan="3" class="muted">No posts yet.</td></tr>{% endfor %}</table>
-<p class="small muted">Flow: sources → research brief (every claim must quote a source) → draft → automated review (citations, uncited numbers, first-person claims, confidentiality, originality) → <b>your approval</b> → you post or schedule in LinkedIn's own composer (or click-publish if connected). Nothing posts automatically.</p>
+<form method="get" class="row" style="margin-bottom:10px"><div style="flex:0"><select name="state" onchange="this.form.submit()"><option value="">所有狀態</option>{% for s in states %}<option value="{{ s }}" {{ 'selected' if s==state }}>{{ s|zh }}</option>{% endfor %}</select></div></form>
+<table><tr><th>主題</th><th>狀態</th><th>更新時間</th></tr>
+{% for p in posts %}<tr><td><a href="/content/{{ p.id }}">{{ p.topic }}</a> <span class="small muted">{{ p.pillar }} {{ p.post_type }}</span></td><td><span class="pill">{{ p.state|zh }}</span></td><td class="small">{{ p.updated_at }}</td></tr>
+{% else %}<tr><td colspan="3" class="muted">尚無貼文。</td></tr>{% endfor %}</table>
+<p class="small muted">流程：來源 → 研究摘要（每項主張都必須引用來源原文）→ 草稿 → 自動審查（引用、無出處的數字、第一人稱主張、機密性、原創性）→ <b>由你核准</b> → 你自己在 LinkedIn 的撰寫介面發文或排程（若已連線，也可點擊發布）。不會自動發布任何內容。</p>
 {% endblock %}

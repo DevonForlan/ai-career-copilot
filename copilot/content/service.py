@@ -24,7 +24,9 @@ DRAFT_SYSTEM = (
 
 def gate(conn) -> tuple[EgressGate, str]:
     provider, label = from_settings(conn)
-    return EgressGate(provider, conn, S.load_denylist(), mode="block"), label
+    cap = S.get(conn, "providers").get("monthly_usd_cap")
+    return EgressGate(provider, conn, S.load_denylist(), mode="block",
+                      monthly_cap_usd=float(cap) if cap not in (None, "") else None), label
 
 
 # ---------------- sources ----------------
@@ -168,6 +170,8 @@ def approve(conn, post_id: int, acknowledge_issues: bool = False) -> None:
     if rv.get("confidentiality"):
         raise W.TransitionError("confidential content detected — cannot approve")   # never overridable
     W.transition(conn, post_id, "approved", "human", "approved in UI" + (" (issues acknowledged)" if not rv.get("passed") else ""))
+    from copilot.content import extras as X
+    X.on_approved(conn, post_id)
 
 
 def request_changes(conn, post_id: int, note: str = "") -> None:

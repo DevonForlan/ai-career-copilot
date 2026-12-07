@@ -1,28 +1,28 @@
 {% extends "base.html" %}{% block content %}
-<h1>Knowledge base</h1>
+<h1>知識庫</h1>
 <div class="card"><form class="row" method="get">
-  <div><label>Kind</label><select name="kind"><option value="">all</option>{% for k in kinds %}<option {{ 'selected' if k==kind }}>{{ k }}</option>{% endfor %}</select></div>
-  <div><label>Verification</label><select name="verification"><option value="">any</option>{% for v in ['verified','self_reported','unverified'] %}<option {{ 'selected' if v==verification }}>{{ v }}</option>{% endfor %}</select></div>
-  <div><label>Search</label><input name="q" value="{{ q }}"></div>
-  <div style="flex:0"><button>Filter</button></div>
-  <div style="flex:0"><a class="btn primary" href="/kb/new?kind={{ kind or 'note' }}">New record</a></div>
-  <div style="flex:0"><a class="btn" href="/kb/import">Import LinkedIn export</a></div>
+  <div><label>類別</label><select name="kind"><option value="">全部</option>{% for k in kinds %}<option value="{{ k }}" {{ 'selected' if k==kind }}>{{ k|zh }}</option>{% endfor %}</select></div>
+  <div><label>驗證狀態</label><select name="verification"><option value="">不限</option>{% for v in ['verified','self_reported','unverified'] %}<option value="{{ v }}" {{ 'selected' if v==verification }}>{{ v|zh }}</option>{% endfor %}</select></div>
+  <div><label>搜尋</label><input name="q" value="{{ q }}"></div>
+  <div style="flex:0"><button>篩選</button></div>
+  <div style="flex:0"><a class="btn primary" href="/kb/new?kind={{ kind or 'note' }}">新增紀錄</a></div>
+  <div style="flex:0"><a class="btn" href="/kb/import">匯入 LinkedIn 匯出資料</a></div>
 </form></div>
-<table><tr><th>Kind</th><th>Title</th><th>Verification</th><th>Confidentiality</th><th>Use</th></tr>
-{% for i in items %}<tr><td><span class="pill">{{ i.kind }}</span></td><td><a href="/kb/{{ i.id }}/edit">{{ i.title }}</a>{% if i.parent_id %} <span class="small muted">↳ #{{ i.parent_id }}</span>{% endif %}</td>
+<table><tr><th>類別</th><th>標題</th><th>驗證狀態</th><th>機密等級</th><th>用途</th></tr>
+{% for i in items %}<tr><td><span class="pill">{{ i.kind|zh }}</span></td><td><a href="/kb/{{ i.id }}/edit">{{ i.title }}</a>{% if i.parent_id %} <span class="small muted">↳ #{{ i.parent_id }}</span>{% endif %}</td>
 <td><span class="pill {{ 'good' if i.verification=='verified' else 'mid' if i.verification=='self_reported' else 'bad' }}">{{ i.verification }}</span></td>
-<td>{{ i.confidentiality }}</td><td class="small">{{ 'resume ' if i.allowed_for_resume }}{{ 'public ' if i.allowed_for_public }}{{ 'llm' if i.allowed_for_llm }}</td></tr>
-{% else %}<tr><td colspan="5" class="muted">No records. Import your LinkedIn export or add records manually.</td></tr>{% endfor %}</table>
-<h2 id="skills">Skills (used for matching)</h2>
+<td>{{ i.confidentiality }}</td><td class="small">{{ '履歷 ' if i.allowed_for_resume }}{{ '公開 ' if i.allowed_for_public }}{{ 'LLM' if i.allowed_for_llm }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">沒有紀錄。請匯入你的 LinkedIn 匯出資料，或手動新增紀錄。</td></tr>{% endfor %}</table>
+<h2 id="skills">技能（用於職缺比對）</h2>
 <div class="card"><form class="row" method="post" action="/kb/skills">
-  <div><label>Skill (taxonomy name, e.g. mongodb, python, kubernetes)</label><input name="skill" required></div>
-  <div><label>Level</label><select name="level">{% for l in ['expert','proficient','working','learning'] %}<option>{{ l }}</option>{% endfor %}</select></div>
-  <div><label>Years</label><input name="years" type="number" step="0.5"></div>
-  <div><label>Evidence record id</label><input name="evidence_item" type="number"></div>
-  <div><label>Verification</label><select name="verification"><option>self_reported</option><option>verified</option><option>unverified</option></select></div>
-  <div style="flex:0"><button class="primary">Save skill</button></div></form>
-<table><tr><th>Skill</th><th>Level</th><th>Years</th><th>Evidence</th><th>Verification</th><th></th></tr>
+  <div><label>技能（分類名稱，例如 mongodb、python、kubernetes）</label><input name="skill" required></div>
+  <div><label>程度</label><select name="level">{% for l in ['expert','proficient','working','learning'] %}<option>{{ l }}</option>{% endfor %}</select></div>
+  <div><label>年資</label><input name="years" type="number" step="0.5"></div>
+  <div><label>證據紀錄 id</label><input name="evidence_item" type="number"></div>
+  <div><label>驗證狀態</label><select name="verification"><option>self_reported</option><option>verified</option><option>unverified</option></select></div>
+  <div style="flex:0"><button class="primary">儲存技能</button></div></form>
+<table><tr><th>技能</th><th>程度</th><th>年資</th><th>證據</th><th>驗證狀態</th><th></th></tr>
 {% for s in skills %}<tr><td>{{ s.skill }}</td><td>{{ s.level }}</td><td>{{ s.years or '' }}</td><td>{% if s.evidence_item %}<a href="/kb/{{ s.evidence_item }}/edit">#{{ s.evidence_item }}</a>{% endif %}</td><td>{{ s.verification }}</td>
-<td><form class="inline" method="post" action="/kb/skills"><input type="hidden" name="skill" value="{{ s.skill }}"><input type="hidden" name="level" value="{{ s.level }}"><button class="danger" name="action" value="delete">Delete</button></form></td></tr>
-{% else %}<tr><td colspan="6" class="muted">No skills yet — matching treats every JD skill as missing.</td></tr>{% endfor %}</table></div>
+<td><form class="inline" method="post" action="/kb/skills"><input type="hidden" name="skill" value="{{ s.skill }}"><input type="hidden" name="level" value="{{ s.level }}"><button class="danger" name="action" value="delete">刪除</button></form></td></tr>
+{% else %}<tr><td colspan="6" class="muted">尚無技能 — 比對時會把 JD 中的每項技能都視為缺少。</td></tr>{% endfor %}</table></div>
 {% endblock %}

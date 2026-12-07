@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block content %}
+{% set j = d.job %}
+<h1>應徵包：{{ j.company }} — {{ j.title }}</h1>
+<p class="small muted">求職信只使用知識庫中「可用於履歷、已驗證/自填」的成就；JD 要求但你沒有紀錄的技能列為缺口，不會宣稱。<b>本系統不會投遞</b>：下載後由你本人在公司網站提交。 <a href="/jobs/{{ j.id }}">← 職缺</a>{% if j.url %} · <a href="{{ j.url }}" target="_blank" rel="noopener">原始職缺</a>{% endif %}</p>
+<form method="post" action="/apply/{{ j.id }}/letter"><button class="primary">產生新的求職信草稿</button></form>
+{% if letters %}<p class="small">版本：{% for l in letters %}<a href="/apply/{{ j.id }}?letter={{ l.id }}">#{{ l.id }}</a> {% endfor %}</p>{% endif %}
+{% if letter %}{% set r = letter.report %}
+<div class="grid"><div class="card"><h2>求職信 #{{ letter.id }} <span class="small muted">（{{ letter.provider }}）</span></h2>
+<form method="post" action="/apply/{{ j.id }}/letter/{{ letter.id }}/edit"><textarea name="text" rows="18">{{ letter.text }}</textarea><button>儲存修改</button></form></div>
+<div class="card"><h2>真實性檢查</h2>
+<p>符合技能：{{ r.matched_skills|join(', ') or '—' }}</p>
+<p>缺口（不宣稱）：{% for g in r.gaps_not_claimed %}<span class="pill bad">{{ g }}</span> {% else %}—{% endfor %}</p>
+<p>無依據的數字/技能：{% for u in r.unsupported %}<span class="pill bad">{{ u }}</span> {% else %}<span class="pill">無</span>{% endfor %}</p>
+<h3>引用的知識庫紀錄</h3><ul class="small">{% for b in r.evidence %}<li><a href="/kb/{{ b.id[3:] }}/edit">{{ b.id }}</a>（{{ b.verification|zh }}）{{ b.text[:120] }}</li>{% else %}<li class="muted">沒有可用紀錄：請在知識庫把真實成就標為「可用於履歷」。</li>{% endfor %}</ul>
+<form method="post" action="/apply/{{ j.id }}/package"><input type="hidden" name="letter_id" value="{{ letter.id }}"><button class="primary">下載應徵包（履歷 + 求職信 + 檢查清單 .zip）</button></form></div></div>
+{% endif %}
+{% endblock %}

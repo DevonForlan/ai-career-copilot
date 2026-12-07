@@ -9,6 +9,7 @@ keyring>=25.0          # Windows Credential Manager for API keys
 cryptography>=43.0     # Fernet encryption of OAuth tokens at rest
 trafilatura>=1.12      # readable text from source URLs (Content Studio)
 truststore>=0.9        # use the Windows certificate store for HTTPS
+pypdf>=5.0             # local resume PDF parsing (never sent anywhere)
 # Optional providers (install when enabling): anthropic
 # Dev
 pytest>=8.0

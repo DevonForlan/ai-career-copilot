@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block content %}
+<h1>LinkedIn Premium / InMail</h1>
+<p class="flash ok">{{ api_note }}</p>
+<div class="grid">
+<div class="card"><h2>我的方案</h2>
+<p>目前紀錄：<b>{{ plan.label }}</b>{% if plan.key == 'unset' %} <span class="pill bad">未確認</span>{% endif %}</p>
+<p class="small">請到 <a href="{{ check_url }}" target="_blank" rel="noopener">LinkedIn 官方 Premium 管理頁</a> 確認後在此選擇。</p>
+<form method="post" action="/premium/plan" class="row"><select name="plan">{% for k,p in plans.items() %}<option value="{{ k }}" {{ 'selected' if k==plan.key }}>{{ p.label }}{% if p.inmail_monthly %}（{{ p.inmail_monthly }} InMail/月）{% endif %}</option>{% endfor %}</select><button class="primary">儲存</button></form>
+{% if plan.features %}<ul class="small">{% for f in plan.features %}<li>{{ f }}</li>{% endfor %}</ul>{% endif %}</div>
+<div class="card" id="ledger"><h2>InMail 餘額：{{ balance }}</h2>
+<p class="small muted">手動帳本。規則（LinkedIn Help）：未用額度可累積到方案上限；90 天內對方接受/拒絕/回覆會退回額度；取消方案歸零。</p>
+<form method="post" action="/premium/grant"><button>加入本月配額</button></form>
+<form method="post" action="/premium/inmail" class="row"><select name="kind">{% for k in ['used','grant','refund','expired','adjust'] %}<option value="{{ k }}">{{ k|zh }}</option>{% endfor %}</select>
+<input name="amount" type="number" value="1" style="width:70px"><input name="occurred_on" type="date" value="{{ today }}">
+<select name="application_id"><option value="">（不關聯應徵）</option>{% for a in apps %}<option value="{{ a.id }}">{{ a.company }} — {{ a.title }}</option>{% endfor %}</select>
+<input name="note" placeholder="備註（對象職稱即可，勿寫個資）"><button class="primary">記錄</button></form>
+<table><tr><th>日期</th><th>類型</th><th>數量</th><th>應徵</th><th>備註</th></tr>{% for l in ledger %}<tr><td>{{ l.occurred_on }}</td><td>{{ l.kind|zh }}</td><td>{{ l.delta }}</td><td class="small">{{ l.company or '' }}</td><td class="small">{{ l.note or '' }}</td></tr>{% else %}<tr><td colspan="5" class="muted">尚無紀錄。</td></tr>{% endfor %}</table>
+<p class="small muted">本系統不會發送 InMail；請在 LinkedIn 上自行撰寫與發送。</p></div>
+</div>
+<div class="card" id="insights"><h2>手動洞察紀錄</h2>
+<form method="post" action="/premium/insight" class="row"><select name="kind"><option value="applicant_insight">應徵者洞察</option><option value="profile_views">個人檔案瀏覽</option><option value="search_appearances">搜尋曝光</option><option value="note">其他</option></select>
+<input name="subject" placeholder="主題（例：某職缺的應徵人數）"><input name="job_id" placeholder="職缺 ID（可空白）" style="width:120px"><input name="note" placeholder="內容"><button class="primary">記錄</button></form>
+<table>{% for i in insights %}<tr><td>{{ i.captured_on }}</td><td>{{ i.kind }}</td><td>{{ i.subject }}</td><td class="small">{{ i.note }}{% if i.job_title %} · <a href="/jobs/{{ i.job_id }}">{{ i.company }} — {{ i.job_title }}</a>{% endif %}</td></tr>{% else %}<tr><td class="muted">尚無紀錄。</td></tr>{% endfor %}</table></div>
+{% endblock %}

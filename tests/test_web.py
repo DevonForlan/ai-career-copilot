@@ -1,5 +1,6 @@
 """Dashboard routes via TestClient: every page renders, security gates hold, main flows work end-to-end."""
 import warnings
+from urllib.parse import unquote
 
 import pytest
 
@@ -36,10 +37,10 @@ def test_cross_origin_post_rejected(client):
 def test_kb_crud(client):
     r = client.post("/kb/save", data={"kind": "experience", "title": "DBA — Example", "body": '{"company":"Example"}',
                                       "verification": "verified", "allowed_for_resume": "true"})
-    assert r.status_code == 200 and "saved" in str(r.url)
+    assert r.status_code == 200 and "已儲存" in unquote(str(r.url))
     assert "DBA — Example" in client.get("/kb").text
     bad = client.post("/kb/save", data={"kind": "note", "title": "x", "body": "{not json"})
-    assert "not%20valid%20JSON" in str(bad.url)
+    assert "不是有效的 JSON" in unquote(str(bad.url))
 
 
 def test_linkedin_upload_import(client, tmp_path):
@@ -47,9 +48,9 @@ def test_linkedin_upload_import(client, tmp_path):
     zp = synthetic_export(tmp_path / "Complete_LinkedInDataExport_9.zip")
     with open(zp, "rb") as f:
         r = client.post("/kb/import/upload", files={"file": (zp.name, f, "application/zip")})
-    assert "imported" in str(r.url)
+    assert "已匯入" in unquote(str(r.url))
     page = client.get("/kb/import").text
-    assert "Connections.csv schema" in page and "Birth Date" in page        # field check is displayed
+    assert "Connections.csv 欄位結構" in page and "Birth Date" in page        # field check is displayed
 
 
 def test_downloads_scan_lists_archive(client, tmp_path):
@@ -69,10 +70,10 @@ def test_content_flow_and_dry_run(client):
     page = client.get("/content/1").text
     assert "MOCK" in page
     client.post("/content/1/approve", data={"acknowledge": "true"})
-    assert "Copy text" in client.get("/content/1").text
+    assert "複製文字" in client.get("/content/1").text
     dry = client.post("/content/1/dryrun").text
     assert "DRY RUN" in dry and "&lt;redacted&gt;" in dry
-    assert "Publish now" not in client.get("/content/1").text                # no token → no live button
+    assert "立即發布" not in client.get("/content/1").text                # no token → no live button
 
 
 def test_visual_preview(client):
@@ -88,7 +89,7 @@ def test_job_app_resume_flow(client):
     r = client.post("/apps/from-job/1")
     assert "/apps/1" in str(r.url)
     res = client.post("/apps/1/email", data={"subject": "Interview invitation", "body": "We would like to schedule an interview."}).text
-    assert "interviewing" in res and "Apply:" in res
+    assert "interviewing" in res and "套用：" in res
     r = client.post("/resume/build", data={"job_id": "1", "application_id": "1"})
     assert "/resumes/1" in str(r.url)
     assert client.get("/resumes/1/download/docx").status_code == 200
@@ -98,12 +99,12 @@ def test_job_app_resume_flow(client):
 def test_settings_save(client):
     r = client.post("/settings/preferences", data={"target_countries": "Singapore, Japan", "target_titles": "DBA",
                                                    "exclude_title_keywords": "Intern", "remote_ok": "true", "min_score_dashboard": "60"})
-    assert "saved" in str(r.url)
+    assert "已儲存" in unquote(str(r.url))
     page = client.get("/settings").text
-    assert "Singapore, Japan" in page and "not confirmed" not in page
+    assert "Singapore, Japan" in page and "尚未確認" not in page
     client.post("/settings/secret", data={"name": "anthropic_api_key", "value": "sk-ant-xyz-1234567890"})
     page = client.get("/settings").text
     assert "sk-ant-xyz" not in page and "pill good" in page                  # status only, never the value
     assert client.post("/settings/secret", data={"name": "not_a_key", "value": "x"}).url.params.get("err")
     r = client.post("/settings/backup")
-    assert "backup%20written" in str(r.url)
+    assert "已寫入備份" in unquote(str(r.url))

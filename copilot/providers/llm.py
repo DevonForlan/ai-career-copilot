@@ -37,6 +37,11 @@ class LLMResponse:
     text: str
     model: str
     provider: str
+    cost_usd: float | None = None
+
+
+class BudgetExceeded(Exception):
+    pass
 
 
 class LLMProvider(Protocol):
@@ -54,8 +59,9 @@ class EgressGate:
     """Wraps a provider. mode='block' refuses confidential input; mode='redact' masks it."""
 
     def __init__(self, provider: LLMProvider, conn: sqlite3.Connection | None = None,
-                 denylist: list[str] | None = None, mode: str = "block"):
+                 denylist: list[str] | None = None, mode: str = "block", monthly_cap_usd: float | None = None):
         self.provider, self.conn, self.denylist, self.mode = provider, conn, denylist or [], mode
+        self.monthly_cap_usd = monthly_cap_usd
 
     def complete(self, req: LLMRequest) -> LLMResponse:
         payload = req.system + "\n" + req.prompt
@@ -76,16 +82,44 @@ class EgressGate:
                 req = LLMRequest(req.purpose, redact(req.system, self.denylist)[0],
                                  redact(req.prompt, self.denylist)[0], req.json_schema, req.max_tokens, req.data_level)
                 redactions = len(scan.findings)
-        self._audit(req, payload, redactions, blocked)
-        return self.provider.complete(req)
+        if self.monthly_cap_usd is not None and self.conn is not None and not self.provider.is_local:
+            spent = month_spend(self.conn)
+            if spent >= self.monthly_cap_usd:
+                self._audit(req, payload, redactions, 1)
+                raise BudgetExceeded(f"monthly LLM budget reached (${spent:.2f} of ${self.monthly_cap_usd:.2f})")
+        row = self._audit(req, payload, redactions, blocked)
+        try:
+            resp = self.provider.complete(req)
+        except Exception:
+            self._finish(row, None, False)
+            raise
+        self._finish(row, resp.cost_usd, True)
+        return resp
 
-    def _audit(self, req: LLMRequest, payload: str, redactions: int, blocked: int) -> None:
+    def _audit(self, req: LLMRequest, payload: str, redactions: int, blocked: int) -> int | None:
         if self.conn is None:
-            return
-        self.conn.execute(
+            return None
+        cur = self.conn.execute(
             "INSERT INTO llm_audit(provider, model, purpose, payload_sha256, redactions, blocked) VALUES (?,?,?,?,?,?)",
             (self.provider.name, getattr(self.provider, "model", None), req.purpose,
              hashlib.sha256(payload.encode()).hexdigest(), redactions, blocked))
+        return cur.lastrowid
+
+    def _finish(self, row: int | None, cost: float | None, ok: bool) -> None:
+        if self.conn is not None and row is not None:
+            try:
+                self.conn.execute("UPDATE llm_audit SET cost_usd=?, ok=? WHERE id=?", (cost, int(ok), row))
+            except sqlite3.OperationalError:      # pre-003 schema in old tests
+                pass
+
+
+def month_spend(conn) -> float:
+    try:
+        r = conn.execute("""SELECT COALESCE(SUM(cost_usd),0) FROM llm_audit
+                            WHERE strftime('%Y-%m', at) = strftime('%Y-%m','now')""").fetchone()
+        return float(r[0])
+    except sqlite3.OperationalError:
+        return 0.0
 
 
 class MockLLM:
@@ -179,6 +213,59 @@ class OllamaLLM:
         return LLMResponse(data["message"]["content"], self.model, self.name)
 
 
+class ClaudeCodeCLI:
+    """Claude Code in headless mode (`claude -p --output-format json`) using the user's own Claude Code login.
+
+    Ceiling is PUBLIC data only: the login may belong to an organisation account, and org policy forbids
+    sending personal (PDPA) or confidential data. No tools, no MCP servers, no session saved, run from an
+    empty temp directory so no project CLAUDE.md / settings are loaded. Per-call `--max-budget-usd` cap.
+    Research and limits: docs/research/CLAUDE_CODE_HEADLESS_RESEARCH.md (D-026).
+    """
+    name, is_local, max_data_level = "claude_cli", False, "public"
+
+    def __init__(self, model: str = "", exe: str = "claude", timeout: float = 180, per_call_usd: float = 0.5, runner=None):
+        import shutil
+        self.model, self.timeout, self.per_call_usd = model, timeout, per_call_usd
+        self.exe = shutil.which(exe) or exe
+        self.runner = runner            # injectable for tests: (cmd, input, timeout) -> (returncode, stdout, stderr)
+
+    def command(self, req: LLMRequest) -> list[str]:
+        cmd = [self.exe, "-p", "--output-format", "json", "--tools", "", "--strict-mcp-config",
+               "--no-session-persistence", "--max-budget-usd", str(self.per_call_usd), "--system-prompt", req.system]
+        if self.model:
+            cmd += ["--model", self.model]
+        return cmd
+
+    def complete(self, req: LLMRequest) -> LLMResponse:
+        prompt = req.prompt
+        if req.json_schema is not None:
+            prompt += "\n\nReturn ONLY a JSON object matching this JSON Schema, no prose:\n" + json.dumps(req.json_schema)
+        rc, out, err = (self.runner or _run_subprocess)(self.command(req), prompt, self.timeout)
+        try:
+            data = json.loads(out)
+        except (json.JSONDecodeError, TypeError):
+            raise RuntimeError(f"claude CLI returned non-JSON output (exit {rc}): {(err or out or '')[:200]}")
+        if rc != 0 or data.get("is_error"):
+            raise RuntimeError(f"claude CLI error (exit {rc}, subtype {data.get('subtype')}): {str(data.get('result'))[:200]}")
+        text = data.get("result") or ""
+        if req.json_schema is not None:
+            m = re.search(r"\{.*\}", text, re.S)
+            text = m.group(0) if m else text
+        return LLMResponse(text, data.get("model") or self.model or "claude-code-default", self.name, data.get("total_cost_usd"))
+
+
+def _run_subprocess(cmd: list[str], stdin: str, timeout: float) -> tuple[int, str, str]:
+    import subprocess
+    import tempfile
+    # ignore_cleanup_errors: on Windows a lingering child process can still hold the folder for a moment.
+    with tempfile.TemporaryDirectory(prefix="copilot-llm-", ignore_cleanup_errors=True) as cwd:
+        # Without ANTHROPIC_API_KEY the CLI uses the user's own Claude Code login; with it, -p mode would silently
+        # switch to pay-per-token API billing (research doc). Dropping it prevents accidental charges.
+        env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")}
+        p = subprocess.run(cmd, input=stdin, capture_output=True, text=True, encoding="utf-8", timeout=timeout, cwd=cwd, env=env)
+    return p.returncode, p.stdout, p.stderr
+
+
 def from_settings(conn) -> tuple[LLMProvider, str]:
     """Build the configured provider. Returns (provider, label). Falls back to mock with a reason."""
     from copilot import secrets, settings
@@ -195,6 +282,12 @@ def from_settings(conn) -> tuple[LLMProvider, str]:
             return AnthropicLLM(p.get("llm_model") or "claude-opus-5-5", key), f"anthropic:{p.get('llm_model')}"
         except ImportError:
             return MockLLM(), "mock (anthropic SDK not installed: pip install anthropic)"
+    if kind == "claude_cli":
+        import shutil
+        if not shutil.which("claude"):
+            return MockLLM(), "mock (Claude Code CLI not found on PATH)"
+        return ClaudeCodeCLI(p.get("claude_cli_model") or "", per_call_usd=float(p.get("per_call_usd") or 0.5)), \
+            "claude_cli (public data only)"
     if kind == "ollama" and p.get("ollama_model"):
         return OllamaLLM(p["ollama_model"], p.get("ollama_url") or "http://localhost:11434"), f"ollama:{p['ollama_model']}"
     return MockLLM(), "mock"

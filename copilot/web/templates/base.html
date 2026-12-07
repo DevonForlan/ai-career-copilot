@@ -6,15 +6,19 @@
 <header>
   <span class="brand">AI Career Copilot</span>
   {% set p = request.url.path %}
-  <a href="/" class="{{ 'on' if p == '/' }}">Dashboard</a>
-  <a href="/kb" class="{{ 'on' if p.startswith('/kb') }}">Knowledge base</a>
-  <a href="/jobs" class="{{ 'on' if p.startswith('/jobs') }}">Jobs</a>
-  <a href="/content" class="{{ 'on' if p.startswith('/content') }}">Content</a>
-  <a href="/apps" class="{{ 'on' if p.startswith('/apps') }}">Applications</a>
-  <a href="/resumes" class="{{ 'on' if p.startswith('/resumes') }}">Resumes</a>
-  <a href="/outbox" class="{{ 'on' if p.startswith('/outbox') }}">Outbox</a>
-  <a href="/settings" class="{{ 'on' if p.startswith('/settings') }}">Settings</a>
-  <span class="right">LLM: {% if nav_llm == 'mock' %}<span class="badge-mock">MOCK</span>{% else %}{{ nav_llm }}{% endif %} · local only (127.0.0.1)</span>
+  <a href="/" class="{{ 'on' if p == '/' }}">儀表板</a>
+  <a href="/kb" class="{{ 'on' if p.startswith('/kb') }}">知識庫</a>
+  <a href="/jobs" class="{{ 'on' if p.startswith('/jobs') }}">職缺</a>
+  <a href="/content" class="{{ 'on' if p.startswith('/content') }}">內容</a>
+  <a href="/apps" class="{{ 'on' if p.startswith('/apps') }}">應徵紀錄</a>
+  <a href="/resumes" class="{{ 'on' if p.startswith('/resumes') }}">履歷</a>
+  <a href="/insights" class="{{ 'on' if p.startswith('/insights') }}">洞察</a>
+  <a href="/coach" class="{{ 'on' if p.startswith('/coach') }}">求職教練</a>
+  <a href="/outbox" class="{{ 'on' if p.startswith('/outbox') }}">寄件匣</a>
+  <a href="/premium" class="{{ 'on' if p.startswith('/premium') }}">Premium</a>
+  <a href="/integrations" class="{{ 'on' if p.startswith('/integrations') }}">整合</a>
+  <a href="/settings" class="{{ 'on' if p.startswith('/settings') }}">設定</a>
+  <span class="right">LLM：{% if nav_llm == 'mock' %}<span class="badge-mock">MOCK</span>{% else %}{{ nav_llm }}{% endif %} · 僅限本機（127.0.0.1）</span>
 </header>
 <main>
 {% if msg %}<div class="flash ok">{{ msg }}</div>{% endif %}
