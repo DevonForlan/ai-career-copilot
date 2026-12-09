@@ -63,7 +63,7 @@ def test_score_and_list_respects_preferences(conn):
     assert "title excluded" in allj["Software Engineer Intern"]["hard_fail"]
     assert "outside target" in allj["Database Engineer"]["hard_fail"]
     d = JS.job_detail(conn, visible[0]["id"])
-    assert d["match"]["rubric_version"] == "rubric-v3"
+    assert d["match"]["rubric_version"] == "rubric-v4"
     assert any(f["fact_type"] == "visa" and f["value"] == "CONFIRMED_AVAILABLE" for f in d["facts"])
 
 

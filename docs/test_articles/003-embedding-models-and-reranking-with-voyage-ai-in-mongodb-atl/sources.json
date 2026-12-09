@@ -1,0 +1,137 @@
+{
+ "sources": [
+  {
+   "id": "S9",
+   "url": "https://www.mongodb.com/company/blog/product-release-announcements/atlas-embedding-reranking-now-available-on-aws",
+   "title": "MongoDB Atlas Embedding and Reranking Is Now Available on AWS",
+   "fetched_at": "2026-12-09T03:47:25Z",
+   "chars": 2653
+  },
+  {
+   "id": "S10",
+   "url": "https://www.mongodb.com/company/blog/product-release-announcements/mastra-integration-adds-hybrid-search-auto-embedding-reranking",
+   "title": "MongoDB Mastra Integration Adds Hybrid Search, Auto Embedding, and Reranking",
+   "fetched_at": "2026-12-09T03:47:27Z",
+   "chars": 5832
+  },
+  {
+   "id": "S11",
+   "url": "https://arxiv.org/abs/2612.08818v1",
+   "title": "Interpretable Multi-Modal 3D CAD Retrieval with Symmetric Chamfer Contour Reranking",
+   "fetched_at": "2026-12-09T03:47:27Z",
+   "chars": 3483
+  },
+  {
+   "id": "S12",
+   "url": "https://arxiv.org/abs/2612.07762v1",
+   "title": "Vision-Language Identity Reranking for Text-to-Image Person Retrieval",
+   "fetched_at": "2026-12-09T03:47:27Z",
+   "chars": 3176
+  }
+ ],
+ "discovery": {
+  "keywords": [
+   "embedding",
+   "models",
+   "reranking",
+   "voyage",
+   "mongodb",
+   "atlas"
+  ],
+  "candidates": 27,
+  "independence": {
+   "organisations": [
+    "MongoDB",
+    "arXiv authors"
+   ],
+   "independent_orgs": 2,
+   "warning": null
+  },
+  "errors": [],
+  "added": [
+   {
+    "url": "https://www.mongodb.com/company/blog/product-release-announcements/atlas-embedding-reranking-now-available-on-aws",
+    "title": "atlas embedding reranking now available on aws",
+    "kind": "vendor_blog",
+    "org": "MongoDB",
+    "date": "2026-11-30",
+    "version": "",
+    "score": 0.675,
+    "why": [
+     "slug matches ['embedding', 'reranking']",
+     "relevance 0.50, authority 0.75, recency 1.0"
+    ],
+    "versions": [],
+    "page_date": "2026-12-01",
+    "truncated": false,
+    "chars": 2653
+   },
+   {
+    "url": "https://www.mongodb.com/company/blog/product-release-announcements/mastra-integration-adds-hybrid-search-auto-embedding-reranking",
+    "title": "mastra integration adds hybrid search auto embedding reranking",
+    "kind": "vendor_blog",
+    "org": "MongoDB",
+    "date": "2026-11-25",
+    "version": "",
+    "score": 0.675,
+    "why": [
+     "slug matches ['embedding', 'reranking']",
+     "relevance 0.50, authority 0.75, recency 1.0"
+    ],
+    "versions": [
+     "1.28",
+     "9.0"
+    ],
+    "page_date": "2026-11-24",
+    "truncated": false,
+    "chars": 5832
+   },
+   {
+    "url": "https://arxiv.org/abs/2612.08818v1",
+    "title": "Interpretable Multi-Modal 3D CAD Retrieval with Symmetric Chamfer Contour Reranking",
+    "kind": "paper",
+    "org": "arXiv authors",
+    "date": "2026-12-05",
+    "version": "",
+    "score": 0.595,
+    "why": [
+     "arXiv query ['embedding', 'reranking']",
+     "relevance 0.25, authority 0.9, recency 1.0"
+    ],
+    "versions": [
+     "0.1",
+     "0.2",
+     "0.82",
+     "0.86",
+     "0.9045",
+     "0.98",
+     "1.00",
+     "9.11"
+    ],
+    "page_date": "2026-12-05",
+    "truncated": false,
+    "chars": 3483
+   },
+   {
+    "url": "https://arxiv.org/abs/2612.07762v1",
+    "title": "Vision-Language Identity Reranking for Text-to-Image Person Retrieval",
+    "kind": "paper",
+    "org": "arXiv authors",
+    "date": "2026-12-04",
+    "version": "",
+    "score": 0.595,
+    "why": [
+     "arXiv query ['embedding', 'reranking']",
+     "relevance 0.25, authority 0.9, recency 1.0"
+    ],
+    "versions": [
+     "10.7",
+     "16.1"
+    ],
+    "page_date": "2026-12-04",
+    "truncated": false,
+    "chars": 3176
+   }
+  ]
+ }
+}

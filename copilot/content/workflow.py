@@ -78,6 +78,15 @@ def update_draft(conn, post_id: int, draft: str) -> None:
         if post["state"] == "scheduled":
             transition(conn, post_id, "approved", "human", "edit unschedules")  # human edited it
         transition(conn, post_id, "drafting", "system", "draft edited after approval")
+    if post["draft"] and post["draft"] != draft:          # keep the previous text: last 20 versions in extras
+        import json as _json
+        from datetime import datetime as _dt
+        ex = _json.loads(post["extras"] or "{}") if "extras" in post.keys() else {}
+        vs = ex.get("versions", [])
+        vs.append({"at": _dt.now().isoformat(timespec="seconds"), "sha": text_hash(post["draft"])[:12],
+                   "chars": len(post["draft"]), "state": post["state"], "text": post["draft"]})
+        ex["versions"] = vs[-20:]
+        conn.execute("UPDATE post SET extras=? WHERE id=?", (_json.dumps(ex, ensure_ascii=False), post_id))
     conn.execute("UPDATE post SET draft=?, updated_at=strftime('%Y-%m-%dT%H:%M:%SZ','now') WHERE id=?", (draft, post_id))
 
 

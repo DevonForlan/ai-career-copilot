@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="627" viewBox="0 0 1200 627">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475467"/></marker></defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="40" y="52" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#101828">MongoDB MCP Server flow</text>
+<path d="M280,328 C320,328 320,328 356,328" fill="none" stroke="#475467" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="320" y="320" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#475467">natural language</text>
+<path d="M560,328 C600,328 600,209 636,209" fill="none" stroke="#475467" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="600" y="261" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#475467">CRUD and aggregations</text>
+<path d="M560,328 C600,328 600,448 636,448" fill="none" stroke="#475467" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="600" y="380" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#475467">manage projects, clusters</text>
+<path d="M840,209 C880,209 880,328 916,328" fill="none" stroke="#475467" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="880" y="261" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#475467">provides context</text>
+<g data-node="ai1"><rect x="80" y="296" width="200" height="64" rx="10" fill="#F5EDFF" stroke="#6B3FA0" stroke-width="2"/>
+<text x="180" y="334" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="600" fill="#101828">agentic AI tools</text></g>
+<g data-node="mcp"><rect x="360" y="296" width="200" height="64" rx="10" fill="#F2F4F7" stroke="#344054" stroke-width="2"/>
+<text x="460" y="334" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="600" fill="#101828">MongoDB MCP Server</text></g>
+<g data-node="db"><rect x="640" y="177" width="200" height="64" rx="30" fill="#FFF4E5" stroke="#B26A00" stroke-width="2"/>
+<text x="740" y="215" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="600" fill="#101828">MongoDB</text></g>
+<g data-node="atlas"><rect x="640" y="416" width="200" height="64" rx="10" fill="#F2F4F7" stroke="#344054" stroke-width="2"/>
+<text x="740" y="454" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="600" fill="#101828">Atlas organizations</text></g>
+<g data-node="ctx"><rect x="920" y="296" width="200" height="64" rx="10" fill="#E8F1EC" stroke="#00684A" stroke-width="2"/>
+<text x="1020" y="334" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="600" fill="#101828">schema and data types</text></g>
+<text x="40" y="603" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#667085">Agentic AI tools use the MongoDB MCP Server to query and manage MongoDB in natural language.</text>
+</svg>

@@ -1,0 +1,84 @@
+{
+ "topic": "LangChain MongoDB Atlas vector store retriever",
+ "claims": [
+  {
+   "id": "C1",
+   "claim": "MongoDB implemented a native parent child retriever in LangChain, called MongoDBAtlasParentDocumentRetriever, which persists one collection for both vector and document storage.",
+   "source_id": "S17",
+   "quote": "Now developers can use \"MongoDBAtlasParentDocumentRetriever\" to persist one collection for both vector and document storage.",
+   "kind": "fact"
+  },
+  {
+   "id": "C2",
+   "claim": "The parent child retriever improves RAG retrieval by giving the LLM broader context.",
+   "source_id": "S17",
+   "quote": "This approach enhances the performance of retrieval methods utilizing the retrieval-augmented Generation (RAG) technique by providing the LLM with a broader context to consider.",
+   "kind": "fact"
+  },
+  {
+   "id": "C3",
+   "claim": "Documents are split into small chunks, each embedded and stored in MongoDB; small chunks help embedding models better reflect meaning.",
+   "source_id": "S17",
+   "quote": "Using such small chunks (a sentence or a couple of sentences) helps the embedding models to better reflect their meaning.",
+   "kind": "fact"
+  },
+  {
+   "id": "C4",
+   "claim": "Parent and child documents are stored in a single collection, with embeddings computed and indexed only for the chunks.",
+   "source_id": "S17",
+   "quote": "In this implementation, we can store both parent and child documents in a single collection while only having to compute and index embedding vectors for the chunks.",
+   "kind": "fact"
+  },
+  {
+   "id": "C5",
+   "claim": "Storing vectors alongside their documents is claimed to avoid table joins and schema migrations.",
+   "source_id": "S17",
+   "quote": "This has a number of performance advantages because storing vectors with their associated documents means no need to join tables or worry about painful schema migrations.",
+   "kind": "opinion"
+  },
+  {
+   "id": "C6",
+   "claim": "MongoDB added a MongoDBDocStore class that lets documents be used as a key-value store with insert, update, and delete operations.",
+   "source_id": "S17",
+   "quote": "It is now easier than ever to use documents as a key-value store and insert, update, and delete them with ease.",
+   "kind": "fact"
+  },
+  {
+   "id": "C7",
+   "claim": "MongoDB provides a MongoDBSaver checkpointer for LangGraph that stores state using a MongoDB URI (local or Atlas), with both synchronous and asynchronous implementations.",
+   "source_id": "S17",
+   "quote": "MongoDB has developed a custom checkpointer implementation, the \"MongoDBSaver\" class, that, with just a MongoDB URI (local or Atlas), can easily store LangGraph state in MongoDB.",
+   "kind": "fact"
+  },
+  {
+   "id": "C8",
+   "claim": "The MongoDB Backend for MLflow is an open-source plugin storing MLflow experiments, runs, traces, models, and prompts in MongoDB (not a LangChain retriever; tangential to the topic).",
+   "source_id": "S18",
+   "quote": "The MongoDB Backend for MLflow is an open-source, drop-in Python plugin that stores MLflow experiments, runs, traces, models, and prompts in MongoDB, so teams can keep their MLflow metadata on the same platform as their application data.",
+   "kind": "fact"
+  },
+  {
+   "id": "C9",
+   "claim": "The MLflow backend requires MongoDB 7.0 or later and works with Atlas, Enterprise Advanced, or Community Edition.",
+   "source_id": "S18",
+   "quote": "Works with any MongoDB deployment: MongoDB Atlas, MongoDB Enterprise Advanced, or MongoDB Community Edition running MongoDB 7.0 or later, in the cloud or on your own infrastructure.",
+   "kind": "limitation"
+  },
+  {
+   "id": "C10",
+   "claim": "The MLflow backend has version prerequisites for Python and MLflow.",
+   "source_id": "S18",
+   "quote": "Python 3.11 through 3.14.",
+   "kind": "limitation"
+  }
+ ],
+ "angles": [
+  "Neither source documents the standard MongoDBAtlasVectorSearch vector store or as_retriever usage; S17 covers only the parent document retriever and doc store, so those details need another source.",
+  "Missing details: index definitions, embedding dimensions, similarity metrics, and pre-filtering for Atlas Vector Search in LangChain.",
+  "Performance claims in S17 are unquantified marketing statements without benchmarks.",
+  "S18 (MLflow backend) is largely off-topic for LangChain retrievers and is relevant only as context for MongoDB's broader AI integrations.",
+  "Compare the parent-child retriever to LangChain's generic ParentDocumentRetriever and trade-offs of single-collection storage."
+ ],
+ "rejected": [],
+ "provider": "custom"
+}

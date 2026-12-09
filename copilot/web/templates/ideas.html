@@ -2,10 +2,13 @@
 <h1>自動選題</h1>
 <p class="small muted">兩種公開訊號：① 你高分職缺最常要求的技能 × MongoDB/AI 主題；② 你設定的 RSS 來源（<a href="/integrations#feeds">設定</a>）。按「使用」才會建立貼文，之後仍需研究、查核與你的核准。</p>
 <form method="post" action="/content/ideas/refresh"><button class="primary">重新整理題目</button></form>
+<form method="post" action="/content/auto" style="margin:8px 0">一鍵產生完整審查稿：<input name="topic" maxlength="200" size="50" placeholder="例如 MongoDB Atlas Vector Search hybrid search for RAG">
+<button class="primary">搜尋來源並產生</button> <span class="small muted">自動找官方文件/Release notes/論文 → 研究摘要 → 英文原創草稿 → 交叉查核 → 圖 → 中文對照 → 審查；只送公開資料，完成後仍需你核准。</span></form>
 <table><tr><th>題目</th><th>來源</th><th>理由</th><th></th></tr>
 {% for i in ideas %}<tr><td>{{ i.title }}{% if i.source_url %}<div class="small"><a href="{{ i.source_url }}" target="_blank" rel="noopener">{{ i.source_url[:80] }}</a></div>{% endif %}</td>
 <td><span class="pill">{{ i.origin|zh }}</span></td><td class="small">{{ i.rationale }}</td>
-<td><form method="post" action="/content/ideas/{{ i.id }}/use" style="display:inline"><button class="primary">使用</button></form>
+<td><form method="post" action="/content/auto" style="display:inline"><input type="hidden" name="idea_id" value="{{ i.id }}"><button class="primary">一鍵產生</button></form>
+<form method="post" action="/content/ideas/{{ i.id }}/use" style="display:inline"><button>手動建立</button></form>
 <form method="post" action="/content/ideas/{{ i.id }}/dismiss" style="display:inline"><button>略過</button></form></td></tr>
 {% else %}<tr><td colspan="4" class="muted">尚無題目，請按「重新整理題目」。</td></tr>{% endfor %}</table>
 {% if used %}<h2>已使用</h2><ul class="small">{% for i in used %}<li><a href="/content/{{ i.post_id }}">{{ i.title }}</a></li>{% endfor %}</ul>{% endif %}

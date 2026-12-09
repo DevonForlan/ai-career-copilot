@@ -6,7 +6,7 @@
   <div><label>搜尋</label><input name="q" value="{{ q }}"></div>
   <div style="flex:0"><button>篩選</button></div>
   <div style="flex:0"><a class="btn primary" href="/kb/new?kind={{ kind or 'note' }}">新增紀錄</a></div>
-  <div style="flex:0"><a class="btn" href="/kb/import">匯入 LinkedIn 匯出資料</a></div>
+  <div style="flex:0"><a class="btn" href="/kb/import">匯入 LinkedIn 匯出資料</a> <a class="btn" href="/kb/dedupe">去重審核</a> <a class="btn" href="/resume/master">Master Resume</a></div>
 </form></div>
 <table><tr><th>類別</th><th>標題</th><th>驗證狀態</th><th>機密等級</th><th>用途</th></tr>
 {% for i in items %}<tr><td><span class="pill">{{ i.kind|zh }}</span></td><td><a href="/kb/{{ i.id }}/edit">{{ i.title }}</a>{% if i.parent_id %} <span class="small muted">↳ #{{ i.parent_id }}</span>{% endif %}</td>

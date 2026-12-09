@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="627" viewBox="0 0 1200 627">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475467"/></marker></defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="40" y="52" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#101828">Hybrid Search for RAG in Atlas</text>
+<path d="M280,328 C320,328 320,209 356,209" fill="none" stroke="#475467" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="320" y="261" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#475467">vectorize the prompt</text>
+<path d="M280,328 C320,328 320,448 356,448" fill="none" stroke="#475467" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="320" y="380" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#475467">lexical query</text>
+<path d="M560,209 C600,209 600,328 636,328" fill="none" stroke="#475467" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="600" y="261" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#475467">similar documents</text>
+<path d="M560,448 C600,448 600,328 636,328" fill="none" stroke="#475467" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="600" y="380" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#475467">scores or ranks</text>
+<path d="M840,328 C880,328 880,328 916,328" fill="none" stroke="#475467" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="880" y="320" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#475467">unified results as context</text>
+<g data-node="prompt"><rect x="80" y="296" width="200" height="64" rx="10" fill="#E8F1EC" stroke="#00684A" stroke-width="2"/>
+<text x="180" y="334" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="600" fill="#101828">Prompt</text></g>
+<g data-node="vec"><rect x="360" y="177" width="200" height="64" rx="10" fill="#F2F4F7" stroke="#344054" stroke-width="2"/>
+<text x="460" y="215" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="600" fill="#101828">Vector search</text></g>
+<g data-node="bm25"><rect x="360" y="416" width="200" height="64" rx="10" fill="#F2F4F7" stroke="#344054" stroke-width="2"/>
+<text x="460" y="454" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="600" fill="#101828">BM25</text></g>
+<g data-node="fusion"><rect x="640" y="296" width="200" height="64" rx="10" fill="#F2F4F7" stroke="#344054" stroke-width="2"/>
+<text x="740" y="334" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="600" fill="#101828">$rankFusion / $scoreFusion</text></g>
+<g data-node="llm"><rect x="920" y="296" width="200" height="64" rx="10" fill="#F5EDFF" stroke="#6B3FA0" stroke-width="2"/>
+<text x="1020" y="334" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="600" fill="#101828">LLM</text></g>
+<text x="40" y="603" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#667085">Hybrid search fuses vector and lexical results into one ranking before the LLM.</text>
+</svg>

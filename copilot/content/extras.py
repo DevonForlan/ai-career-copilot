@@ -89,7 +89,9 @@ def translate_zh(conn, post_id: int, llm) -> str:
     if not post["draft"]:
         raise ValueError("no draft yet")
     r = llm.complete(LLMRequest("post_translate_zh", "Translate the LinkedIn post into Traditional Chinese (Taiwan). "
-                                "Keep technical terms in English. Translate faithfully; add nothing.",
+                                "Keep ONLY product names, API/operator names, code identifiers and acronyms (e.g. MongoDB, $rankFusion, RAG, LLM) "
+                                "in English; every ordinary English word must be translated (never leave words like 'always' or "
+                                "'enough' untranslated). Keep [C#] citation markers and hashtags unchanged. Translate faithfully; add nothing.",
                                 post["draft"], max_tokens=2000, data_level="public"))
     d = get(post)
     d["zh"] = {"text": r.text, "provider": r.provider, "mock": r.provider == "mock",

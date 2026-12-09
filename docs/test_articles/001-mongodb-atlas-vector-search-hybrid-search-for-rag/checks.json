@@ -1,0 +1,579 @@
+{
+ "review": {
+  "unresolved_citations": [],
+  "uncited_risky_sentences": [],
+  "experience_claims": [],
+  "confidentiality": [],
+  "originality": {
+   "max_overlap": 0.006,
+   "worst_source": "S1",
+   "longest_shared_run": 5,
+   "passed": true
+  },
+  "char_count": 1168,
+  "passed": true,
+  "visual_consistency": {
+   "components": 5,
+   "not_mentioned_in_post": [],
+   "passed": true
+  },
+  "quality": {
+   "passed": true,
+   "reasons": [],
+   "scores": {
+    "facts": 1.0,
+    "originality": 0.792,
+    "technical_depth": 0.85,
+    "readability": 1.0,
+    "experience": 1.0,
+    "injection": 1.0,
+    "visual": 1.0,
+    "confidentiality": 1.0,
+    "mock": 1.0
+   },
+   "evaluator_version": "1"
+  }
+ },
+ "quality": {
+  "passed": true,
+  "reasons": [],
+  "scores": {
+   "facts": 1.0,
+   "originality": 0.792,
+   "technical_depth": 0.85,
+   "readability": 1.0,
+   "experience": 1.0,
+   "injection": 1.0,
+   "visual": 1.0,
+   "confidentiality": 1.0,
+   "mock": 1.0
+  },
+  "dimensions": {
+   "facts": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "citations": 13,
+     "unresolved": [],
+     "bad_quotes": [],
+     "uncited_risky_sentences": 0,
+     "unsupported_numbers": []
+    },
+    "findings": []
+   },
+   "originality": {
+    "score": 0.792,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "max_overlap": 0.006,
+     "worst_source": "S1",
+     "longest_shared_run": 5,
+     "eligible_sentences": 10,
+     "paraphrase_ratio": 0.2,
+     "max_sentence_containment": 0.889,
+     "passed_guard": true
+    },
+    "findings": [
+     {
+      "level": "info",
+      "code": "reworded_sentence",
+      "message": "sentence closely follows one source sentence",
+      "text": "Hybrid search aggregates different search methods and uses ranking algorithms to return unified results."
+     },
+     {
+      "level": "info",
+      "code": "reworded_sentence",
+      "message": "sentence closely follows one source sentence",
+      "text": "- $rankFusion ranks by position using RRF; $scoreFusion ranks by scores from the input pipelines  ."
+     }
+    ]
+   },
+   "technical_depth": {
+    "score": 0.85,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "technical_terms": [
+      "LLM",
+      "MongoDB",
+      "MongoDB Atlas",
+      "RAG",
+      "Vector Search",
+      "hybrid search",
+      "lexical"
+     ],
+     "mechanism_markers": 1,
+     "tradeoff_markers": 3,
+     "version_mentions": 1,
+     "cited_version_mentions": 1
+    },
+    "findings": [
+     {
+      "level": "info",
+      "code": "heuristic",
+      "message": "technical depth is a keyword heuristic, not a correctness check",
+      "text": ""
+     }
+    ]
+   },
+   "readability": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "chars": 1168,
+     "sentences": 16,
+     "avg_sentence_words": 10.4,
+     "median_sentence_words": 9.0,
+     "max_sentence_words": 21,
+     "paragraphs": 7,
+     "max_paragraph_chars": 344,
+     "flesch_reading_ease": 58.2,
+     "passive_ratio": 0.06,
+     "hedges_per_100_words": 0.0
+    },
+    "findings": []
+   },
+   "experience": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "experience_claims": 0
+    },
+    "findings": []
+   },
+   "injection": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "injection_sentences": 0,
+     "echoes": 0
+    },
+    "findings": []
+   },
+   "visual": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "applicable": true,
+     "components": 5,
+     "not_mentioned_in_post": [],
+     "passed": true
+    },
+    "findings": []
+   },
+   "confidentiality": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "matches": 0
+    },
+    "findings": []
+   },
+   "mock": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "mock_marker": false
+    },
+    "findings": []
+   }
+  },
+  "findings": [
+   {
+    "dimension": "originality",
+    "level": "info",
+    "code": "reworded_sentence",
+    "message": "sentence closely follows one source sentence",
+    "text": "Hybrid search aggregates different search methods and uses ranking algorithms to return unified results."
+   },
+   {
+    "dimension": "originality",
+    "level": "info",
+    "code": "reworded_sentence",
+    "message": "sentence closely follows one source sentence",
+    "text": "- $rankFusion ranks by position using RRF; $scoreFusion ranks by scores from the input pipelines  ."
+   },
+   {
+    "dimension": "technical_depth",
+    "level": "info",
+    "code": "heuristic",
+    "message": "technical depth is a keyword heuristic, not a correctness check",
+    "text": ""
+   }
+  ],
+  "thresholds": {
+   "orig_ngram": 5,
+   "orig_max_ngram_overlap": 0.15,
+   "orig_max_shared_run": 12,
+   "para_sentence_containment": 0.7,
+   "para_max_ratio": 0.6,
+   "depth_min_score": 0.3,
+   "linkedin_max_chars": 3000,
+   "linkedin_see_more_chars": 1300,
+   "read_max_avg_words": 25,
+   "read_max_sentence_words": 45,
+   "read_max_paragraph_chars": 600,
+   "read_min_flesch": 20.0,
+   "injection_echo_containment": 0.75
+  },
+  "disclaimer": "Automated, rule-based checks only: not independent fact verification, no model self-assessment used as verification. Human review is required before approval.",
+  "evaluator_version": "1"
+ },
+ "cross_check": {
+  "method": "LLM-assisted cross-check (same model family; NOT independent verification)",
+  "counts": {
+   "supported": 13,
+   "opinion_or_framing": 2
+  },
+  "sentences": [
+   {
+    "n": 1,
+    "verdict": "supported",
+    "claim_ids": [
+     "C18"
+    ],
+    "note": "Framing is loosely backed by C18 (vector-based RAG weaknesses) and C20/C21 (hybrid outperforming dense-only); reasonable general statement.",
+    "text": "Vector search alone isn't always enough for RAG."
+   },
+   {
+    "n": 2,
+    "verdict": "opinion_or_framing",
+    "claim_ids": [],
+    "note": "Introductory framing sentence; no factual claim to verify.",
+    "text": "Here's how hybrid search works in MongoDB Atlas."
+   },
+   {
+    "n": 3,
+    "verdict": "supported",
+    "claim_ids": [
+     "C16"
+    ],
+    "note": "Matches the basic Atlas Vector Search RAG flow.",
+    "text": "The basic flow: vectorize the prompt, retrieve similar documents, and pass them with the prompt to the LLM as context [C16]."
+   },
+   {
+    "n": 4,
+    "verdict": "supported",
+    "claim_ids": [
+     "C1"
+    ],
+    "note": "Matches the definition of hybrid search aggregating methods with ranking algorithms.",
+    "text": "Hybrid search aggregates different search methods and uses ranking algorithms to return unified results."
+   },
+   {
+    "n": 5,
+    "verdict": "supported",
+    "claim_ids": [
+     "C1"
+    ],
+    "note": "C1 states $rankFusion and $scoreFusion perform hybrid search.",
+    "text": "$rankFusion and $scoreFusion do this [C1]."
+   },
+   {
+    "n": 6,
+    "verdict": "opinion_or_framing",
+    "claim_ids": [],
+    "note": "Transitional lead-in; no factual claim.",
+    "text": "How they differ:"
+   },
+   {
+    "n": 7,
+    "verdict": "supported",
+    "claim_ids": [
+     "C14"
+    ],
+    "note": "Directly matches C14.",
+    "text": "- $rankFusion ranks by position using RRF; $scoreFusion ranks by scores from the input pipelines [C14]."
+   },
+   {
+    "n": 8,
+    "verdict": "supported",
+    "claim_ids": [
+     "C3",
+     "C2"
+    ],
+    "note": "Formula and fixed constant of 60 both match.",
+    "text": "- RRF is 1 / (r + rank_constant), and the rank_constant is fixed at 60 [C3][C2]."
+   },
+   {
+    "n": 9,
+    "verdict": "supported",
+    "claim_ids": [
+     "C4"
+    ],
+    "note": "C4 lists the three normalization methods for $scoreFusion.",
+    "text": "- $scoreFusion supports none, sigmoid, and minMaxScaler normalization [C4]."
+   },
+   {
+    "n": 10,
+    "verdict": "supported",
+    "claim_ids": [
+     "C5"
+    ],
+    "note": "Normalization is needed because score scales differ; fragment split from sentence 11.",
+    "text": "It's needed because score scales differ, e.g."
+   },
+   {
+    "n": 11,
+    "verdict": "supported",
+    "claim_ids": [
+     "C5"
+    ],
+    "note": "Vector vs BM25 example matches C5.",
+    "text": "vector vs BM25 [C5]."
+   },
+   {
+    "n": 12,
+    "verdict": "supported",
+    "claim_ids": [
+     "C7",
+     "C12"
+    ],
+    "note": "Both recommendations match the claims.",
+    "text": "Practical notes: MongoDB recommends per-query weighting of lexical and vector queries over static weights [C7], and limiting results per sub-pipeline [C12]."
+   },
+   {
+    "n": 13,
+    "verdict": "supported",
+    "claim_ids": [
+     "C15"
+    ],
+    "note": "$rerank after fusion stages can reorder results.",
+    "text": "$rerank can reorder results afterward [C15]."
+   },
+   {
+    "n": 14,
+    "verdict": "supported",
+    "claim_ids": [
+     "C8",
+     "C10"
+    ],
+    "note": "Same-collection restriction and lack of pagination both supported.",
+    "text": "Trade-off: sub-pipelines must run against the same collection [C8], and pagination isn't supported [C10]."
+   },
+   {
+    "n": 15,
+    "verdict": "supported",
+    "claim_ids": [
+     "C11"
+    ],
+    "note": "Version requirements match.",
+    "text": "Versions differ too: $rankFusion needs 8.0+, $scoreFusion 8.3+ [C11]."
+   }
+  ]
+ },
+ "runs": [
+  {
+   "at": "2026-12-09T11:44:40",
+   "steps": [
+    {
+     "step": "research_brief",
+     "seconds": 19.9,
+     "claims": 22,
+     "rejected": 0
+    },
+    {
+     "step": "draft",
+     "seconds": 13.9,
+     "chars": 1168
+    },
+    {
+     "step": "cross_check",
+     "seconds": 9.6,
+     "supported": 13,
+     "opinion_or_framing": 2
+    },
+    {
+     "step": "diagram",
+     "seconds": 6.8,
+     "nodes": 10
+    },
+    {
+     "step": "png",
+     "seconds": 0.0,
+     "error": "KeyError: 'source'"
+    },
+    {
+     "step": "review",
+     "seconds": 0.0,
+     "passed": true
+    },
+    {
+     "step": "quality",
+     "seconds": 0.0,
+     "passed": false
+    },
+    {
+     "step": "translate_zh",
+     "seconds": 9.7
+    },
+    {
+     "step": "hashtags_time",
+     "seconds": 0.0
+    },
+    {
+     "step": "dry_run_preview",
+     "seconds": 0.0,
+     "image_steps": 0
+    }
+   ],
+   "llm_calls": [
+    {
+     "purpose": "research_brief",
+     "seconds": 19.9,
+     "cost_usd": 0.064848,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "post_draft",
+     "seconds": 13.8,
+     "cost_usd": 0.026701999999999997,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "fact_check",
+     "seconds": 9.6,
+     "cost_usd": 0.024038,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "diagram_dsl",
+     "seconds": 6.8,
+     "cost_usd": 0.009948,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "post_translate_zh",
+     "seconds": 9.7,
+     "cost_usd": 0.013682,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    }
+   ],
+   "cost_usd": 0.13922,
+   "seconds": 59.9
+  },
+  {
+   "at": "2026-12-09T11:46:31",
+   "steps": [
+    {
+     "step": "diagram",
+     "seconds": 7.3,
+     "nodes": 10
+    },
+    {
+     "step": "png",
+     "seconds": 4.4,
+     "bytes": 92113
+    },
+    {
+     "step": "review",
+     "seconds": 0.0,
+     "passed": true
+    },
+    {
+     "step": "quality",
+     "seconds": 0.0,
+     "passed": false
+    },
+    {
+     "step": "translate_zh",
+     "seconds": 12.1
+    },
+    {
+     "step": "hashtags_time",
+     "seconds": 0.0
+    },
+    {
+     "step": "dry_run_preview",
+     "seconds": 0.0,
+     "image_steps": 2
+    }
+   ],
+   "llm_calls": [
+    {
+     "purpose": "diagram_dsl",
+     "seconds": 7.3,
+     "cost_usd": 0.0090464,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "post_translate_zh",
+     "seconds": 12.1,
+     "cost_usd": 0.016338,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    }
+   ],
+   "cost_usd": 0.02538,
+   "seconds": 23.8
+  },
+  {
+   "at": "2026-12-09T11:51:01",
+   "steps": [
+    {
+     "step": "review",
+     "seconds": 0.0,
+     "passed": true
+    },
+    {
+     "step": "quality",
+     "seconds": 0.0,
+     "passed": true
+    },
+    {
+     "step": "hashtags_time",
+     "seconds": 0.0
+    },
+    {
+     "step": "dry_run_preview",
+     "seconds": 0.0,
+     "image_steps": 2
+    }
+   ],
+   "llm_calls": [],
+   "cost_usd": 0,
+   "seconds": 0.0
+  },
+  {
+   "at": "2026-12-09T15:16:24",
+   "steps": [
+    {
+     "step": "review",
+     "seconds": 0.0,
+     "passed": true
+    },
+    {
+     "step": "quality",
+     "seconds": 0.0,
+     "passed": true
+    },
+    {
+     "step": "hashtags_time",
+     "seconds": 0.0
+    },
+    {
+     "step": "dry_run_preview",
+     "seconds": 0.0,
+     "image_steps": 2
+    }
+   ],
+   "llm_calls": [],
+   "cost_usd": 0,
+   "seconds": 0.0
+  }
+ ]
+}

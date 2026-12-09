@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block content %}
+<h1>Master Resume（草稿）</h1>
+<p class="small muted">由未合併的知識庫紀錄產生中英文版本；<b>全部仍為未驗證</b>，是給你審閱改寫的工作稿。檔案只寫到 <code>{{ out }}</code>（不進 git、不送外部 AI）。中文版優先使用去重時合併的中文對應紀錄，沒有的標「僅英文，待翻譯」。</p>
+<form method="post" action="/resume/master/build"><button class="primary">產生 / 更新 DOCX + PDF 並做 ATS 解析測試</button></form>
+{% if files %}<p class="small">已產生：{{ files|join(', ') }}</p>{% endif %}
+<h2>年資（重疊期間只算一次）</h2>
+<p>全職 <b>{{ years.full_time_years }}</b> 年｜實習/兼職 {{ years.internship_years }} 年｜若直接相加為 {{ years.naive_sum_years }} 年（去除重疊 {{ years.overlap_months_removed }} 個月）｜計入 {{ years.experiences_counted }} 段，略過 {{ years.experiences_skipped|length }} 段（日期無法解析）</p>
+{% if ats %}<h2>ATS 解析測試（T-07）</h2>
+<table><tr><th>版本</th><th>解析器</th><th>章節</th><th>職稱</th><th>公司</th><th>日期</th><th>條列</th><th>技能</th><th>順序</th><th>異體字</th><th>結果</th></tr>
+{% for lang, a in ats.items() %}{% for p, r in a.parsers.items() %}<tr><td>{{ lang }}</td><td>{{ p }}</td><td>{{ r.headings }}</td><td>{{ r.titles }}</td><td>{{ r.companies }}</td><td>{{ r.dates }}</td><td>{{ r.bullets }}</td><td>{{ r.skills }}</td><td>{{ r.order_ok }}</td><td>{{ r.lookalike_chars }}</td><td>{{ '✅' if r.passed else '❌' }}</td></tr>{% endfor %}{% endfor %}</table>
+<p class="small muted">以 4 個開源文字擷取器測召回率（≥0.95 通過）；不是商業 ATS 的實測。</p>{% endif %}
+<h2>技能矩陣</h2>
+<table><tr><th>技能</th><th>等級</th><th>有紀錄佐證</th><th>狀態</th></tr>
+{% for s in matrix %}<tr><td>{{ s.skill }}</td><td>{{ s.level|zh }}</td><td>{{ s.evidence_records }}</td><td class="small">{{ '需要佐證' if s.evidence_records == 0 else '有紀錄（未驗證）' }}</td></tr>{% endfor %}</table>
+<h2>經歷佐證表</h2>
+<table><tr><th>職稱</th><th>公司</th><th>期間</th><th>成就數</th><th>已驗證</th><th>可用於履歷</th><th>合併的重複</th></tr>
+{% for e in evidence %}<tr><td>{{ e.title }}</td><td>{{ e.company }}</td><td>{{ e.dates }}</td><td>{{ e.achievements }}</td><td>{{ e.verified_achievements }}</td><td>{{ e.allowed_for_resume }}</td><td>{{ e.merged_duplicates }}</td></tr>{% endfor %}</table>
+{% endblock %}

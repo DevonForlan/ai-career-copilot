@@ -64,11 +64,11 @@ def _norm(s: str) -> str:
     return " ".join(re.sub(r"[“”\"'’]", "'", s).lower().split())
 
 
-def build_brief(topic: str, sources: dict[str, str], llm) -> Brief:
+def build_brief(topic: str, sources: dict[str, str], llm, data_level: str = "personal") -> Brief:
     """`sources`: {source_id: extracted text}. `llm`: anything with .complete(LLMRequest) (usually an EgressGate)."""
     docs = "\n\n".join(f"<source id=\"{sid}\">\n{text}\n</source>" for sid, text in sources.items())
     resp = llm.complete(LLMRequest("research_brief", READER_SYSTEM, f"TOPIC: {topic}\n\n{docs}",
-                                   json_schema=BRIEF_SCHEMA, max_tokens=4000))
+                                   json_schema=BRIEF_SCHEMA, max_tokens=4000, data_level=data_level))
     data = json.loads(resp.text)
     claims, rejected = [], []
     for c in data.get("claims", []):
@@ -81,6 +81,7 @@ def build_brief(topic: str, sources: dict[str, str], llm) -> Brief:
 
 
 _CITE = re.compile(r"\[(C\d+)\]")
+_LIST_MARK = re.compile(r"^\s*\(?\d{1,2}[.)]\s+")      # "1. " list markers are not numeric claims
 _RISKY = re.compile(r"\d|\bv\d|\bversion\b|\bpercent\b|\bfaster\b|\bslower\b|\bx\b", re.I)
 _FIRST_PERSON_EXPERIENCE = re.compile(r"\b(?:I|we)\s+(?:deployed|built|migrated|ran|operated|reduced|improved|managed|benchmarked)\b", re.I)
 
@@ -99,13 +100,25 @@ class Review:
         return asdict(self)
 
 
+def split_sentences(text: str) -> list[str]:
+    """Sentence split that keeps numbered-list markers ("1.", "2)") attached to their item."""
+    parts = [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", text) if s.strip()]
+    out: list[str] = []
+    for s in parts:
+        if out and re.fullmatch(r"\(?\d{1,2}[.)]", out[-1]):
+            out[-1] = f"{out[-1]} {s}"
+        else:
+            out.append(s)
+    return out
+
+
 def review_draft(draft: str, brief: Brief, sources: dict[str, str], denylist: list[str] | None = None,
                  verified_experience_phrases: list[str] | None = None, max_chars: int = 3000) -> Review:
     ids = {c.id for c in brief.claims}
     body = draft.split("References")[0]
-    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", body) if s.strip()]
+    sentences = split_sentences(body)
     unresolved = sorted({m for m in _CITE.findall(draft) if m not in ids})
-    risky = [s for s in sentences if _RISKY.search(_CITE.sub("", s)) and not _CITE.search(s)
+    risky = [s for s in sentences if _RISKY.search(_LIST_MARK.sub("", _CITE.sub("", s))) and not _CITE.search(s)
              and not s.startswith("#")]
     allowed = [p.lower() for p in verified_experience_phrases or []]
     exp = [s for s in sentences if _FIRST_PERSON_EXPERIENCE.search(s) and not any(p in s.lower() for p in allowed)]

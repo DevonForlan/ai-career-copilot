@@ -2,6 +2,24 @@
 
 格式：`AC-<phase>.<n>` — Given / When / Then。標 ✅ 者已有 Phase 0 自動化測試覆蓋（測試名稱見括號）。
 
+## 2026-12-09 第四輪驗收證據
+
+| 項目 | 證據 | 狀態 |
+|---|---|---|
+| 真實 LLM 端到端（公開資料） | 6 篇 `claude_cli` 產生（`docs/test_articles/README.md` 每篇成本/耗時/步驟）；`test_pipeline_end_to_end_offline`（離線重現、全部請求為 public、可續跑、匯出完整） | ✅ |
+| 來源探索與 SSRF | `test_check_url_refuses*`、`test_redirect_to_private_address_refused`、`test_discover_*`、`test_sanitize_public_replaces_example_secrets`、`test_vendor_github_org_is_not_independent_of_vendor` | ✅ |
+| 品質門檻（T-06） | `tests/test_quality.py`（16 組、holdout ≥0.96）；`run_review` 以 quality 為門檻；`test_revision_notes_are_built_from_deterministic_findings`、`test_list_markers_are_not_numeric_claims` | ✅ |
+| Prompt injection | `test_injected_source_cannot_become_a_cited_claim` + quality 的 injection 面向 | ✅ |
+| 核准與版本 | `test_draft_versions_kept_and_edit_invalidates_approval`、`test_preview_dry_run_never_requires_or_grants_approval` | ✅ |
+| 一鍵產生 UI | `test_one_click_pipeline_runs_in_background_with_mock`、`test_round4_pages_render`、`test_ops_labels_never_claim_linkedin_real_without_token` | ✅ |
+| 去重可復原 | `test_dedupe_reversible_and_never_verifies`、`test_rules_only_run_never_auto_applies`；實際 39 組 → 26 自動合併 / 13 待審 | ✅ |
+| OCR | 合成 PDF 準確率 0.97–1.0；實際掃描履歷 2 頁 33 行（只記錄計數）；`test_ocr_quality_flags` | ✅ |
+| Master Resume + ATS（T-07） | `test_master_years_docx_and_zh_twin`、`test_parse_ym_and_union`、`test_ats_check_flags_lookalike_characters`；實際中英 × 4 解析器通過 | ✅ |
+| JD 標註/匹配 | `tests/test_jd_annotations.py`（63 筆、dev/test F1 門檻）；`test_remote_scope_regions`（rubric-v4） | ✅（使用者偏好標註 T-05 ◐） |
+| 求職流程 E2E | `scripts/e2e_application.py`：3 個真實職缺、合成人設，狀態停在 preparing；`test_coach_star_accepts_explicit_labels` | ✅ |
+| 每日背景流程 | `test_runner_resumes_retries_and_logs`、`test_runner_lock_prevents_overlap`、`test_daily_draft_off_by_default`；Task Scheduler 實測 exit 0、271 秒、無視窗 | ✅ |
+| Zip bomb / commit 閘門 | `test_zip_bomb_member_refused`、`test_zip_traversal_names_never_written_to_disk`、`test_commit_gate_patterns` | ✅ |
+
 ## 2026-12-07 驗收證據（Phase 1–5 可操作版本）
 
 | AC | 證據 |

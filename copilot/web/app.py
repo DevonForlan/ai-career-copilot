@@ -673,6 +673,8 @@ def create_app(db_path: str | Path | None = None) -> FastAPI:
 
     from copilot.web import extra                    # newer pages (insights, coach, premium, integrations, ...)
     extra.register(app, tpl=tpl, conn=conn, page=page, back=back, db_path=db_path)
+    from copilot.web import r4
+    r4.register(app, tpl=tpl, conn=conn, page=page, back=back, db_path=db_path)
     return app
 
 

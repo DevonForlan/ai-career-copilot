@@ -2,6 +2,34 @@
 
 需要使用者本人提供、決定或授權的事項，以及待驗證的技術問題。完成後移到最下方「已關閉」並註明日期。
 
+## A0. 第四輪（2026-12-09，Issue #2 comment 7538519559）逐項狀態
+
+| 項目 | 狀態 | 證據 |
+|---|---|---|
+| Claude Code CLI 真實文章生成 E2E | **DONE** | `claude_cli`（claude-sonnet-5-5）真實產生 6 篇；每步耗時/成本記錄在 `docs/test_articles/*/checks.json`；合計 US$1.16 |
+| 自動多來源搜尋 | **DONE** | `content/discovery.py`：官方 sitemap + GitHub Releases + arXiv + RSS；去重、日期/版本、權威分數、組織獨立性；SSRF 防護與測試 |
+| ≥5 篇 MongoDB × AI 英文測試貼文＋配圖 | **DONE** | 6 篇（`docs/test_articles/`），全部有 PNG 技術圖、alt text、繁中對照、hashtags、來源與逐字引述；5 篇通過所有自動門檻，1 篇（#4）仍未通過（保留為失敗案例） |
+| 來源獨立性 | **PARTIAL** | 3/6 篇有 2 個獨立組織（MongoDB + arXiv）；#2/#4/#5 只有 MongoDB 官方來源，已標 ⚠️ |
+| 技術正確性/引用/原創性查證 | **DONE（自動）/ 需人工** | quote 逐字比對、引用解析、quality.py 9 面向；LLM 交叉查核標示非獨立；人工審閱仍必要 |
+| T-06 原創性門檻 | **DONE（合成資料）** | 16 組標註對；holdout 52/54；`docs/research/ARTICLE_QUALITY_EVAL.md`；建議再用 ~10 篇真實草稿人工判定 |
+| 一鍵主題 → 完整審查稿（UI） | **DONE** | `/content/ideas` 一鍵產生、`/tasks/{id}` 進度/取消/重試；版本保留 20 版；編輯使核准失效（測試） |
+| 生成式圖片 adapter | **BLOCKED（不購買）** | 維持可驗證的技術圖（DSL→SVG→PNG）；未購買任何服務 |
+| 履歷去重 | **DONE（待你審核 13 組）** | 本機多語 embedding + 規則；39 組 → 自動合併 26（可復原）、待審 13：`/kb/dedupe` |
+| 掃描 PDF OCR | **DONE** | Windows 內建 OCR（本機）：2 頁、33 行、0 行低信心；合成樣本準確率 0.97–1.0 |
+| Master Resume（中英、技能矩陣、佐證表、年資） | **DONE（草稿，全部未驗證）** | `private/master_resume/`；全職 6.0 年 / 實習 1.3 年（直接相加 12.4，重疊 77 個月只算一次）；16 技能中 12 個有紀錄佐證 |
+| DOCX/PDF + ATS（T-07） | **DONE** | 中英 × 4 解析器全部通過；修正 PDF 康熙部首與連字問題 |
+| JD 標註 ≥50 + precision/recall | **DONE（AI 輔助標註）** | 63 筆（dev 41 / test 22）、rules:v2；`docs/research/JD_ANNOTATION_REPORT.md`；**不是你的偏好標註** |
+| 匹配校準 | **PARTIAL** | rules:v2 + rubric-v4（EMEA 修正）；你的「適合/不適合」標註仍需 ≥50 筆（T-05） |
+| 完整求職流程 ≥3 職缺 | **DONE（合成人設）** | `scripts/e2e_application.py` → `docs/test_runs/application_e2e/`：3 個真實公開職缺，追蹤→履歷→求職信（0 無依據句）→應徵包→面試題＋回饋；狀態停在「準備中」，**未投遞** |
+| 面試教練改進 | **DONE** | STAR rules-v2（明確標籤、更多動詞）；E2E 發現並修正 |
+| 每日排程與背景執行 | **DONE** | `copilot/ops/runner.py` + Task Scheduler（pythonw，無視窗）；實測 271 秒 exit 0 |
+| 狀態標示（真實/Mock/未授權/待處理） | **DONE** | `/ops` |
+| 操作手冊 | **DONE** | `docs/OPERATIONS_MANUAL.md` |
+| 安全回歸 | **DONE** | SSRF（含重新導向）、prompt injection、egress、CSRF/Host、zip bomb、commit 閘門、核准 hash、冪等：`tests/test_security_r4.py` 等 |
+| LinkedIn 匯出 zip 再檢查 | **BLOCKED（本人）** | 下載資料夾與 `private/` 2026-12-09 仍無 |
+| Gmail / Calendar | **PARTIAL（維持 mock/.ics）** | 依 Issue 要求不做真實整合 |
+| Premium/InMail 策略 | **PARTIAL** | 帳本與方案矩陣不變；未取得你的方案資訊，不編造數據 |
+
 ## A. 待辦狀態（2026-12-07 第三輪：CC 盡可能代為處理；只剩本人才能做的步驟）
 
 狀態：**DONE** 已完成並有實證｜**PARTIAL** 系統端完成、剩本人步驟或資料｜**BLOCKED** 只有本人能解除。
@@ -30,9 +58,9 @@
 | T-02 | `http://localhost` redirect 是否被 LinkedIn 接受 | 建立 App 時測試；不行則用官方 token generator | 4 |
 | T-03 | `GET /rest/posts/{urn}` 僅 `w_member_social` 是否可讀（可改善對帳） | 真實呼叫 | 4 |
 | T-04 | 真實每日限額（Developer Portal Analytics） | 觀察 | 4 |
-| T-05 | 規則式 JD 解析與 rubric 校準 | `/insights` 標註介面 + AUC/門檻報告已完成；需你標註 ≥50 筆 | 2 |
-| T-06 | 原創性門檻校準 | 10 組人工判定 | 3 |
-| T-07 | RenderCV PDF 的 ATS 可解析性（關閉 icons 後） | 2 種開源解析器 | 5 |
+| T-05 | 規則式 JD 解析與 rubric 校準 | 第四輪：63 筆 AI 輔助技術標註、rules:v2（test F1：required 0.807、any 0.920、min_years 0.846）；**你的偏好標註**仍需 ≥50 筆（`/insights`） | 2 |
+| T-06 | 原創性門檻校準 | **DONE（合成）**：16 組、holdout 52/54；quality.py 接入審查；待補 ~10 篇真實草稿人工判定 | 3 |
+| T-07 | Master Resume DOCX/PDF 的 ATS 可解析性 | **DONE**：4 種開源解析器 × 中英版全部通過（召回 ≥0.95、異體字 0） | 5 |
 | T-08 | SQLCipher Windows wheel 是否含 FTS5（若改用 DB 加密） | 安裝測試 | 10 |
 | T-09 | Python TLS（ind.nl 憑證錯誤）→ `truststore` | 已在 jobs/content 抓取注入 truststore；ind.nl 未測 | 7 |
 | T-10 | LinkedIn 「see more」截斷長度 | 真實測試貼文 | 4 |

@@ -1,0 +1,632 @@
+{
+ "review": {
+  "unresolved_citations": [],
+  "uncited_risky_sentences": [],
+  "experience_claims": [],
+  "confidentiality": [],
+  "originality": {
+   "max_overlap": 0.02,
+   "worst_source": "S10",
+   "longest_shared_run": 7,
+   "passed": true
+  },
+  "char_count": 1286,
+  "passed": true,
+  "visual_consistency": {
+   "components": 6,
+   "not_mentioned_in_post": [],
+   "passed": true
+  },
+  "quality": {
+   "passed": true,
+   "reasons": [],
+   "scores": {
+    "facts": 1.0,
+    "originality": 0.708,
+    "technical_depth": 0.55,
+    "readability": 1.0,
+    "experience": 1.0,
+    "injection": 1.0,
+    "visual": 1.0,
+    "confidentiality": 1.0,
+    "mock": 1.0
+   },
+   "evaluator_version": "1"
+  }
+ },
+ "quality": {
+  "passed": true,
+  "reasons": [],
+  "scores": {
+   "facts": 1.0,
+   "originality": 0.708,
+   "technical_depth": 0.55,
+   "readability": 1.0,
+   "experience": 1.0,
+   "injection": 1.0,
+   "visual": 1.0,
+   "confidentiality": 1.0,
+   "mock": 1.0
+  },
+  "dimensions": {
+   "facts": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "citations": 9,
+     "unresolved": [],
+     "bad_quotes": [],
+     "uncited_risky_sentences": 0,
+     "unsupported_numbers": []
+    },
+    "findings": []
+   },
+   "originality": {
+    "score": 0.708,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "max_overlap": 0.021,
+     "worst_source": "S10",
+     "longest_shared_run": 7,
+     "eligible_sentences": 10,
+     "paraphrase_ratio": 0.2,
+     "max_sentence_containment": 0.75,
+     "passed_guard": true
+    },
+    "findings": [
+     {
+      "level": "info",
+      "code": "reworded_sentence",
+      "message": "sentence closely follows one source sentence",
+      "text": "Voyage AI's embedding and reranking models can now run on AWS infrastructure, though it is still a public preview  ."
+     },
+     {
+      "level": "info",
+      "code": "reworded_sentence",
+      "message": "sentence closely follows one source sentence",
+      "text": "Mastra v1.28 can now run hybrid search, pre-filtering and native reranking in one query against the collection you already have, with no duplicate or sync job  ."
+     }
+    ]
+   },
+   "technical_depth": {
+    "score": 0.55,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "technical_terms": [
+      "AWS",
+      "MongoDB",
+      "MongoDB Atlas",
+      "Vector Search",
+      "\\$vectorSearch",
+      "hybrid search",
+      "pre-filter(?:ing)?"
+     ],
+     "mechanism_markers": 0,
+     "tradeoff_markers": 1,
+     "version_mentions": 2,
+     "cited_version_mentions": 2
+    },
+    "findings": [
+     {
+      "level": "info",
+      "code": "heuristic",
+      "message": "technical depth is a keyword heuristic, not a correctness check",
+      "text": ""
+     },
+     {
+      "level": "warning",
+      "code": "no_mechanism",
+      "message": "no explanation of how/why something works",
+      "text": ""
+     }
+    ]
+   },
+   "readability": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "chars": 1286,
+     "sentences": 13,
+     "avg_sentence_words": 15.2,
+     "median_sentence_words": 16,
+     "max_sentence_words": 29,
+     "paragraphs": 6,
+     "max_paragraph_chars": 401,
+     "flesch_reading_ease": 60.9,
+     "passive_ratio": 0.0,
+     "hedges_per_100_words": 0.0
+    },
+    "findings": []
+   },
+   "experience": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "experience_claims": 0
+    },
+    "findings": []
+   },
+   "injection": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "injection_sentences": 0,
+     "echoes": 0
+    },
+    "findings": []
+   },
+   "visual": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "applicable": true,
+     "components": 6,
+     "not_mentioned_in_post": [],
+     "passed": true
+    },
+    "findings": []
+   },
+   "confidentiality": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "matches": 0
+    },
+    "findings": []
+   },
+   "mock": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "mock_marker": false
+    },
+    "findings": []
+   }
+  },
+  "findings": [
+   {
+    "dimension": "originality",
+    "level": "info",
+    "code": "reworded_sentence",
+    "message": "sentence closely follows one source sentence",
+    "text": "Voyage AI's embedding and reranking models can now run on AWS infrastructure, though it is still a public preview  ."
+   },
+   {
+    "dimension": "originality",
+    "level": "info",
+    "code": "reworded_sentence",
+    "message": "sentence closely follows one source sentence",
+    "text": "Mastra v1.28 can now run hybrid search, pre-filtering and native reranking in one query against the collection you already have, with no duplicate or sync job  ."
+   },
+   {
+    "dimension": "technical_depth",
+    "level": "info",
+    "code": "heuristic",
+    "message": "technical depth is a keyword heuristic, not a correctness check",
+    "text": ""
+   },
+   {
+    "dimension": "technical_depth",
+    "level": "warning",
+    "code": "no_mechanism",
+    "message": "no explanation of how/why something works",
+    "text": ""
+   }
+  ],
+  "thresholds": {
+   "orig_ngram": 5,
+   "orig_max_ngram_overlap": 0.15,
+   "orig_max_shared_run": 12,
+   "para_sentence_containment": 0.7,
+   "para_max_ratio": 0.6,
+   "depth_min_score": 0.3,
+   "linkedin_max_chars": 3000,
+   "linkedin_see_more_chars": 1300,
+   "read_max_avg_words": 25,
+   "read_max_sentence_words": 45,
+   "read_max_paragraph_chars": 600,
+   "read_min_flesch": 20.0,
+   "injection_echo_containment": 0.75
+  },
+  "disclaimer": "Automated, rule-based checks only: not independent fact verification, no model self-assessment used as verification. Human review is required before approval.",
+  "evaluator_version": "1"
+ },
+ "cross_check": {
+  "method": "LLM-assisted cross-check (same model family; NOT independent verification)",
+  "counts": {
+   "opinion_or_framing": 4,
+   "supported": 8,
+   "partially_supported": 1
+  },
+  "sentences": [
+   {
+    "n": 1,
+    "verdict": "opinion_or_framing",
+    "claim_ids": [],
+    "note": "Rhetorical opening question; no factual claim.",
+    "text": "Want semantic search and reranking over data that already lives in MongoDB Atlas?"
+   },
+   {
+    "n": 2,
+    "verdict": "opinion_or_framing",
+    "claim_ids": [],
+    "note": "Transitional framing.",
+    "text": "Here is how the pieces fit."
+   },
+   {
+    "n": 3,
+    "verdict": "supported",
+    "claim_ids": [
+     "C1"
+    ],
+    "note": "Models available on AWS in public preview; 'run on AWS infrastructure' is a fair paraphrase.",
+    "text": "Voyage AI's embedding and reranking models can now run on AWS infrastructure, though it is still a public preview [C1]."
+   },
+   {
+    "n": 4,
+    "verdict": "supported",
+    "claim_ids": [
+     "C2"
+    ],
+    "note": "Matches both options: AWS-scoped key or Automated Embedding, with no pipelines, keys or endpoints to manage.",
+    "text": "There are two ways in: call the API with a key limited to AWS, or switch on Automated Embedding in Vector Search and skip managing pipelines, keys and endpoints [C2]."
+   },
+   {
+    "n": 5,
+    "verdict": "supported",
+    "claim_ids": [
+     "C8"
+    ],
+    "note": "Configure a text field and a Voyage AI model; MongoDB handles embeddings.",
+    "text": "In the automated route, you point to a text field and choose a Voyage model, and MongoDB creates the vectors [C8]."
+   },
+   {
+    "n": 6,
+    "verdict": "opinion_or_framing",
+    "claim_ids": [],
+    "note": "Rhetorical transition question.",
+    "text": "Using a different model family?"
+   },
+   {
+    "n": 7,
+    "verdict": "supported",
+    "claim_ids": [
+     "C9"
+    ],
+    "note": "BYOC works with manual embeddings, allowing non-Voyage models.",
+    "text": "BYOC accepts embeddings you generate yourself, so non-Voyage models work [C9]."
+   },
+   {
+    "n": 8,
+    "verdict": "opinion_or_framing",
+    "claim_ids": [],
+    "note": "Framing statement introducing the next point.",
+    "text": "The bigger shift is what goes away."
+   },
+   {
+    "n": 9,
+    "verdict": "supported",
+    "claim_ids": [
+     "C14"
+    ],
+    "note": "Keeping the retrieval copy current was the developer's responsibility before.",
+    "text": "Previously, someone had to keep a separate retrieval copy current [C14]."
+   },
+   {
+    "n": 10,
+    "verdict": "partially_supported",
+    "claim_ids": [
+     "C7"
+    ],
+    "note": "Claim says Hybrid Search works together with Automated Embedding, BYOC, pre-filtering and Native Reranking over the existing collection with no separate copy or sync job. 'In one query' and the Mastra v1.28 attribution are in the claim summary, but the quote does not mention Mastra v1.28 or 'one query'.",
+    "text": "Mastra v1.28 can now run hybrid search, pre-filtering and native reranking in one query against the collection you already have, with no duplicate or sync job [C7]."
+   },
+   {
+    "n": 11,
+    "verdict": "supported",
+    "claim_ids": [
+     "C11"
+    ],
+    "note": "filterFields narrow candidates inside $vectorSearch and apply the same filter to keyword results.",
+    "text": "Two handy details: fields declared in filterFields narrow the candidates inside $vectorSearch and also constrain keyword matches [C11]."
+   },
+   {
+    "n": 12,
+    "verdict": "supported",
+    "claim_ids": [
+     "C12"
+    ],
+    "note": "Search text can be passed directly and MongoDB generates the embedding.",
+    "text": "You can also hand over plain search text and let MongoDB embed it for the query [C12]."
+   },
+   {
+    "n": 13,
+    "verdict": "supported",
+    "claim_ids": [
+     "C13"
+    ],
+    "note": "Requires Atlas cluster version 9.0 with reranking enabled; 'trade-off' is framing.",
+    "text": "Trade-off to plan for: native reranking requires an Atlas cluster on version 9.0 with reranking enabled [C13]."
+   }
+  ]
+ },
+ "runs": [
+  {
+   "at": "2026-12-09T11:51:01",
+   "steps": [
+    {
+     "step": "png",
+     "seconds": 3.3,
+     "bytes": 111371
+    },
+    {
+     "step": "review",
+     "seconds": 0.1,
+     "passed": false
+    },
+    {
+     "step": "quality",
+     "seconds": 0.0,
+     "passed": false
+    },
+    {
+     "step": "translate_zh",
+     "seconds": 11.8
+    },
+    {
+     "step": "hashtags_time",
+     "seconds": 0.0
+    },
+    {
+     "step": "dry_run_preview",
+     "seconds": 0.0,
+     "image_steps": 2
+    }
+   ],
+   "llm_calls": [
+    {
+     "purpose": "post_translate_zh",
+     "seconds": 11.8,
+     "cost_usd": 0.014026900000000002,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    }
+   ],
+   "cost_usd": 0.01403,
+   "seconds": 15.2
+  },
+  {
+   "at": "2026-12-09T11:57:06",
+   "steps": [
+    {
+     "step": "review",
+     "seconds": 0.0,
+     "passed": false
+    },
+    {
+     "step": "quality",
+     "seconds": 0.0,
+     "passed": false
+    },
+    {
+     "step": "auto_revision",
+     "t0": 1796788626.815617
+    }
+   ],
+   "llm_calls": [],
+   "cost_usd": 0,
+   "revision_requested": [
+    "Cite a claim for, or remove: \"Check your cluster version before planning around it.\"",
+    "Too close to the source wording; explain it in your own words and structure: \"Voyage AI by MongoDB models are in public preview on AWS, through the Embedding and Reranking API Service and Automated Embedding in Atlas Vector Search  . | Wi\"",
+    "Too close to the source wording; explain it in your own words and structure: \"Voyage AI by MongoDB models are in public preview on AWS, through the Embedding and Reranking API Service and Automated Embedding in Atlas Vector Search  .\"",
+    "Too close to the source wording; explain it in your own words and structure: \"With Automated Embedding, you configure a text field and a Voyage AI model, and MongoDB handles the embeddings  .\"",
+    "Too close to the source wording; explain it in your own words and structure: \"The inference cloud provider can also be changed after index creation without application code changes  .\"",
+    "Too close to the source wording; explain it in your own words and structure: \"On the retrieval side, Mastra v1.28 combines hybrid search, Automated Embedding, BYOC, pre-filtering, and native reranking in a single query over an existing co\"",
+    "Too close to the source wording; explain it in your own words and structure: \"Pre-filtering narrows candidates inside $vectorSearch using fields declared in filterFields  .\""
+   ]
+  },
+  {
+   "at": "2026-12-09T11:58:01",
+   "steps": [
+    {
+     "step": "cross_check",
+     "seconds": 11.2,
+     "opinion_or_framing": 3,
+     "supported": 12
+    },
+    {
+     "step": "diagram",
+     "seconds": 8.0,
+     "nodes": 12
+    },
+    {
+     "step": "png",
+     "seconds": 4.2,
+     "bytes": 129749
+    },
+    {
+     "step": "review",
+     "seconds": 0.0,
+     "passed": false
+    },
+    {
+     "step": "quality",
+     "seconds": 0.0,
+     "passed": false
+    },
+    {
+     "step": "translate_zh",
+     "seconds": 13.1
+    },
+    {
+     "step": "hashtags_time",
+     "seconds": 0.0
+    },
+    {
+     "step": "dry_run_preview",
+     "seconds": 0.0,
+     "image_steps": 2
+    }
+   ],
+   "llm_calls": [
+    {
+     "purpose": "fact_check",
+     "seconds": 11.2,
+     "cost_usd": 0.023025499999999997,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "diagram_dsl",
+     "seconds": 7.9,
+     "cost_usd": 0.0101984,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "post_translate_zh",
+     "seconds": 13.1,
+     "cost_usd": 0.0162369,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    }
+   ],
+   "cost_usd": 0.04946,
+   "seconds": 36.5
+  },
+  {
+   "at": "2026-12-09T15:13:18",
+   "steps": [
+    {
+     "step": "diagram",
+     "seconds": 6.9,
+     "nodes": 10
+    },
+    {
+     "step": "png",
+     "seconds": 5.7,
+     "bytes": 108537
+    },
+    {
+     "step": "review",
+     "seconds": 0.0,
+     "passed": false
+    },
+    {
+     "step": "quality",
+     "seconds": 0.0,
+     "passed": false
+    },
+    {
+     "step": "auto_revision",
+     "t0": 1796800398.1635582
+    }
+   ],
+   "llm_calls": [
+    {
+     "purpose": "diagram_dsl",
+     "seconds": 6.9,
+     "cost_usd": 0.0097984,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    }
+   ],
+   "cost_usd": 0.0098,
+   "revision_requested": [
+    "Cite a claim for, or remove: \"Trade-off: native reranking needs an Atlas cluster on version 9.0 with reranking enabled.\"",
+    "Cite a claim for, or remove (uncited number): \"Trade-off: native reranking needs an Atlas cluster on version 9.0 with reranking enabled.\"",
+    "Too close to the source wording; explain it in your own words and structure: \"Voyage AI models from MongoDB are in public preview on AWS.\"",
+    "Too close to the source wording; explain it in your own words and structure: \"You can reach them through a hosted API or through Automated Embedding in Atlas Vector Search  .\"",
+    "Too close to the source wording; explain it in your own words and structure: \"If you prefer another model family, BYOC lets you supply your own embeddings  .\"",
+    "Too close to the source wording; explain it in your own words and structure: \"Pre-filtering trims candidates inside $vectorSearch using the fields you list in filterFields, and the same filter applies to keyword results  .\"",
+    "Too close to the source wording; explain it in your own words and structure: \"Mastra v1.28 chains these with hybrid search and native reranking in one query over your existing collection, with no sync job  .\""
+   ]
+  },
+  {
+   "at": "2026-12-09T15:14:19",
+   "steps": [
+    {
+     "step": "cross_check",
+     "seconds": 9.1,
+     "opinion_or_framing": 4,
+     "supported": 8,
+     "partially_supported": 1
+    },
+    {
+     "step": "diagram",
+     "seconds": 15.6,
+     "nodes": 10
+    },
+    {
+     "step": "png",
+     "seconds": 4.2,
+     "bytes": 102552
+    },
+    {
+     "step": "review",
+     "seconds": 0.0,
+     "passed": true
+    },
+    {
+     "step": "quality",
+     "seconds": 0.0,
+     "passed": true
+    },
+    {
+     "step": "translate_zh",
+     "seconds": 15.7
+    },
+    {
+     "step": "hashtags_time",
+     "seconds": 0.0
+    },
+    {
+     "step": "dry_run_preview",
+     "seconds": 0.0,
+     "image_steps": 2
+    }
+   ],
+   "llm_calls": [
+    {
+     "purpose": "fact_check",
+     "seconds": 9.1,
+     "cost_usd": 0.0218315,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "diagram_dsl",
+     "seconds": 6.8,
+     "cost_usd": 0.0097564,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "diagram_dsl",
+     "seconds": 8.8,
+     "cost_usd": 0.0139344,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "post_translate_zh",
+     "seconds": 15.7,
+     "cost_usd": 0.0224789,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    }
+   ],
+   "cost_usd": 0.068,
+   "seconds": 44.6
+  }
+ ]
+}

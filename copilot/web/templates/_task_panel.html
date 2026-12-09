@@ -1,0 +1,14 @@
+{% if not job %}<p class="muted">找不到工作 {{ jid }}（伺服器重啟後記憶體中的工作清單會清空；貼文本身已保存）。</p>
+{% else %}
+<p><b>{{ job.topic }}</b> <span class="pill">{{ {'running':'執行中','done':'完成','failed':'失敗','cancelled':'已取消'}[job.state] }}</span>
+{% if job.provider %}<span class="pill">{{ job.provider }}</span>{% endif %}</p>
+<ol class="small">{% for s in job.steps %}<li>{{ s.step }} <span class="muted">({{ s.t }} s)</span></li>{% endfor %}</ol>
+{% if job.state == 'running' %}<form method="post" action="/tasks/{{ jid }}/cancel"><button>取消</button></form>{% endif %}
+{% if job.error %}<p class="err">{{ job.error }}</p>{% endif %}
+{% if job.state in ('failed','cancelled') and job.kind == 'pipeline' %}<form method="post" action="/tasks/{{ jid }}/retry"><button class="primary">重試（從中斷處續跑）</button></form>{% endif %}
+{% if job.result %}
+  {% if job.kind == 'pipeline' %}<p>貼文 <a href="/content/{{ job.result.post_id }}">#{{ job.result.post_id }}</a>：{{ job.result.state|zh }}；
+  自動審查 {{ '通過' if job.result.passed else '有問題（請看貼文頁）' }}；成本 US${{ job.result.cost_usd }}。<b>尚未核准，不會發布。</b></p>
+  {% else %}<pre class="small">{{ job.result|tojson(indent=1) }}</pre>{% endif %}
+{% endif %}
+{% endif %}

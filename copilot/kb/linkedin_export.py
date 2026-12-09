@@ -61,6 +61,10 @@ class ImportReport:
         return self.__dict__
 
 
+MAX_MEMBER_BYTES = 100 * 1024 * 1024       # one CSV (LinkedIn exports are far smaller)
+MAX_TOTAL_BYTES = 400 * 1024 * 1024
+
+
 def sha256_file(p: Path) -> str:
     h = hashlib.sha256()
     with open(p, "rb") as f:
@@ -106,9 +110,16 @@ def _read_csvs(path: Path) -> dict[str, list[dict]]:
         for f in path.rglob("*.csv"):
             parse(f.name, f.read_bytes())
     else:
-        with zipfile.ZipFile(path) as z:
+        with zipfile.ZipFile(path) as z:            # read in memory only: members are never extracted to disk
+            total = 0
             for info in z.infolist():
                 if info.filename.lower().endswith(".csv") and not info.is_dir():
+                    # zip-bomb guards: per-file and total uncompressed size, and compression ratio
+                    if info.file_size > MAX_MEMBER_BYTES or (info.compress_size and info.file_size / info.compress_size > 200):
+                        raise ValueError(f"archive member too large or over-compressed: {Path(info.filename).name}")
+                    total += info.file_size
+                    if total > MAX_TOTAL_BYTES:
+                        raise ValueError("archive CSV content exceeds size limit")
                     parse(info.filename, z.read(info))
     return out
 

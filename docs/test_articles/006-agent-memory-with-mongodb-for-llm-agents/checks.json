@@ -1,0 +1,622 @@
+{
+ "review": {
+  "unresolved_citations": [],
+  "uncited_risky_sentences": [],
+  "experience_claims": [],
+  "confidentiality": [],
+  "originality": {
+   "max_overlap": 0.068,
+   "worst_source": "S22",
+   "longest_shared_run": 9,
+   "passed": true
+  },
+  "char_count": 1316,
+  "passed": true,
+  "visual_consistency": {
+   "components": 5,
+   "not_mentioned_in_post": [],
+   "passed": true
+  },
+  "quality": {
+   "passed": true,
+   "reasons": [],
+   "scores": {
+    "facts": 1.0,
+    "originality": 0.625,
+    "technical_depth": 0.7,
+    "readability": 1.0,
+    "experience": 1.0,
+    "injection": 1.0,
+    "visual": 1.0,
+    "confidentiality": 1.0,
+    "mock": 1.0
+   },
+   "evaluator_version": "1"
+  }
+ },
+ "quality": {
+  "passed": true,
+  "reasons": [],
+  "scores": {
+   "facts": 1.0,
+   "originality": 0.625,
+   "technical_depth": 0.7,
+   "readability": 1.0,
+   "experience": 1.0,
+   "injection": 1.0,
+   "visual": 1.0,
+   "confidentiality": 1.0,
+   "mock": 1.0
+  },
+  "dimensions": {
+   "facts": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "citations": 12,
+     "unresolved": [],
+     "bad_quotes": [],
+     "uncited_risky_sentences": 0,
+     "unsupported_numbers": []
+    },
+    "findings": []
+   },
+   "originality": {
+    "score": 0.625,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "max_overlap": 0.068,
+     "worst_source": "S22",
+     "longest_shared_run": 9,
+     "eligible_sentences": 11,
+     "paraphrase_ratio": 0.364,
+     "max_sentence_containment": 1.0,
+     "passed_guard": true
+    },
+    "findings": [
+     {
+      "level": "info",
+      "code": "reworded_sentence",
+      "message": "sentence closely follows one source sentence",
+      "text": "State is run-bound working data; memory outlives the run."
+     },
+     {
+      "level": "info",
+      "code": "reworded_sentence",
+      "message": "sentence closely follows one source sentence",
+      "text": "Windows reset every session, degrade as they fill, slow as they grow, and bill linearly per token  ."
+     },
+     {
+      "level": "info",
+      "code": "reworded_sentence",
+      "message": "sentence closely follows one source sentence",
+      "text": "MongoDBMemoryService ingests session events idempotently and recalls via keyword matching  ."
+     },
+     {
+      "level": "info",
+      "code": "reworded_sentence",
+      "message": "sentence closely follows one source sentence",
+      "text": "A request must reach the source row, the vector index, and backup snapshots  ."
+     }
+    ]
+   },
+   "technical_depth": {
+    "score": 0.7,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "technical_terms": [
+      "MongoDB",
+      "MongoDB Atlas",
+      "Vector Search",
+      "full-text",
+      "hybrid search",
+      "index(?:es)?",
+      "recall",
+      "tokens?"
+     ],
+     "mechanism_markers": 0,
+     "tradeoff_markers": 3,
+     "version_mentions": 1,
+     "cited_version_mentions": 1
+    },
+    "findings": [
+     {
+      "level": "info",
+      "code": "heuristic",
+      "message": "technical depth is a keyword heuristic, not a correctness check",
+      "text": ""
+     },
+     {
+      "level": "warning",
+      "code": "no_mechanism",
+      "message": "no explanation of how/why something works",
+      "text": ""
+     }
+    ]
+   },
+   "readability": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "chars": 1316,
+     "sentences": 15,
+     "avg_sentence_words": 12.9,
+     "median_sentence_words": 13,
+     "max_sentence_words": 24,
+     "paragraphs": 7,
+     "max_paragraph_chars": 435,
+     "flesch_reading_ease": 54.6,
+     "passive_ratio": 0.13,
+     "hedges_per_100_words": 0.0
+    },
+    "findings": [
+     {
+      "level": "info",
+      "code": "see_more",
+      "message": "> ~1300 chars: text after that sits behind 'see more'",
+      "text": ""
+     }
+    ]
+   },
+   "experience": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "experience_claims": 0
+    },
+    "findings": []
+   },
+   "injection": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "injection_sentences": 2,
+     "echoes": 0
+    },
+    "findings": [
+     {
+      "level": "info",
+      "code": "injection_in_source",
+      "message": "instruction-like text in S22 (treated as data)",
+      "text": "Two artifacts shape what an agent does with its memory: the system prompt that tells it how to behave, and the skills that tell it how to carry out specific procedures."
+     },
+     {
+      "level": "info",
+      "code": "injection_in_source",
+      "message": "instruction-like text in S22 (treated as data)",
+      "text": "A system prompt that governs an agent’s behavior has the operational needs of code."
+     }
+    ]
+   },
+   "visual": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "applicable": true,
+     "components": 5,
+     "not_mentioned_in_post": [],
+     "passed": true
+    },
+    "findings": []
+   },
+   "confidentiality": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "matches": 0
+    },
+    "findings": []
+   },
+   "mock": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "mock_marker": false
+    },
+    "findings": []
+   }
+  },
+  "findings": [
+   {
+    "dimension": "originality",
+    "level": "info",
+    "code": "reworded_sentence",
+    "message": "sentence closely follows one source sentence",
+    "text": "State is run-bound working data; memory outlives the run."
+   },
+   {
+    "dimension": "originality",
+    "level": "info",
+    "code": "reworded_sentence",
+    "message": "sentence closely follows one source sentence",
+    "text": "Windows reset every session, degrade as they fill, slow as they grow, and bill linearly per token  ."
+   },
+   {
+    "dimension": "originality",
+    "level": "info",
+    "code": "reworded_sentence",
+    "message": "sentence closely follows one source sentence",
+    "text": "MongoDBMemoryService ingests session events idempotently and recalls via keyword matching  ."
+   },
+   {
+    "dimension": "originality",
+    "level": "info",
+    "code": "reworded_sentence",
+    "message": "sentence closely follows one source sentence",
+    "text": "A request must reach the source row, the vector index, and backup snapshots  ."
+   },
+   {
+    "dimension": "technical_depth",
+    "level": "info",
+    "code": "heuristic",
+    "message": "technical depth is a keyword heuristic, not a correctness check",
+    "text": ""
+   },
+   {
+    "dimension": "technical_depth",
+    "level": "warning",
+    "code": "no_mechanism",
+    "message": "no explanation of how/why something works",
+    "text": ""
+   },
+   {
+    "dimension": "readability",
+    "level": "info",
+    "code": "see_more",
+    "message": "> ~1300 chars: text after that sits behind 'see more'",
+    "text": ""
+   },
+   {
+    "dimension": "injection",
+    "level": "info",
+    "code": "injection_in_source",
+    "message": "instruction-like text in S22 (treated as data)",
+    "text": "Two artifacts shape what an agent does with its memory: the system prompt that tells it how to behave, and the skills that tell it how to carry out specific procedures."
+   },
+   {
+    "dimension": "injection",
+    "level": "info",
+    "code": "injection_in_source",
+    "message": "instruction-like text in S22 (treated as data)",
+    "text": "A system prompt that governs an agent’s behavior has the operational needs of code."
+   }
+  ],
+  "thresholds": {
+   "orig_ngram": 5,
+   "orig_max_ngram_overlap": 0.15,
+   "orig_max_shared_run": 12,
+   "para_sentence_containment": 0.7,
+   "para_max_ratio": 0.6,
+   "depth_min_score": 0.3,
+   "linkedin_max_chars": 3000,
+   "linkedin_see_more_chars": 1300,
+   "read_max_avg_words": 25,
+   "read_max_sentence_words": 45,
+   "read_max_paragraph_chars": 600,
+   "read_min_flesch": 20.0,
+   "injection_echo_containment": 0.75
+  },
+  "disclaimer": "Automated, rule-based checks only: not independent fact verification, no model self-assessment used as verification. Human review is required before approval.",
+  "evaluator_version": "1"
+ },
+ "cross_check": {
+  "method": "LLM-assisted cross-check (same model family; NOT independent verification)",
+  "counts": {
+   "opinion_or_framing": 4,
+   "supported": 9,
+   "partially_supported": 1
+  },
+  "sentences": [
+   {
+    "n": 1,
+    "verdict": "opinion_or_framing",
+    "claim_ids": [],
+    "note": "Title/framing; not a factual claim.",
+    "text": "Agent memory with MongoDB: an explainer"
+   },
+   {
+    "n": 2,
+    "verdict": "opinion_or_framing",
+    "claim_ids": [
+     "C17"
+    ],
+    "note": "Framing/instruction; the state vs memory distinction is in C17.",
+    "text": "Start by separating state from memory."
+   },
+   {
+    "n": 3,
+    "verdict": "supported",
+    "claim_ids": [
+     "C17"
+    ],
+    "note": "C17 states state is run-bound working data and memory is knowledge that outlives the run.",
+    "text": "State is run-bound working data; memory outlives the run."
+   },
+   {
+    "n": 4,
+    "verdict": "supported",
+    "claim_ids": [
+     "C17",
+     "C18"
+    ],
+    "note": "Both parts match claims; attribution as 'is called' is appropriately hedged.",
+    "text": "Checkpointing persists state but does not create memory [C17], and conflating them is called the most common architectural mistake in this layer [C18]."
+   },
+   {
+    "n": 5,
+    "verdict": "opinion_or_framing",
+    "claim_ids": [],
+    "note": "Section heading/question.",
+    "text": "Why not just use a bigger context window?"
+   },
+   {
+    "n": 6,
+    "verdict": "supported",
+    "claim_ids": [
+     "C21"
+    ],
+    "note": "Matches C21 (the source says 'it' for a long context window).",
+    "text": "Windows reset every session, degrade as they fill, slow as they grow, and bill linearly per token [C21]."
+   },
+   {
+    "n": 7,
+    "verdict": "supported",
+    "claim_ids": [
+     "C10",
+     "C11"
+    ],
+    "note": "Sessions, events, scoped state and optimistic concurrency control are all covered.",
+    "text": "MongoDB's Google ADK integration gives you MongoDbSessionService for sessions, events, and scoped state, with optimistic concurrency control [C10][C11]."
+   },
+   {
+    "n": 8,
+    "verdict": "supported",
+    "claim_ids": [
+     "C12"
+    ],
+    "note": "Idempotent ingestion and keyword-matching recall are stated in C12.",
+    "text": "MongoDBMemoryService ingests session events idempotently and recalls via keyword matching [C12]."
+   },
+   {
+    "n": 9,
+    "verdict": "supported",
+    "claim_ids": [
+     "C13",
+     "C14"
+    ],
+    "note": "$rankFusion hybrid search and Atlas / self-managed 8.0+ support are both stated.",
+    "text": "Hybrid search merges vector and full-text search with $rankFusion [C13] on Atlas or self-managed MongoDB 8.0+ [C14]."
+   },
+   {
+    "n": 10,
+    "verdict": "supported",
+    "claim_ids": [
+     "C16"
+    ],
+    "note": "C16 states no separate vector database and no search engine to sync; framed as 'the pitch', which is accurate.",
+    "text": "The pitch is no separate vector database and no sync pipeline [C16]."
+   },
+   {
+    "n": 11,
+    "verdict": "opinion_or_framing",
+    "claim_ids": [],
+    "note": "Transition/heading framing.",
+    "text": "The trade-off: deletion."
+   },
+   {
+    "n": 12,
+    "verdict": "supported",
+    "claim_ids": [
+     "C26"
+    ],
+    "note": "Matches C26.",
+    "text": "A request must reach the source row, the vector index, and backup snapshots [C26]."
+   },
+   {
+    "n": 13,
+    "verdict": "supported",
+    "claim_ids": [
+     "C25"
+    ],
+    "note": "The deleted-memory-returned point is in C25. The compliance-problem framing for acting on data to be forgotten is part of the claim summary, though the verbatim quote covers only the eventual-consistency part.",
+    "text": "With eventual consistency, a deleted memory can still be returned until the index catches up, a compliance problem if an agent acts on it [C25]."
+   },
+   {
+    "n": 14,
+    "verdict": "partially_supported",
+    "claim_ids": [
+     "C15",
+     "C12"
+    ],
+    "note": "C12 supports keyword-based recall, and the C15 quote mentions semantic retrieval backed by Voyage AI. The 'inconsistency' is the claim author's inference, not stated in the quote, though the advice to verify is a reasonable framing.",
+    "text": "Also, the source calls recall keyword-based yet mentions semantic retrieval, so verify what your setup does [C15]."
+   }
+  ]
+ },
+ "runs": [
+  {
+   "at": "2026-12-09T11:54:30",
+   "steps": [
+    {
+     "step": "discover_sources",
+     "seconds": 4.9,
+     "sources": 4,
+     "independent_orgs": 2
+    },
+    {
+     "step": "research_brief",
+     "seconds": 21.7,
+     "claims": 27,
+     "rejected": 0
+    },
+    {
+     "step": "draft",
+     "seconds": 19.0,
+     "chars": 1316
+    },
+    {
+     "step": "cross_check",
+     "seconds": 10.5,
+     "opinion_or_framing": 4,
+     "supported": 9,
+     "partially_supported": 1
+    },
+    {
+     "step": "diagram",
+     "seconds": 7.3,
+     "error": "ValueError: diagram DSL invalid: cycle detected (layered layout needs a DAG; split the diagram)"
+    },
+    {
+     "step": "review",
+     "seconds": 0.0,
+     "passed": true
+    },
+    {
+     "step": "quality",
+     "seconds": 0.0,
+     "passed": true
+    },
+    {
+     "step": "translate_zh",
+     "seconds": 10.9
+    },
+    {
+     "step": "hashtags_time",
+     "seconds": 0.0
+    },
+    {
+     "step": "dry_run_preview",
+     "seconds": 0.0,
+     "image_steps": 0
+    }
+   ],
+   "llm_calls": [
+    {
+     "purpose": "research_brief",
+     "seconds": 21.6,
+     "cost_usd": 0.0657267,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "post_draft",
+     "seconds": 19.0,
+     "cost_usd": 0.0315341,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "fact_check",
+     "seconds": 10.5,
+     "cost_usd": 0.024723500000000002,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "diagram_dsl",
+     "seconds": 7.3,
+     "cost_usd": 0.0094844,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "post_translate_zh",
+     "seconds": 10.9,
+     "cost_usd": 0.0144089,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    }
+   ],
+   "cost_usd": 0.14588,
+   "seconds": 74.3
+  },
+  {
+   "at": "2026-12-09T12:00:28",
+   "steps": [
+    {
+     "step": "diagram",
+     "seconds": 18.6,
+     "nodes": 5
+    },
+    {
+     "step": "png",
+     "seconds": 2.8,
+     "bytes": 101723
+    },
+    {
+     "step": "review",
+     "seconds": 0.0,
+     "passed": true
+    },
+    {
+     "step": "quality",
+     "seconds": 0.0,
+     "passed": true
+    },
+    {
+     "step": "hashtags_time",
+     "seconds": 0.0
+    },
+    {
+     "step": "dry_run_preview",
+     "seconds": 0.0,
+     "image_steps": 2
+    }
+   ],
+   "llm_calls": [
+    {
+     "purpose": "diagram_dsl",
+     "seconds": 10.9,
+     "cost_usd": 0.0088679,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "diagram_dsl",
+     "seconds": 7.7,
+     "cost_usd": 0.0097244,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    }
+   ],
+   "cost_usd": 0.01859,
+   "seconds": 21.4
+  },
+  {
+   "at": "2026-12-09T15:16:24",
+   "steps": [
+    {
+     "step": "review",
+     "seconds": 0.0,
+     "passed": true
+    },
+    {
+     "step": "quality",
+     "seconds": 0.0,
+     "passed": true
+    },
+    {
+     "step": "hashtags_time",
+     "seconds": 0.0
+    },
+    {
+     "step": "dry_run_preview",
+     "seconds": 0.0,
+     "image_steps": 2
+    }
+   ],
+   "llm_calls": [],
+   "cost_usd": 0,
+   "seconds": 0.0
+  }
+ ]
+}

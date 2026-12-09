@@ -1,0 +1,7 @@
+title: MongoDB MCP Server flow
+direction: LR
+caption: Agentic AI tools use the MongoDB MCP Server to query and manage MongoDB in natural language.
+ai1[agentic AI tools](ai) -> mcp[MongoDB MCP Server](service): natural language
+mcp[MongoDB MCP Server](service) -> db[MongoDB](store): CRUD and aggregations
+mcp[MongoDB MCP Server](service) -> atlas[Atlas organizations](service): manage projects, clusters
+db[MongoDB](store) -> ctx[schema and data types](source): provides context

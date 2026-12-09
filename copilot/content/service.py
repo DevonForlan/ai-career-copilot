@@ -29,6 +29,27 @@ def gate(conn) -> tuple[EgressGate, str]:
                       monthly_cap_usd=float(cap) if cap not in (None, "") else None), label
 
 
+def public_gate(conn, model: str | None = None) -> tuple[EgressGate, str]:
+    """Provider for the PUBLIC-data content workflow (sources are public web pages, prompts carry no KB data).
+
+    Setting providers.content_llm: "claude_cli" (default when the CLI exists) | "same" (use the main provider) | "mock".
+    Ceiling stays 'public' for claude_cli, so a personal record can never be sent through this gate.
+    """
+    import shutil
+    from copilot.providers.llm import ClaudeCodeCLI, MockLLM
+    p = S.get(conn, "providers")
+    choice = p.get("content_llm", "claude_cli")
+    cap = p.get("monthly_usd_cap")
+    cap = float(cap) if cap not in (None, "") else None
+    if choice == "same":
+        return gate(conn)
+    if choice == "claude_cli" and shutil.which("claude"):
+        prov = ClaudeCodeCLI(model or p.get("content_model") or "claude-sonnet-5-5",
+                             per_call_usd=float(p.get("per_call_usd") or 0.5), timeout=420)
+        return EgressGate(prov, conn, S.load_denylist(), mode="block", monthly_cap_usd=cap), f"claude_cli:{prov.model}"
+    return EgressGate(MockLLM(), conn, S.load_denylist(), mode="block"), "mock (content_llm=mock or Claude Code CLI not found)"
+
+
 # ---------------- sources ----------------
 
 def fetch_url_text(url: str, timeout: float = 30) -> tuple[str, str | None]:
@@ -101,7 +122,9 @@ def research(conn, post_id: int, llm=None) -> dict:
     if first:
         W.transition(conn, post_id, "researching", "system", f"provider {label}")
     try:
-        br = B.build_brief(post["topic"], srcs, llm)
+        # Fetched web pages are public; pasted text may be anything, so it stays 'personal' (blocked for public-only providers).
+        public = all((s["url"] or "").startswith("http") for s in sources_for(conn, post_id))
+        br = B.build_brief(post["topic"], srcs, llm, data_level="public" if public else "personal")
     except Exception as e:
         if first:
             W.transition(conn, post_id, "failed", "system", f"brief failed: {type(e).__name__}: {e}")
@@ -154,6 +177,17 @@ def run_review(conn, post_id: int) -> dict:
     if post["visual_spec"]:
         from copilot.visuals import dsl
         rv["visual_consistency"] = dsl.consistency_for(post["visual_spec"], post["draft"] or "")
+    # Deterministic quality evaluator (T-06; docs/research/ARTICLE_QUALITY_EVAL.md). It catches light paraphrase,
+    # injection echoes and visual mismatch that the base guards miss, so it gates `passed` too.
+    try:
+        from copilot.content import quality as Q
+        q = Q.review_with_quality(conn, post_id)
+        rv["quality"] = {"passed": q["passed"], "reasons": q["reasons"], "scores": q["scores"],
+                         "evaluator_version": q.get("evaluator_version")}
+        rv["passed"] = bool(rv["passed"] and q["passed"])
+    except Exception as e:  # noqa: BLE001  — evaluator failure must never silently pass a post
+        rv["quality"] = {"passed": False, "reasons": [f"evaluator error: {type(e).__name__}"]}
+        rv["passed"] = False
     W.save_json(conn, post_id, "review", rv)
     if post["state"] == "drafting":
         W.transition(conn, post_id, "in_review", "system", "passed" if rv["passed"] else "issues found")

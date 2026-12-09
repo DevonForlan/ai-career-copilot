@@ -1,0 +1,138 @@
+{
+ "sources": [
+  {
+   "id": "S13",
+   "url": "https://www.mongodb.com/docs/manual/administration/change-streams-production-recommendations/",
+   "title": "Change Streams Production Recommendations",
+   "fetched_at": "2026-12-09T03:51:04Z",
+   "chars": 4365
+  },
+  {
+   "id": "S14",
+   "url": "https://www.mongodb.com/docs/manual/changestreams/",
+   "title": "MongoDB Change Streams",
+   "fetched_at": "2026-12-09T03:51:05Z",
+   "chars": 12000
+  },
+  {
+   "id": "S15",
+   "url": "https://www.mongodb.com/docs/manual/changestreams/?language-no-dependencies=c",
+   "title": "MongoDB Change Streams",
+   "fetched_at": "2026-12-09T03:51:07Z",
+   "chars": 12000
+  },
+  {
+   "id": "S16",
+   "url": "https://www.mongodb.com/docs/manual/reference/operator/aggregation/changestream/",
+   "title": "$changeStream (aggregation stage)",
+   "fetched_at": "2026-12-09T03:51:09Z",
+   "chars": 6991
+  }
+ ],
+ "discovery": {
+  "keywords": [
+   "mongodb",
+   "change",
+   "streams",
+   "resume",
+   "tokens"
+  ],
+  "candidates": 11,
+  "independence": {
+   "organisations": [
+    "MongoDB"
+   ],
+   "independent_orgs": 1,
+   "warning": "INSUFFICIENT_INDEPENDENT_SOURCES: all sources from one organisation"
+  },
+  "errors": [],
+  "added": [
+   {
+    "url": "https://www.mongodb.com/docs/manual/administration/change-streams-production-recommendations/",
+    "title": "change streams production recommendations",
+    "kind": "docs",
+    "org": "MongoDB",
+    "date": "",
+    "version": "",
+    "score": 0.67,
+    "why": [
+     "slug matches ['change', 'streams']",
+     "relevance 0.50, authority 1.0, recency 0.6"
+    ],
+    "versions": [
+     "5.1",
+     "5.3",
+     "6.0.9"
+    ],
+    "page_date": "2026-01-01",
+    "truncated": false,
+    "chars": 4365
+   },
+   {
+    "url": "https://www.mongodb.com/docs/manual/changestreams/",
+    "title": "changestreams",
+    "kind": "docs",
+    "org": "MongoDB",
+    "date": "",
+    "version": "",
+    "score": 0.67,
+    "why": [
+     "slug matches ['change', 'streams']",
+     "relevance 0.50, authority 1.0, recency 0.6"
+    ],
+    "versions": [
+     "4.2",
+     "5.1",
+     "5.3",
+     "6.0",
+     "9.0"
+    ],
+    "page_date": "2022-10-19",
+    "truncated": true,
+    "chars": 12000
+   },
+   {
+    "url": "https://www.mongodb.com/docs/manual/changestreams/?language-no-dependencies=c",
+    "title": "?language no dependencies=c",
+    "kind": "docs",
+    "org": "MongoDB",
+    "date": "",
+    "version": "",
+    "score": 0.67,
+    "why": [
+     "slug matches ['change', 'streams']",
+     "relevance 0.50, authority 1.0, recency 0.6"
+    ],
+    "versions": [
+     "4.2",
+     "5.1",
+     "5.3",
+     "6.0",
+     "9.0"
+    ],
+    "page_date": "2022-10-19",
+    "truncated": true,
+    "chars": 12000
+   },
+   {
+    "url": "https://www.mongodb.com/docs/manual/reference/operator/aggregation/changestream/",
+    "title": "changestream",
+    "kind": "docs",
+    "org": "MongoDB",
+    "date": "",
+    "version": "",
+    "score": 0.67,
+    "why": [
+     "slug matches ['change', 'streams']",
+     "relevance 0.50, authority 1.0, recency 0.6"
+    ],
+    "versions": [
+     "6.0"
+    ],
+    "page_date": "2022-07-28",
+    "truncated": false,
+    "chars": 6991
+   }
+  ]
+ }
+}

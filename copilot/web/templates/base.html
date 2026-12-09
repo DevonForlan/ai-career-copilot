@@ -17,6 +17,7 @@
   <a href="/outbox" class="{{ 'on' if p.startswith('/outbox') }}">寄件匣</a>
   <a href="/premium" class="{{ 'on' if p.startswith('/premium') }}">Premium</a>
   <a href="/integrations" class="{{ 'on' if p.startswith('/integrations') }}">整合</a>
+  <a href="/ops" class="{{ 'on' if p.startswith('/ops') or p.startswith('/tasks') }}">營運</a>
   <a href="/settings" class="{{ 'on' if p.startswith('/settings') }}">設定</a>
   <span class="right">LLM：{% if nav_llm == 'mock' %}<span class="badge-mock">MOCK</span>{% else %}{{ nav_llm }}{% endif %} · 僅限本機（127.0.0.1）</span>
 </header>

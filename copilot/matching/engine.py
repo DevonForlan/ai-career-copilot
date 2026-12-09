@@ -11,7 +11,7 @@ from dataclasses import asdict, dataclass, field
 
 from copilot.jobs.parse import Fact
 
-RUBRIC_VERSION = "rubric-v3"
+RUBRIC_VERSION = "rubric-v4"
 
 # v2 (2026-12-06): live probe on 936 real postings showed location (15%) and role fit (5%) were too weak —
 # Gurugram on-site and "Manager" roles ranked near the top. Shifted weight; added title exclusions and
@@ -138,7 +138,9 @@ def _location_dim(job: dict, prefs: dict) -> tuple[Dimension, str | None]:
     return d, None
 
 
-GLOBAL_REMOTE = ("anywhere", "worldwide", "global", "apac", "asia", "emea", "international")
+# Remote scopes that include Taiwan. EMEA / Americas / Europe / "international" do NOT (rubric-v4, D-033):
+# they are treated like a country-scoped remote role (needs local work authorisation there).
+GLOBAL_REMOTE = ("anywhere", "worldwide", "global", "apac", "asia-pacific", "asia pacific", "asia")
 
 
 def remote_scope(job: dict, prefs: dict) -> str | None:

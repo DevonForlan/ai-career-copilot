@@ -1,0 +1,7 @@
+title: Parent Child Retriever in MongoDB
+direction: LR
+caption: Small chunks match, and the parent step restores broader context.
+docs[Documents](source) -> chunks[Small chunks](service): split
+chunks[Small chunks](service) -> coll[Single collection](store): embed and store
+coll[Single collection](store) -> retriever[MongoDBAtlasParentDocumentRetriever](ai): vector and document store
+docstore[MongoDBDocStore](service) -> coll[Single collection](store): key-value store

@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<h1>背景工作</h1>
+<div id="panel" hx-get="/tasks/{{ jid }}/panel" hx-trigger="load, every 2s" hx-swap="innerHTML">
+{% include "_task_panel.html" %}
+</div>
+<p class="small muted">可關閉此頁，工作會在背景繼續；進度與結果也記錄在貼文的「執行紀錄」。</p>
+{% endblock %}

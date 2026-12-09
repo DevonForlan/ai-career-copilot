@@ -1,0 +1,8 @@
+title: Hybrid Search for RAG in Atlas
+direction: LR
+caption: Hybrid search fuses vector and lexical results into one ranking before the LLM.
+prompt[Prompt](source) -> vec[Vector search](service): vectorize the prompt
+prompt[Prompt](source) -> bm25[BM25](service): lexical query
+vec[Vector search](service) -> fusion[$rankFusion / $scoreFusion](service): similar documents
+bm25[BM25](service) -> fusion[$rankFusion / $scoreFusion](service): scores or ranks
+fusion[$rankFusion / $scoreFusion](service) -> llm[LLM](ai): unified results as context

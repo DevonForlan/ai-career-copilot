@@ -160,6 +160,14 @@ def to_svg(spec: DiagramSpec, width: int = 1200, height: int = 627) -> str:
 def consistency(spec: DiagramSpec, post_text: str) -> dict:
     """Every component drawn must be mentioned in the post; flags drawn-but-unexplained components."""
     text = post_text.lower()
+
+    def mentioned(term: str) -> bool:
+        t = term.strip().lower()
+        forms = {t, t + "s", t + "es", t[:-1] if t.endswith("s") else t}          # singular / plural
+        return any(re.search(r"(?<![\w$])" + re.escape(f) + r"(?!\w)", text) for f in forms if f)
+
+    # A combined label such as "$rankFusion / $scoreFusion" or "BM25 + vector" counts when every part is mentioned.
     missing = [n.label for n in spec.nodes
-               if not re.search(r"(?<!\w)" + re.escape(n.label.lower()) + r"(?!\w)", text)]
+               if not mentioned(n.label)
+               and not all(mentioned(part) for part in re.split(r"\s+[/+&]\s+|\s+and\s+", n.label) if part.strip())]
     return {"components": len(spec.nodes), "not_mentioned_in_post": missing, "passed": not missing}

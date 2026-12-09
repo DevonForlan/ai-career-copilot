@@ -10,6 +10,18 @@ cryptography>=43.0     # Fernet encryption of OAuth tokens at rest
 trafilatura>=1.12      # readable text from source URLs (Content Studio)
 truststore>=0.9        # use the Windows certificate store for HTTPS
 pypdf>=5.0             # local resume PDF parsing (never sent anywhere)
+pdfminer.six>=20240706 # second PDF text extractor for the ATS parse test (T-07)
+docx2txt>=0.8          # second DOCX text extractor for the ATS parse test (T-07)
+pypdfium2>=4.30        # render scanned PDF pages for local OCR
+pillow>=10.0           # image handling for OCR
+fastembed>=0.4         # local multilingual embeddings (ONNX) for KB de-duplication; model downloaded once, data never leaves
+winrt-runtime>=2.0; sys_platform == "win32"                    # Windows built-in OCR (local)
+winrt-Windows.Media.Ocr>=2.0; sys_platform == "win32"
+winrt-Windows.Graphics.Imaging>=2.0; sys_platform == "win32"
+winrt-Windows.Storage.Streams>=2.0; sys_platform == "win32"
+winrt-Windows.Globalization>=2.0; sys_platform == "win32"
+winrt-Windows.Foundation>=2.0; sys_platform == "win32"
+winrt-Windows.Foundation.Collections>=2.0; sys_platform == "win32"
 # Optional providers (install when enabling): anthropic
 # Dev
 pytest>=8.0

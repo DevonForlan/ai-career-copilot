@@ -1,0 +1,146 @@
+{
+ "topic": "Embedding models and reranking with Voyage AI in MongoDB Atlas",
+ "claims": [
+  {
+   "id": "C1",
+   "claim": "Voyage AI by MongoDB models are available on AWS in public preview via the Embedding and Reranking API Service on MongoDB Atlas and Automated Embedding in Atlas Vector Search.",
+   "source_id": "S9",
+   "quote": "Voyage AI by MongoDB models are now available on AWS in public preview through the Embedding and Reranking API Service on MongoDB Atlas and Automated Embedding in Atlas Vector Search",
+   "kind": "fact"
+  },
+  {
+   "id": "C2",
+   "claim": "AWS inference can be used either by calling the API directly with an AWS-scoped key or by enabling Automated Embedding in Vector Search, which removes the need to manage pipelines, keys, or endpoints.",
+   "source_id": "S9",
+   "quote": "call the API directly with an AWS-scoped key, or turn on Automated Embedding in Vector Search and let MongoDB Atlas run inference on AWS for you, with no embedding pipeline, keys, or endpoints to manage.",
+   "kind": "fact"
+  },
+  {
+   "id": "C3",
+   "claim": "Model API Keys can be scoped to AWS; applications use the aws.ai.mongodb.com endpoint and Atlas keeps request processing within AWS, while ai.mongodb.com remains the default.",
+   "source_id": "S9",
+   "quote": "Point your application at aws.ai.mongodb.com, and Atlas keeps all request processing within the AWS scope. If you don't need to choose a cloud provider, ai.mongodb.com remains the default",
+   "kind": "fact"
+  },
+  {
+   "id": "C4",
+   "claim": "Atlas Resource Policies let admins restrict Model API Key creation to a specific cloud, and usage is tagged by cloud provider for metrics and billing.",
+   "source_id": "S9",
+   "quote": "Atlas Resource Policies, which enables admins to restrict key creation to a specific cloud. MongoDB Atlas tags usage by cloud provider",
+   "kind": "fact"
+  },
+  {
+   "id": "C5",
+   "claim": "Usage on the AWS data plane can draw down AWS committed spend for customers who buy Atlas through AWS Marketplace or count Atlas spend toward an AWS commitment.",
+   "source_id": "S9",
+   "quote": "usage on the AWS data plane draws down your AWS committed spend",
+   "kind": "fact"
+  },
+  {
+   "id": "C6",
+   "claim": "The inference cloud provider for Automated Embedding can be set at index creation or updated afterward without application code changes.",
+   "source_id": "S9",
+   "quote": "The inference cloud provider can be set when the index is first created or updated after initial creation, meaning that no changes to your application code are necessary.",
+   "kind": "fact"
+  },
+  {
+   "id": "C7",
+   "claim": "Mastra v1.28 combines Hybrid Search with Automated Embedding, BYOC, pre-filtering, and Native Reranking in a single query over an existing collection, without a separate copy or sync job.",
+   "source_id": "S10",
+   "quote": "Hybrid Search now works together with Automated Embedding, BYOC, pre-filtering, and Native Reranking to return the most relevant full documents from your existing collection, with no separate copy or sync job.",
+   "kind": "fact"
+  },
+  {
+   "id": "C8",
+   "claim": "Automated Embedding lets users configure a text field and a Voyage AI model so MongoDB handles embeddings.",
+   "source_id": "S10",
+   "quote": "Automated Embedding lets you configure a text field and a Voyage AI model, so MongoDB handles embeddings for you",
+   "kind": "fact"
+  },
+  {
+   "id": "C9",
+   "claim": "BYOC can be used with manual embeddings, allowing models outside the Voyage AI family.",
+   "source_id": "S10",
+   "quote": "BYOC works with Automated Embedding or manual embeddings if you prefer to use a model outside the Voyage AI family.",
+   "kind": "fact"
+  },
+  {
+   "id": "C10",
+   "claim": "MongoDB recommends BYOC for new Mastra applications so Mastra queries operational data rather than a separate copy.",
+   "source_id": "S10",
+   "quote": "If you are starting a new Mastra application, we recommend using BYOC so that Mastra can query your operational data, rather than creating a separate copy for semantic search and retrieval.",
+   "kind": "opinion"
+  },
+  {
+   "id": "C11",
+   "claim": "Pre-filtering narrows vector search candidates inside $vectorSearch using fields declared in filterFields, and applies the same filter to keyword results.",
+   "source_id": "S10",
+   "quote": "Pre-filtering narrows vector search candidates inside $vectorSearch, using fields you declare in filterFields, and applies the same filter to keyword results",
+   "kind": "fact"
+  },
+  {
+   "id": "C12",
+   "claim": "The search text can be passed directly as the vector query, with MongoDB generating its embedding, so no separate query-embedding call is needed.",
+   "source_id": "S10",
+   "quote": "you can now pass the search text directly as the vector query. MongoDB generates its embedding, so the application doesn’t need a separate query-embedding call.",
+   "kind": "fact"
+  },
+  {
+   "id": "C13",
+   "claim": "Native Reranking requires an Atlas cluster running version 9.0 with reranking enabled.",
+   "source_id": "S10",
+   "quote": "you will need a MongoDB Atlas cluster running version 9.0 with reranking enabled",
+   "kind": "limitation"
+  },
+  {
+   "id": "C14",
+   "claim": "In the pre-release approach, keeping a retrieval copy up to date remained the developer's responsibility.",
+   "source_id": "S10",
+   "quote": "Keeping the retrieval copy up to date is still your responsibility, whether you use change streams, a cron job, or another approach.",
+   "kind": "limitation"
+  },
+  {
+   "id": "C15",
+   "claim": "A two-stage open-source CAD retrieval system using FAISS and Open CASCADE adds a contour reranker using symmetric Chamfer distance on 128 sampled surface points from top-N candidates.",
+   "source_id": "S11",
+   "quote": "a contour reranker samples 128 surface points from the STL mesh of the top-N candidates, aligns pose via right-handed PCA, and refines scores using symmetric Chamfer distance",
+   "kind": "fact"
+  },
+  {
+   "id": "C16",
+   "claim": "Strict OBB filtering preserved 94% query coverage while cutting V0.2 reranking latency by 40% on the 561-part artifact; proxy-label evaluation is coarse.",
+   "source_id": "S11",
+   "quote": "strict +/-20% OBB filtering preserves 94% query coverage while cutting V0.2 latency by 40%",
+   "kind": "fact"
+  },
+  {
+   "id": "C17",
+   "claim": "The CAD paper's accuracy results rely on coarse category-proxy labels rather than human judgments.",
+   "source_id": "S11",
+   "quote": "Across 50 benchmark queries under coarse category-proxy labels",
+   "kind": "limitation"
+  },
+  {
+   "id": "C18",
+   "claim": "VLIR argues that most rerankers score candidates independently and can rank other views of the same person below look-alikes.",
+   "source_id": "S12",
+   "quote": "Most rerankers, including recent ones built on vision-language models (VLMs), score each candidate independently and can rank such views below look-alikes.",
+   "kind": "limitation"
+  },
+  {
+   "id": "C19",
+   "claim": "VLIR's efficient variant lets the VLM score only top candidates and uses pooling for the rest, and can outperform a fine-tuned VLM reranker scoring all 100 candidates at a fraction of the GPU time.",
+   "source_id": "S12",
+   "quote": "its efficient variant can outperform the fine-tuned VLM reranker on all 100 candidates in both metrics at a fraction of its GPU time",
+   "kind": "fact"
+  }
+ ],
+ "angles": [
+  "Cloud-provider scoping and governance of Voyage AI inference in Atlas (AWS data plane, resource policies, billing)",
+  "Consolidating the retrieval pipeline (hybrid search, automated embedding, BYOC, pre-filtering, reranking) into a single query",
+  "Prerequisites and limitations of Native Reranking (Atlas 9.0) and operational responsibilities",
+  "Relevance of S11 and S12 (CAD and person retrieval reranking) to the Voyage AI/Atlas topic: off-topic for embedding/reranking in MongoDB, but illustrative of general reranking trade-offs (latency vs accuracy, candidate-independent scoring)"
+ ],
+ "rejected": [],
+ "provider": "custom"
+}

@@ -1,0 +1,127 @@
+{
+ "topic": "MongoDB change streams resume tokens",
+ "claims": [
+  {
+   "id": "C1",
+   "claim": "The _id field of a change stream event document acts as the resume token, and the pipeline must not modify or remove it.",
+   "source_id": "S14",
+   "quote": "The _id field of the change stream event document act as the resume token. Do not use the pipeline to modify or remove the change stream event's _id field.",
+   "kind": "fact"
+  },
+  {
+   "id": "C2",
+   "claim": "Starting in MongoDB 4.2, change streams throw an exception if the aggregation pipeline modifies an event's _id field.",
+   "source_id": "S14",
+   "quote": "Starting in MongoDB 4.2, change streams will throw an exception if the change stream aggregation pipeline modifies an event's _id field.",
+   "kind": "fact"
+  },
+  {
+   "id": "C3",
+   "claim": "Change streams are resumable by passing a resume token to resumeAfter or startAfter when opening the cursor.",
+   "source_id": "S14",
+   "quote": "Change streams are resumable by specifying a resume token to either resumeAfter or startAfter when opening the cursor.",
+   "kind": "fact"
+  },
+  {
+   "id": "C4",
+   "claim": "When resuming with a resume token, the same pipeline and options used to generate the token should be used; otherwise behavior may be unpredictable or resume may fail.",
+   "source_id": "S14",
+   "quote": "When you resume a change stream with a resume token, use the same pipeline and options as when you originally generated the token. If you use a different change stream pipeline or different options, it might lead to unpredictable behavior, negatively impact data consistency, or prevent the change stream from resuming.",
+   "kind": "limitation"
+  },
+  {
+   "id": "C5",
+   "claim": "Resuming requires the oplog to retain enough history to locate the operation associated with the token.",
+   "source_id": "S14",
+   "quote": "The oplog must have enough history to locate the operation associated with the token or the timestamp, if the timestamp is in the past.",
+   "kind": "limitation"
+  },
+  {
+   "id": "C6",
+   "claim": "resumeAfter cannot be used to resume after an invalidate event; startAfter can start a new change stream instead.",
+   "source_id": "S16",
+   "quote": "Unlike resumeAfter, startAfter can resume notifications after an invalidate event by creating a new change stream.",
+   "kind": "fact"
+  },
+  {
+   "id": "C7",
+   "claim": "resumeAfter, startAfter, and startAtOperationTime are mutually exclusive.",
+   "source_id": "S16",
+   "quote": "resumeAfter is mutually exclusive with startAfter and startAtOperationTime.",
+   "kind": "limitation"
+  },
+  {
+   "id": "C8",
+   "claim": "Using fullDocument: updateLookup with a $match filter can cause 'Resume Token Not Found' errors when a deletion causes the fullDocument to be null.",
+   "source_id": "S14",
+   "quote": "configuring fullDocument: \"updateLookup\" with a $match filter can cause 'Resume Token Not Found' errors.",
+   "kind": "limitation"
+  },
+  {
+   "id": "C9",
+   "claim": "Recommended alternative to updateLookup with $match is using pre- and post-images.",
+   "source_id": "S14",
+   "quote": "Instead, use Pre- and Post-Images with fullDocumentBeforeChange:   \"whenAvailable\" and fullDocument: \"whenAvailable\".",
+   "kind": "fact"
+  },
+  {
+   "id": "C10",
+   "claim": "Dropping or renaming a collection or database can cause updateLookup to return null, which prevents the stream from finding the resume token when using $match.",
+   "source_id": "S13",
+   "quote": "Change stream cursors with the fullDocument : updateLookup option may return null for the lookup document. When using a $match filter, this prevents the change stream from finding the resume token.",
+   "kind": "limitation"
+  },
+  {
+   "id": "C11",
+   "claim": "After an outage, an application can catch up on missed operations as long as the last operation it received is still in the oplog; increasing oplog size helps for anticipated downtime.",
+   "source_id": "S13",
+   "quote": "In this scenario, the application can catch up to all operations that occurred during the downtime so long as the last operation the application received is still in the oplog of the replica set.",
+   "kind": "fact"
+  },
+  {
+   "id": "C12",
+   "claim": "On idle shards, highwatermark resume token timestamps may advance infrequently; appendOplogNote can write no-op entries to advance them.",
+   "source_id": "S13",
+   "quote": "The server periodically advances the timestamp in highwatermark resume tokens. On idle shards with infrequent writes, this advancement might not occur frequently enough for some use cases.",
+   "kind": "limitation"
+  },
+  {
+   "id": "C13",
+   "claim": "As of MongoDB 9.0, after an election that breaks the read preference, getMore returns a resumable error; compliant drivers and mongos auto-resume from the last resume token, while manual getMore loops or mongosh must catch it and resume with resumeAfter.",
+   "source_id": "S14",
+   "quote": "If your application processes change events with a manual getMore loop, or uses mongosh, catch this error and resume the change stream with resumeAfter.",
+   "kind": "fact"
+  },
+  {
+   "id": "C14",
+   "claim": "A shard removal on a sharded cluster may close a change stream cursor that is not fully resumable.",
+   "source_id": "S14",
+   "quote": "If the deployment is a sharded cluster, a shard removal may cause an open change stream cursor to close. The closed change stream cursor may not be fully resumable.",
+   "kind": "limitation"
+  },
+  {
+   "id": "C15",
+   "claim": "A change stream passed to aggregate() cannot resume; only one passed to watch() can.",
+   "source_id": "S16",
+   "quote": "If you pass a change stream to the aggregate() method, the change stream can not resume. A change stream only resumes if you pass it to the watch() method.",
+   "kind": "limitation"
+  },
+  {
+   "id": "C16",
+   "claim": "startAtOperationTime cannot be combined with resumeAfter or startAfter, and if in the past it must be within the oplog range.",
+   "source_id": "S14",
+   "quote": "If the specified starting point is in the past, it must be in the time range of the oplog.",
+   "kind": "limitation"
+  }
+ ],
+ "angles": [
+  "Resume token types (highwatermark vs event tokens) and how they advance on idle shards",
+  "Oplog sizing and retention strategy for resumability during downtime",
+  "Handling invalidate events with startAfter versus resumeAfter",
+  "Pre- and post-images as a safer alternative to updateLookup with $match filters",
+  "Driver auto-resume behavior versus manual getMore loops after elections or connection loss",
+  "Sharded cluster behavior: shard removal, cold shards, and resume token ordering"
+ ],
+ "rejected": [],
+ "provider": "custom"
+}

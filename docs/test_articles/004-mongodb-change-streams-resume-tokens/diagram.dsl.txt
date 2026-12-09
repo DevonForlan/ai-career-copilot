@@ -1,0 +1,7 @@
+title: Resuming a change stream
+direction: LR
+caption: The _id token reopens the cursor, but only while the oplog still holds its operation.
+stream[change stream](stream) -> token[resume token](store): _id is the token
+pipeline[pipeline](service) -> token[resume token](store): must not modify it
+token[resume token](store) -> cursor[cursor](service): resumeAfter or startAfter
+cursor[cursor](service) -> oplog[oplog](store): needs retained history

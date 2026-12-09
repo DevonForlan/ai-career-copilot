@@ -6,7 +6,7 @@
 
 ## 狀態
 
-**Phase 1–5 可操作版本（2026-12-07）**：本機 Web 後台、知識庫、職缺搜尋與匹配、Content Studio、技術圖、履歷、求職追蹤。AI 預設 MOCK — 詳見 [`docs/CURRENT_STATE.md`](docs/CURRENT_STATE.md)。
+**第四輪（2026-12-09）**：本機 Web 後台；Content Studio 可一鍵「主題 → 自動搜尋公開來源 → 研究 → 英文原創稿 → 查核 → 技術圖 → 繁中對照 → 審查」（Claude Code CLI，只送公開資料，已實測 6 篇）；履歷 OCR、本機中英去重、Master Resume（DOCX/PDF + ATS 測試）；60 家公司真實職缺與 rubric-v4 匹配；每日背景流程（無視窗）。私人資料 AI 仍為 MOCK/本機；LinkedIn 未授權 — 詳見 [`docs/CURRENT_STATE.md`](docs/CURRENT_STATE.md)。
 
 ## 文件導覽
 
@@ -19,6 +19,9 @@
 | 開發路線 | [`docs/DEVELOPMENT_ROADMAP.md`](docs/DEVELOPMENT_ROADMAP.md) |
 | 系統架構 | [`docs/architecture/SYSTEM_ARCHITECTURE.md`](docs/architecture/SYSTEM_ARCHITECTURE.md) |
 | 技術決策紀錄 | [`docs/DECISION_LOG.md`](docs/DECISION_LOG.md) |
+| 日常操作、排程、備份、故障排除 | [`docs/OPERATIONS_MANUAL.md`](docs/OPERATIONS_MANUAL.md) |
+| 最新測試結果 | [`docs/TEST_REPORT_R4.md`](docs/TEST_REPORT_R4.md) |
+| 測試貼文（未發布） | [`docs/test_articles/`](docs/test_articles/README.md) |
 
 ## 目錄結構
 
@@ -31,6 +34,8 @@ scripts/            備份/還原/每日排程/commit 閘門
 poc/                Phase 0 端到端 PoC runner
 tests/              pytest 測試；tests/fixtures/ 只放合成或去識別化資料
 examples/           PoC 產出範例
+docs/test_articles/ 第四輪真實產生的測試貼文（公開資料，未發布）
+docs/test_runs/     求職流程 E2E 結果（合成人設 + 公開職缺）
 research/           研究證據（evidence/、sources/、benchmarks/）
 private/            【git-ignored】真實履歷、工作經歷、機密筆記
 data/               【git-ignored】SQLite 資料庫與快取
@@ -44,7 +49,11 @@ data/               【git-ignored】SQLite 資料庫與快取
 .venv\Scripts\python -m copilot.cli jobs fetch                 # 抓取公司清單職缺並評分
 .venv\Scripts\python -m copilot.cli kb import-linkedin --scan-downloads   # 匯入「下載」資料夾中的 LinkedIn 官方匯出 zip
 .venv\Scripts\python -m copilot.cli db backup                  # 備份到 data\backups\ 
-powershell -ExecutionPolicy Bypass -File scripts\install_tasks.ps1   # （可選）每日 08:30 抓職缺+備份
+.venv\Scripts\python -m copilot.cli content generate "MongoDB change streams resume tokens"   # 主題 → 完整審查稿
+.venv\Scripts\python -m copilot.cli kb dedupe                 # 本機中英去重（可復原）
+.venv\Scripts\python -m copilot.cli kb master-resume          # 中英 Master Resume + ATS 測試（輸出到 private\）
+.venv\Scripts\python -m copilot.cli daily                     # 每日流程：備份→職缺→評分→選題→提醒
+powershell -ExecutionPolicy Bypass -File scripts\install_tasks.ps1   # 每日 08:30 背景執行（pythonw，無視窗）
 ```
 
 ## 開發 / 測試

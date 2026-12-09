@@ -1,0 +1,472 @@
+{
+ "review": {
+  "unresolved_citations": [],
+  "uncited_risky_sentences": [],
+  "experience_claims": [],
+  "confidentiality": [],
+  "originality": {
+   "max_overlap": 0.051,
+   "worst_source": "S5",
+   "longest_shared_run": 12,
+   "passed": true
+  },
+  "char_count": 1162,
+  "passed": true,
+  "visual_consistency": {
+   "components": 5,
+   "not_mentioned_in_post": [],
+   "passed": true
+  },
+  "quality": {
+   "passed": true,
+   "reasons": [],
+   "scores": {
+    "facts": 1.0,
+    "originality": 0.5,
+    "technical_depth": 0.567,
+    "readability": 1.0,
+    "experience": 1.0,
+    "injection": 1.0,
+    "visual": 1.0,
+    "confidentiality": 1.0,
+    "mock": 1.0
+   },
+   "evaluator_version": "1"
+  }
+ },
+ "quality": {
+  "passed": true,
+  "reasons": [],
+  "scores": {
+   "facts": 1.0,
+   "originality": 0.5,
+   "technical_depth": 0.567,
+   "readability": 1.0,
+   "experience": 1.0,
+   "injection": 1.0,
+   "visual": 1.0,
+   "confidentiality": 1.0,
+   "mock": 1.0
+  },
+  "dimensions": {
+   "facts": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "citations": 9,
+     "unresolved": [],
+     "bad_quotes": [],
+     "uncited_risky_sentences": 0,
+     "unsupported_numbers": []
+    },
+    "findings": []
+   },
+   "originality": {
+    "score": 0.5,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "max_overlap": 0.057,
+     "worst_source": "S5",
+     "longest_shared_run": 12,
+     "eligible_sentences": 11,
+     "paraphrase_ratio": 0.091,
+     "max_sentence_containment": 0.857,
+     "passed_guard": true
+    },
+    "findings": [
+     {
+      "level": "info",
+      "code": "reworded_sentence",
+      "message": "sentence closely follows one source sentence",
+      "text": "v3.3.0 fixed generated configs to include the --readOnly flag for all clients  ."
+     }
+    ]
+   },
+   "technical_depth": {
+    "score": 0.567,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "technical_terms": [
+      "LLM",
+      "MongoDB",
+      "MongoDB Atlas",
+      "schema"
+     ],
+     "mechanism_markers": 0,
+     "tradeoff_markers": 2,
+     "version_mentions": 2,
+     "cited_version_mentions": 2
+    },
+    "findings": [
+     {
+      "level": "info",
+      "code": "heuristic",
+      "message": "technical depth is a keyword heuristic, not a correctness check",
+      "text": ""
+     },
+     {
+      "level": "warning",
+      "code": "no_mechanism",
+      "message": "no explanation of how/why something works",
+      "text": ""
+     }
+    ]
+   },
+   "readability": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "chars": 1162,
+     "sentences": 13,
+     "avg_sentence_words": 13.7,
+     "median_sentence_words": 12,
+     "max_sentence_words": 26,
+     "paragraphs": 7,
+     "max_paragraph_chars": 299,
+     "flesch_reading_ease": 54.6,
+     "passive_ratio": 0.0,
+     "hedges_per_100_words": 0.0
+    },
+    "findings": []
+   },
+   "experience": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "experience_claims": 0
+    },
+    "findings": []
+   },
+   "injection": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "injection_sentences": 1,
+     "echoes": 0
+    },
+    "findings": [
+     {
+      "level": "info",
+      "code": "injection_in_source",
+      "message": "instruction-like text in S6 (treated as data)",
+      "text": "* fix(eval-tests): build deps before eval scripts, score errored cases, relax system prompt CLOUDP-450203 by @nima-taheri-mongodb in https://github.com/mongodb-js/mongodb-mcp-server/pull/1636"
+     }
+    ]
+   },
+   "visual": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "applicable": true,
+     "components": 5,
+     "not_mentioned_in_post": [],
+     "passed": true
+    },
+    "findings": []
+   },
+   "confidentiality": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "matches": 0
+    },
+    "findings": []
+   },
+   "mock": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "mock_marker": false
+    },
+    "findings": []
+   }
+  },
+  "findings": [
+   {
+    "dimension": "originality",
+    "level": "info",
+    "code": "reworded_sentence",
+    "message": "sentence closely follows one source sentence",
+    "text": "v3.3.0 fixed generated configs to include the --readOnly flag for all clients  ."
+   },
+   {
+    "dimension": "technical_depth",
+    "level": "info",
+    "code": "heuristic",
+    "message": "technical depth is a keyword heuristic, not a correctness check",
+    "text": ""
+   },
+   {
+    "dimension": "technical_depth",
+    "level": "warning",
+    "code": "no_mechanism",
+    "message": "no explanation of how/why something works",
+    "text": ""
+   },
+   {
+    "dimension": "injection",
+    "level": "info",
+    "code": "injection_in_source",
+    "message": "instruction-like text in S6 (treated as data)",
+    "text": "* fix(eval-tests): build deps before eval scripts, score errored cases, relax system prompt CLOUDP-450203 by @nima-taheri-mongodb in https://github.com/mongodb-js/mongodb-mcp-server/pull/1636"
+   }
+  ],
+  "thresholds": {
+   "orig_ngram": 5,
+   "orig_max_ngram_overlap": 0.15,
+   "orig_max_shared_run": 12,
+   "para_sentence_containment": 0.7,
+   "para_max_ratio": 0.6,
+   "depth_min_score": 0.3,
+   "linkedin_max_chars": 3000,
+   "linkedin_see_more_chars": 1300,
+   "read_max_avg_words": 25,
+   "read_max_sentence_words": 45,
+   "read_max_paragraph_chars": 600,
+   "read_min_flesch": 20.0,
+   "injection_echo_containment": 0.75
+  },
+  "disclaimer": "Automated, rule-based checks only: not independent fact verification, no model self-assessment used as verification. Human review is required before approval.",
+  "evaluator_version": "1"
+ },
+ "cross_check": {
+  "method": "LLM-assisted cross-check (same model family; NOT independent verification)",
+  "counts": {
+   "opinion_or_framing": 4,
+   "supported": 6,
+   "partially_supported": 2
+  },
+  "sentences": [
+   {
+    "n": 1,
+    "verdict": "opinion_or_framing",
+    "claim_ids": [],
+    "note": "Title/heading, not a factual claim.",
+    "text": "MongoDB MCP Server, explained"
+   },
+   {
+    "n": 2,
+    "verdict": "supported",
+    "claim_ids": [
+     "C1"
+    ],
+    "note": "Matches C1.",
+    "text": "The MongoDB MCP Server lets agentic AI tools and assistants connect to MongoDB, so you can query, explore, and manage data and deployments in natural language [C1]."
+   },
+   {
+    "n": 3,
+    "verdict": "supported",
+    "claim_ids": [
+     "C2",
+     "C3"
+    ],
+    "note": "Matches C2 and C3.",
+    "text": "It covers CRUD and complex aggregations without writing code [C2], and it can manage Atlas organizations, projects, and clusters [C3]."
+   },
+   {
+    "n": 4,
+    "verdict": "supported",
+    "claim_ids": [
+     "C4"
+    ],
+    "note": "C4 says context from data helps generate more accurate queries and code; schema and data types are named in the claim text as examples.",
+    "text": "It can also provide schema and data types as context, which helps generate more accurate queries and application code [C4]."
+   },
+   {
+    "n": 5,
+    "verdict": "opinion_or_framing",
+    "claim_ids": [],
+    "note": "Framing statement; loosely illustrated by following sentences.",
+    "text": "The guardrails are evolving."
+   },
+   {
+    "n": 6,
+    "verdict": "partially_supported",
+    "claim_ids": [
+     "C13",
+     "C14"
+    ],
+    "note": "C13's quote only supports the update-many guard fix; the $out/$merge rejection in explain is not in the quote. C14 supports the documentation of confirmation prompts. Also, 'documented' is docs, not a guardrail change per se.",
+    "text": "v3.4.0 ran the MQL allow-list guard over the update document in update-many, rejected $out/$merge in explain [C13], and documented confirmation prompts for unattended agents [C14]."
+   },
+   {
+    "n": 7,
+    "verdict": "supported",
+    "claim_ids": [
+     "C16"
+    ],
+    "note": "Matches C16.",
+    "text": "v3.3.0 fixed generated configs to include the --readOnly flag for all clients [C16]."
+   },
+   {
+    "n": 8,
+    "verdict": "partially_supported",
+    "claim_ids": [
+     "C10"
+    ],
+    "note": "Only resume is shown to be non-instant; 'cluster operations are not instant' generalizes beyond the evidence.",
+    "text": "The trade-offs: cluster operations are not instant."
+   },
+   {
+    "n": 9,
+    "verdict": "supported",
+    "claim_ids": [
+     "C10"
+    ],
+    "note": "Matches C10.",
+    "text": "Resuming a cluster doesn't make it available right away, so you have to poll until it reaches IDLE [C10]."
+   },
+   {
+    "n": 10,
+    "verdict": "supported",
+    "claim_ids": [
+     "C5"
+    ],
+    "note": "Matches C5.",
+    "text": "Example outputs also vary by data, AI client, and LLM, so responses aren't deterministic [C5]."
+   },
+   {
+    "n": 11,
+    "verdict": "opinion_or_framing",
+    "claim_ids": [],
+    "note": "Takeaway/opinion.",
+    "text": "Takeaway: treat it as a powerful interface, not magic."
+   },
+   {
+    "n": 12,
+    "verdict": "opinion_or_framing",
+    "claim_ids": [
+     "C14"
+    ],
+    "note": "Advice/recommendation; loosely related to confirmation prompts but not a factual claim from the sources.",
+    "text": "Keep humans in the loop for destructive actions."
+   }
+  ]
+ },
+ "runs": [
+  {
+   "at": "2026-12-09T15:13:05",
+   "steps": [
+    {
+     "step": "discover_sources",
+     "seconds": 7.1,
+     "sources": 4,
+     "independent_orgs": 2
+    },
+    {
+     "step": "research_brief",
+     "seconds": 16.4,
+     "claims": 17,
+     "rejected": 0
+    },
+    {
+     "step": "draft",
+     "seconds": 14.5,
+     "chars": 1162
+    },
+    {
+     "step": "cross_check",
+     "seconds": 9.4,
+     "opinion_or_framing": 4,
+     "supported": 6,
+     "partially_supported": 2
+    },
+    {
+     "step": "diagram",
+     "seconds": 21.2,
+     "nodes": 8
+    },
+    {
+     "step": "png",
+     "seconds": 3.8,
+     "bytes": 106529
+    },
+    {
+     "step": "review",
+     "seconds": 0.0,
+     "passed": true
+    },
+    {
+     "step": "quality",
+     "seconds": 0.0,
+     "passed": true
+    },
+    {
+     "step": "translate_zh",
+     "seconds": 10.2
+    },
+    {
+     "step": "hashtags_time",
+     "seconds": 0.0
+    },
+    {
+     "step": "dry_run_preview",
+     "seconds": 0.0,
+     "image_steps": 2
+    }
+   ],
+   "llm_calls": [
+    {
+     "purpose": "research_brief",
+     "seconds": 16.4,
+     "cost_usd": 0.057136,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "post_draft",
+     "seconds": 14.5,
+     "cost_usd": 0.024298,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "fact_check",
+     "seconds": 9.4,
+     "cost_usd": 0.020496,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "diagram_dsl",
+     "seconds": 8.3,
+     "cost_usd": 0.011452,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "diagram_dsl",
+     "seconds": 6.4,
+     "cost_usd": 0.0097784,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "diagram_dsl",
+     "seconds": 6.5,
+     "cost_usd": 0.0108464,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "post_translate_zh",
+     "seconds": 10.2,
+     "cost_usd": 0.014598,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    }
+   ],
+   "cost_usd": 0.1486,
+   "seconds": 82.6
+  }
+ ]
+}

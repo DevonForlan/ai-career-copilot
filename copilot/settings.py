@@ -42,6 +42,9 @@ DEFAULTS: dict = {
                   "monthly_usd_cap": 5.0},
     # Content feeds for topic discovery (public RSS/Atom only).
     "feeds": {"urls": ["https://www.mongodb.com/blog/rss", "https://aws.amazon.com/blogs/database/feed/"]},
+    # Daily background run (copilot.ops.runner). daily_drafts > 0 generates that many review drafts per day via the
+    # public-data content provider (budget-capped); 0 = off. Nothing is ever published automatically.
+    "ops": {"daily_drafts": 0},
     "linkedin": {"plan": "unset", "publish_mode": "click", "api_version": "202611",
                  "redirect_uri": "http://127.0.0.1:8000/auth/linkedin/callback"},
     "budget": {"option": "unset"},

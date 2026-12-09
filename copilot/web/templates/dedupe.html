@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}
+<h1>知識庫去重</h1>
+<p class="small muted">本機多語語意（paraphrase-multilingual-MiniLM，離線）+ 規則（日期、數字、技術詞）。合併只是把重複紀錄隱藏並指向保留的紀錄，<b>不刪除、不改驗證狀態</b>，隨時可復原。高信心自動合併；低信心等你決定。</p>
+<form method="post" action="/kb/dedupe/run"><button class="primary">重新偵測</button></form>
+<p class="small">{% for k, v in counts.items() %}<a href="?status={{ k }}">{{ {'suggested':'待審','applied':'已合併','undone':'已復原','rejected':'不同紀錄'}.get(k,k) }} {{ v }}</a> · {% endfor %}<a href="?">全部</a></p>
+<table><tr><th>保留</th><th>重複（被合併）</th><th>類型</th><th>分數</th><th>理由</th><th>狀態</th><th></th></tr>
+{% for m in queue %}<tr><td>{{ m.kept_title[:70] }}</td><td>{{ m.merged_title[:70] }}</td><td>{{ m.kind|zh }}</td>
+<td>{{ m.score }} <span class="pill">{{ '高' if m.confidence == 'high' else '低' }}</span></td><td class="small">{{ m.reasons|join('；') }}</td>
+<td>{{ {'suggested':'待審','applied':'已合併','undone':'已復原','rejected':'不同紀錄'}[m.status] }}{% if m.decided_by %} <span class="muted small">({{ '系統' if m.decided_by=='system' else '你' }})</span>{% endif %}</td>
+<td>{% if m.status in ('suggested','undone','rejected') %}<form method="post" action="/kb/dedupe/{{ m.id }}/apply" style="display:inline"><button>合併</button></form>{% endif %}
+{% if m.status == 'suggested' %}<form method="post" action="/kb/dedupe/{{ m.id }}/reject" style="display:inline"><button>不同</button></form>{% endif %}
+{% if m.status == 'applied' %}<form method="post" action="/kb/dedupe/{{ m.id }}/undo" style="display:inline"><button>復原</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7" class="muted">沒有項目。</td></tr>{% endfor %}</table>
+{% endblock %}

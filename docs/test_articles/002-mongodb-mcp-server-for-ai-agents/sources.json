@@ -1,0 +1,135 @@
+{
+ "sources": [
+  {
+   "id": "S5",
+   "url": "https://github.com/mongodb-js/mongodb-mcp-server/releases/tag/v3.4.0",
+   "title": "v3.4.0",
+   "fetched_at": "2026-12-09T07:11:45Z",
+   "chars": 3275
+  },
+  {
+   "id": "S6",
+   "url": "https://github.com/mongodb-js/mongodb-mcp-server/releases/tag/v3.3.0",
+   "title": "v3.3.0",
+   "fetched_at": "2026-12-09T07:11:46Z",
+   "chars": 2106
+  },
+  {
+   "id": "S7",
+   "url": "https://www.mongodb.com/docs/mcp-server/",
+   "title": "What is the MongoDB MCP Server?",
+   "fetched_at": "2026-12-09T07:11:47Z",
+   "chars": 1549
+  },
+  {
+   "id": "S8",
+   "url": "https://www.mongodb.com/docs/mcp-server/examples/",
+   "title": "MongoDB MCP Server Usage Examples",
+   "fetched_at": "2026-12-09T07:11:49Z",
+   "chars": 12000
+  }
+ ],
+ "discovery": {
+  "keywords": [
+   "mongodb",
+   "mcp",
+   "server",
+   "agents"
+  ],
+  "candidates": 48,
+  "independence": {
+   "organisations": [
+    "GitHub:mongodb-js",
+    "MongoDB"
+   ],
+   "independent_orgs": 2,
+   "warning": null
+  },
+  "errors": [],
+  "added": [
+   {
+    "url": "https://github.com/mongodb-js/mongodb-mcp-server/releases/tag/v3.4.0",
+    "title": "mongodb-js/mongodb-mcp-server v3.4.0",
+    "kind": "release",
+    "org": "GitHub:mongodb-js",
+    "date": "2026-11-24",
+    "version": "v3.4.0",
+    "score": 0.818,
+    "why": [
+     "release notes of mongodb-js/mongodb-mcp-server",
+     "relevance 0.67, authority 0.95, recency 1.0"
+    ],
+    "versions": [
+     "v3.4.0"
+    ],
+    "page_date": "2026-11-24",
+    "truncated": false,
+    "chars": 3275
+   },
+   {
+    "url": "https://github.com/mongodb-js/mongodb-mcp-server/releases/tag/v3.3.0",
+    "title": "mongodb-js/mongodb-mcp-server v3.3.0",
+    "kind": "release",
+    "org": "GitHub:mongodb-js",
+    "date": "2026-11-09",
+    "version": "v3.3.0",
+    "score": 0.818,
+    "why": [
+     "release notes of mongodb-js/mongodb-mcp-server",
+     "relevance 0.67, authority 0.95, recency 1.0"
+    ],
+    "versions": [
+     "v3.3.0"
+    ],
+    "page_date": "2026-11-09",
+    "truncated": false,
+    "chars": 2107
+   },
+   {
+    "url": "https://www.mongodb.com/docs/mcp-server/",
+    "title": "mcp server",
+    "kind": "docs",
+    "org": "MongoDB",
+    "date": "",
+    "version": "",
+    "score": 0.753,
+    "why": [
+     "slug matches ['mcp', 'server']",
+     "relevance 0.67, authority 1.0, recency 0.6"
+    ],
+    "versions": [],
+    "page_date": "2026-01-01",
+    "truncated": false,
+    "chars": 1549
+   },
+   {
+    "url": "https://www.mongodb.com/docs/mcp-server/examples/",
+    "title": "examples",
+    "kind": "docs",
+    "org": "MongoDB",
+    "date": "",
+    "version": "",
+    "score": 0.753,
+    "why": [
+     "slug matches ['mcp', 'server']",
+     "relevance 0.67, authority 1.0, recency 0.6"
+    ],
+    "versions": [
+     "0.117",
+     "0.77",
+     "1.02",
+     "1.1",
+     "1.15",
+     "1.3",
+     "1.42",
+     "10.0",
+     "138.4",
+     "17.99"
+    ],
+    "page_date": "2010-03-09",
+    "truncated": true,
+    "chars": 12000
+   }
+  ]
+ }
+}

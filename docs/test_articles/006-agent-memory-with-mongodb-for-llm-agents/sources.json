@@ -1,0 +1,136 @@
+{
+ "sources": [
+  {
+   "id": "S19",
+   "url": "https://arxiv.org/abs/2612.11982v1",
+   "title": "FlashMEM: Bridging Agent Memory and Efficient LLM Inference",
+   "fetched_at": "2026-12-09T03:53:17Z",
+   "chars": 3096
+  },
+  {
+   "id": "S20",
+   "url": "https://arxiv.org/abs/2612.12493v1",
+   "title": "Recoverable Context Compression for Long-Horizon LLM Agents",
+   "fetched_at": "2026-12-09T03:53:17Z",
+   "chars": 2709
+  },
+  {
+   "id": "S21",
+   "url": "https://www.mongodb.com/company/blog/product-release-announcements/introducing-mongodb-google-adk-integration-durable-memory-agent-state",
+   "title": "Introducing the MongoDB Google ADK Integration: Durable Memory for Agent State",
+   "fetched_at": "2026-12-09T03:53:19Z",
+   "chars": 6170
+  },
+  {
+   "id": "S22",
+   "url": "https://www.mongodb.com/company/blog/technical/agent-memory-inside-harness",
+   "title": "Agent Memory Inside the Harness",
+   "fetched_at": "2026-12-09T03:53:20Z",
+   "chars": 12000
+  }
+ ],
+ "discovery": {
+  "keywords": [
+   "agent",
+   "memory",
+   "mongodb",
+   "llm",
+   "agents"
+  ],
+  "candidates": 56,
+  "independence": {
+   "organisations": [
+    "MongoDB",
+    "arXiv authors"
+   ],
+   "independent_orgs": 2,
+   "warning": null
+  },
+  "errors": [],
+  "added": [
+   {
+    "url": "https://arxiv.org/abs/2612.11982v1",
+    "title": "FlashMEM: Bridging Agent Memory and Efficient LLM Inference",
+    "kind": "paper",
+    "org": "arXiv authors",
+    "date": "2026-12-07",
+    "version": "",
+    "score": 0.97,
+    "why": [
+     "arXiv query ['agent', 'memory', 'llm']",
+     "relevance 1.00, authority 0.9, recency 1.0"
+    ],
+    "versions": [
+     "10.9",
+     "30.2",
+     "33.1",
+     "62.3",
+     "83.2",
+     "84.6",
+     "91.1",
+     "93.4"
+    ],
+    "page_date": "2026-12-07",
+    "truncated": false,
+    "chars": 3096
+   },
+   {
+    "url": "https://arxiv.org/abs/2612.12493v1",
+    "title": "Recoverable Context Compression for Long-Horizon LLM Agents",
+    "kind": "paper",
+    "org": "arXiv authors",
+    "date": "2026-12-08",
+    "version": "",
+    "score": 0.845,
+    "why": [
+     "arXiv query ['agent', 'memory', 'llm']",
+     "relevance 0.75, authority 0.9, recency 1.0"
+    ],
+    "versions": [],
+    "page_date": "2026-12-08",
+    "truncated": false,
+    "chars": 2709
+   },
+   {
+    "url": "https://www.mongodb.com/company/blog/product-release-announcements/introducing-mongodb-google-adk-integration-durable-memory-agent-state",
+    "title": "introducing mongodb google adk integration durable memory agent state",
+    "kind": "vendor_blog",
+    "org": "MongoDB",
+    "date": "2026-11-11",
+    "version": "",
+    "score": 0.8,
+    "why": [
+     "slug matches ['agent', 'memory', 'agents']",
+     "relevance 0.75, authority 0.75, recency 1.0"
+    ],
+    "versions": [
+     "2.0",
+     "3.8",
+     "8.0"
+    ],
+    "page_date": "2026-11-04",
+    "truncated": false,
+    "chars": 6170
+   },
+   {
+    "url": "https://www.mongodb.com/company/blog/technical/agent-memory-inside-harness",
+    "title": "agent memory inside harness",
+    "kind": "vendor_blog",
+    "org": "MongoDB",
+    "date": "2026-08-18",
+    "version": "",
+    "score": 0.8,
+    "why": [
+     "slug matches ['agent', 'memory', 'agents']",
+     "relevance 0.75, authority 0.75, recency 1.0"
+    ],
+    "versions": [
+     "2501.00663"
+    ],
+    "page_date": "2026-08-18",
+    "truncated": true,
+    "chars": 12000
+   }
+  ]
+ }
+}

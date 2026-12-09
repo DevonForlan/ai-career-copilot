@@ -70,6 +70,7 @@ class ResumeReport:
     confidential: int = 0
     skills_suggested: list = field(default_factory=list)
     warnings: list = field(default_factory=list)
+    ocr: dict | None = None
 
     def to_dict(self):
         return asdict(self)
@@ -254,12 +255,20 @@ def import_resume(conn, path: str | Path, denylist: list[str] | None = None, sug
         from copilot.kb import denylist_candidates as DC
         denylist = S.load_denylist() + [c["term"] for c in DC.pending()]
     text = extract_text(path)
+    ocr_used = False
+    if len(text.strip()) < 50 and path.suffix.lower() == ".pdf":
+        from copilot.kb import ocr as OCR
+        if OCR.available_languages():
+            res = OCR.ocr_pdf(path, "zh-Hant-TW" if "zh-Hant-TW" in OCR.available_languages() else OCR.available_languages()[0])
+            text, ocr_used = res.text, True
+            rep.ocr = res.stats()
+            rep.warnings.append(f"scanned PDF: text from local Windows OCR ({res.stats()['low_confidence_lines']} low-confidence lines)")
     rep.chars = len(text)
     if len(text.strip()) < 50:
         rep.warnings.append("almost no text extracted (scanned/image PDF?) — nothing imported")
         return rep
     secs = split_sections(text)
-    evidence = f"resume file: {path.name}"
+    evidence = f"resume file: {path.name}" + (" (OCR)" if ocr_used else "")
     existing = {_norm(r["title"] + json.dumps(json.loads(r["body"]).get("bullets", []), ensure_ascii=False))
                 for r in conn.execute("SELECT title, body FROM kb_item WHERE evidence_source LIKE 'resume file:%'")}
     existing_ach = {_norm(r["title"]) for r in conn.execute("SELECT title FROM kb_item WHERE kind='achievement'")}

@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
+import time
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -30,9 +32,14 @@ def main(argv=None) -> int:
     g = sub.add_parser("db"); g.add_argument("action", choices=["init", "backup", "restore"]); g.add_argument("file", nargs="?")
     g = sub.add_parser("jobs"); g.add_argument("action", choices=["import-watchlist", "fetch", "score"])
     g.add_argument("path", nargs="?", default=str(db.ROOT / "examples" / "companies.example.yaml")); g.add_argument("--all", action="store_true")
-    g = sub.add_parser("kb"); g.add_argument("action", choices=["import-linkedin", "import-resumes", "denylist-candidates"])
+    g = sub.add_parser("kb"); g.add_argument("action", choices=["import-linkedin", "import-resumes", "denylist-candidates", "dedupe", "master-resume"])
     g.add_argument("--path"); g.add_argument("--scan-downloads", action="store_true")
     g.add_argument("--dir", action="append", default=[], help="folder to read (resumes) or whose sub-folder NAMES become denylist candidates")
+    g = sub.add_parser("daily"); g.add_argument("--steps", default=""); g.add_argument("--force", action="store_true")
+    g = sub.add_parser("content"); g.add_argument("action", choices=["generate", "export"])
+    g.add_argument("topics", nargs="*"); g.add_argument("--post", type=int, action="append", default=[])
+    g.add_argument("--model", default=""); g.add_argument("--export-dir", default="")
+    g.add_argument("--pillar", default="MongoDB × AI")
     g = sub.add_parser("publish"); g.add_argument("action", choices=["reminders"])
     g = sub.add_parser("auth"); g.add_argument("action", choices=["check"])
     g = sub.add_parser("serve"); g.add_argument("--port", type=int, default=8000)
@@ -77,6 +84,25 @@ def main(argv=None) -> int:
         if a.action == "score":
             print("scored:", JS.parse_and_score(c)); return 0
 
+    if a.group == "kb" and a.action == "dedupe":
+        from copilot.kb import dedupe as DD
+        c = _conn(a)
+        print(json.dumps(DD.run(c, Path(a.db).parent / "cache" / "models"), ensure_ascii=False))
+        return 0
+    if a.group == "kb" and a.action == "master-resume":
+        from copilot.resume import master as M
+        from copilot.resume import service as RS
+        c = _conn(a)
+        out = Path(a.path or Path(a.db).parent.parent / "private" / "master_resume")
+        r = M.build(c, out, RS.header(c))
+        y = r["years"]
+        print(json.dumps({"out_dir": str(out), "experiences": r["experiences"], "skills": r["skills"],
+                          "full_time_years": y["full_time_years"], "internship_years": y["internship_years"],
+                          "naive_sum_years": y["naive_sum_years"], "overlap_months_removed": y["overlap_months_removed"],
+                          "skipped": len(y["experiences_skipped"]),
+                          "ats": {lang: {"passed": v["passed"], **{p: {k: x[k] for k in x if k != "chars"} for p, x in v["parsers"].items()}}
+                                  for lang, v in r["ats"].items()}, "errors": r.get("errors", [])}, ensure_ascii=False, indent=1))
+        return 0
     if a.group == "kb" and a.action == "denylist-candidates":
         from copilot.kb import denylist_candidates as DC
         terms = DC.gather([Path(d) for d in a.dir])
@@ -114,6 +140,47 @@ def main(argv=None) -> int:
         print(json.dumps({k: v for k, v in rep.to_dict().items() if k != "files"}, indent=2, ensure_ascii=False))
         for f, info in rep.files.items():
             print(f"  {f:35} rows={info['rows']:<5} {info['action']}")
+        return 0
+
+    if a.group == "daily":
+        from copilot.ops.runner import STEPS, Locked, Runner
+        steps = [x for x in a.steps.split(",") if x] or list(STEPS)
+        try:
+            out = Runner(Path(a.db), Path(__file__).resolve().parent.parent).run(steps, force=a.force)
+        except Locked as e:
+            print(e); return 2
+        print(json.dumps(out, ensure_ascii=False, default=str)[:4000])
+        return 0 if all(v.get("ok", True) for v in out.values()) else 1
+
+    if a.group == "content":
+        from copilot.content import pipeline as PL
+        from copilot.content import service as CS
+        c = _conn(a)
+        data_dir = Path(a.db).parent if getattr(a, "db", None) else db.DEFAULT_DB.parent
+        out = []
+        if a.action == "generate":
+            gate, label = CS.public_gate(c, model=a.model or None)
+            if label.startswith("mock"):
+                print(f"WARNING: public-content provider is {label} — output will be MOCK, not a real generation")
+            jobs = [(t, None) for t in a.topics] + [(None, pid) for pid in a.post]
+            for topic, pid in jobs:
+                t0 = time.time()
+                try:
+                    r = PL.generate(c, topic or "", gate, cache_dir=data_dir / "cache" / "sources",
+                                    image_dir=data_dir / "images", pillar=a.pillar, post_id=pid,
+                                    progress=lambda s: print(f"  … {s}", flush=True))
+                    out.append(r["post_id"])
+                    print(f"post {r['post_id']}: {r['state']} cost=${r['cost_usd']} {time.time() - t0:.0f}s "
+                          f"review_passed={r['review'].get('passed')}", flush=True)
+                except Exception as e:  # noqa: BLE001
+                    c.rollback()           # never leave a write transaction (and its lock) open for the next topic
+                    print(f"FAILED {topic or pid}: {type(e).__name__}: {e}", flush=True)
+        ids = out or a.post
+        if a.export_dir:
+            for pid in ids:
+                post = c.execute("SELECT topic FROM post WHERE id=?", (pid,)).fetchone()
+                slug = re.sub(r"[^a-z0-9]+", "-", post["topic"].lower()).strip("-")[:60]
+                print("exported", PL.export(c, pid, Path(a.export_dir) / f"{pid:03d}-{slug}"))
         return 0
 
     if a.group == "publish":

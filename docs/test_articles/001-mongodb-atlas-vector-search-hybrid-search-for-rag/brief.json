@@ -1,0 +1,169 @@
+{
+ "topic": "MongoDB Atlas Vector Search hybrid search for RAG",
+ "claims": [
+  {
+   "id": "C1",
+   "claim": "Hybrid search in MongoDB Vector Search aggregates different search methods or queries for the same or similar criteria, using ranking algorithms to return unified results; $rankFusion and $scoreFusion perform it.",
+   "source_id": "S2",
+   "quote": "A hybrid search is an aggregation of different search methods or search queries for the same or similar query criteria.",
+   "kind": "fact"
+  },
+  {
+   "id": "C2",
+   "claim": "Reciprocal rank fusion uses a fixed rank_constant of 60 that users cannot change.",
+   "source_id": "S2",
+   "quote": "You cannot set the value of rank_constant and it defaults to 60.",
+   "kind": "limitation"
+  },
+  {
+   "id": "C3",
+   "claim": "The reciprocal rank formula is 1 / (r + rank_constant).",
+   "source_id": "S2",
+   "quote": "reciprocal_rank = 1 / ( r + rank_constant )",
+   "kind": "fact"
+  },
+  {
+   "id": "C4",
+   "claim": "Relative score fusion ($scoreFusion) uses actual relevance scores rather than rank positions, and supports three normalization methods: none, sigmoid, and minMaxScaler.",
+   "source_id": "S2",
+   "quote": "Relative score fusion is a technique to combine results from different search methods into a single result set by using the actual relevance scores from each pipeline — rather than the rank position of documents.",
+   "kind": "fact"
+  },
+  {
+   "id": "C5",
+   "claim": "Normalization is needed because score scales differ across retrieval methods, e.g., vector scores vs. BM25 scores.",
+   "source_id": "S2",
+   "quote": "Score scales differ significantly across retrieval methods — for example, vector search scores are typically between 0 and 1, while full-text BM25 scores can range much higher.",
+   "kind": "fact"
+  },
+  {
+   "id": "C6",
+   "claim": "In $scoreFusion, the default combination method for weighted scores is averaging; weights default to 1.",
+   "source_id": "S2",
+   "quote": "The default combination method is avg, which averages the weighted scores.",
+   "kind": "fact"
+  },
+  {
+   "id": "C7",
+   "claim": "MongoDB recommends per-query weighting of lexical and vector queries rather than static weights.",
+   "source_id": "S2",
+   "quote": "MongoDB recommends weighing lexical and vector queries on a per-query basis rather than having static weights for all queries to improve the relevance of the results for each query.",
+   "kind": "opinion"
+  },
+  {
+   "id": "C8",
+   "claim": "$rankFusion and $scoreFusion sub-pipelines must run against the same collection; cross-collection search is not supported by them.",
+   "source_id": "S2",
+   "quote": "You cannot use the $rankFusion or $scoreFusion stage to search across collections.",
+   "kind": "limitation"
+  },
+  {
+   "id": "C9",
+   "claim": "Sub-pipelines run serially, and pagination is not supported.",
+   "source_id": "S2",
+   "quote": "$rankFusion and $scoreFusion sub-pipelines run serially, not in parallel.",
+   "kind": "limitation"
+  },
+  {
+   "id": "C10",
+   "claim": "$rankFusion and $scoreFusion do not support pagination.",
+   "source_id": "S2",
+   "quote": "$rankFusion and $scoreFusion do not support pagination.",
+   "kind": "limitation"
+  },
+  {
+   "id": "C11",
+   "claim": "Version requirements: $rankFusion needs MongoDB 8.0+, while $scoreFusion needs 8.3+.",
+   "source_id": "S2",
+   "quote": "$rankFusion is supported only on MongoDB 8.0 and later (including the latest version with auto upgrades). $scoreFusion is available on v8.3 and later.",
+   "kind": "limitation"
+  },
+  {
+   "id": "C12",
+   "claim": "MongoDB recommends limiting results per sub-pipeline, using $limit where the stage (e.g., $search) lacks a limit option.",
+   "source_id": "S2",
+   "quote": "MongoDB recommends setting limits for the number of results to return for each sub-pipeline.",
+   "kind": "opinion"
+  },
+  {
+   "id": "C13",
+   "claim": "Disjoint result sets from sub-pipelines can be acceptable for catching false negatives, a tradeoff against getting similar results across pipelines.",
+   "source_id": "S2",
+   "quote": "If you want to capture false negatives that one search methodology could not catch, having disjoint results from individual sub-pipelines might be acceptable.",
+   "kind": "tradeoff"
+  },
+  {
+   "id": "C14",
+   "claim": "$rankFusion ranks by position using RRF, whereas $scoreFusion ranks by scores assigned by input pipelines.",
+   "source_id": "S2",
+   "quote": "While $rankFusion ranks documents based on their positions (relative ranks) in input pipelines using the Reciprocal Rank Fusion algorithm, $scoreFusion ranks documents based on scores assigned by the input pipelines, using mathematical expressions for combining the results.",
+   "kind": "fact"
+  },
+  {
+   "id": "C15",
+   "claim": "The $rerank stage can reorder results after $rankFusion or $scoreFusion.",
+   "source_id": "S2",
+   "quote": "to reorder the documents in the results based on relevance to the query, you can use the $rerank stage after the $rankFusion or $scoreFusion stage.",
+   "kind": "fact"
+  },
+  {
+   "id": "C16",
+   "claim": "A basic Atlas Vector Search RAG flow vectorizes the prompt, retrieves similar documents, and passes them with the prompt to the LLM as context.",
+   "source_id": "S1",
+   "quote": "The prompt is vectorized and sent to Atlas Vector Search; similar documents are retrieved.",
+   "kind": "fact"
+  },
+  {
+   "id": "C17",
+   "claim": "Vector search can surface semantically related documents without explicit keyword mention (e.g., rain for 'adverse weather').",
+   "source_id": "S1",
+   "quote": "which surfaces claim documents whose claim description relates to similar concepts (e.g., rain) without needing to mention them explicitly.",
+   "kind": "fact"
+  },
+  {
+   "id": "C18",
+   "claim": "Traditional vector-based RAG is weak on complex causal chains and cross-domain synthesis in maintenance queries.",
+   "source_id": "S3",
+   "quote": "traditional vector-based RAG shows weaknesses with two characteristics which are common in real maintenance queries: complex causal chains and cross-domain synthesis.",
+   "kind": "limitation"
+  },
+  {
+   "id": "C19",
+   "claim": "SuSi-RAG improved top-1 retrieval accuracy from 61.5% to 96.2% over a vector baseline in a proof-of-concept.",
+   "source_id": "S3",
+   "quote": "SuSi-RAG improves top-1 retrieval accuracy from 61.5% to 96.2% and expert-rated answer quality from 44.9% to 84.1% against a vector-based baseline.",
+   "kind": "fact"
+  },
+  {
+   "id": "C20",
+   "claim": "NeuroLens uses hybrid dense+BM25 retrieval fused with RRF, then cross-encoder re-scoring.",
+   "source_id": "S4",
+   "quote": "retrieves evidence with a hybrid of dense vectors (bge-small-en-v1.5 in Qdrant) and BM25 fused with Reciprocal Rank Fusion, and re-scores candidates with an ONNX cross-encoder",
+   "kind": "fact"
+  },
+  {
+   "id": "C21",
+   "claim": "In NeuroLens's 30-question benchmark, the hybrid pipeline outperformed BM25-only and dense-only retrieval.",
+   "source_id": "S4",
+   "quote": "the full hybrid pipeline ranked an expected paper first for 61 percent of answerable questions and within the top three for 87 percent (MRR 0.74), outperforming BM25-only and dense-only retrieval",
+   "kind": "fact"
+  },
+  {
+   "id": "C22",
+   "claim": "NeuroLens's guardrail declined all unanswerable questions but produced one false refusal among answerable ones.",
+   "source_id": "S4",
+   "quote": "An optional guardrail declined all seven unanswerable questions before generation, at the cost of one false refusal among 23 answerable ones.",
+   "kind": "tradeoff"
+  }
+ ],
+ "angles": [
+  "When to choose $rankFusion (rank-based RRF) versus $scoreFusion (score-based with normalization) and the MongoDB 8.0 vs 8.3 version constraint",
+  "Operational limits of MongoDB hybrid search: same-collection only, no pagination, serial execution, no $project",
+  "Evidence that hybrid retrieval (dense + BM25 with RRF) beats single-method retrieval, and its small-benchmark caveats (30 questions)",
+  "Reranking after fusion ($rerank vs. cross-encoder) to improve RAG precision",
+  "Alternatives to vector-only RAG such as graph-based retrieval for causal/cross-domain queries",
+  "Per-query weighting and limiting sub-pipeline results for tuning hybrid search"
+ ],
+ "rejected": [],
+ "provider": "custom"
+}

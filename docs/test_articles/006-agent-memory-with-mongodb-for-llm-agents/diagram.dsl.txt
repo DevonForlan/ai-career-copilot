@@ -1,0 +1,7 @@
+title: Agent memory with MongoDB
+direction: LR
+caption: Session events flow into MongoDB, then are recalled via keyword matching.
+adk[Google ADK](source) -> sess[MongoDbSessionService](service): sessions, events, scoped state
+sess -> db[MongoDB](store): optimistic concurrency control
+sess -> mem[MongoDBMemoryService](service): session events
+mem -> recall[Keyword matching](service): recalls memories

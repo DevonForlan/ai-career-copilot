@@ -1,0 +1,740 @@
+{
+ "review": {
+  "unresolved_citations": [],
+  "uncited_risky_sentences": [],
+  "experience_claims": [],
+  "confidentiality": [],
+  "originality": {
+   "max_overlap": 0.005,
+   "worst_source": "S17",
+   "longest_shared_run": 5,
+   "passed": true
+  },
+  "char_count": 1178,
+  "passed": true,
+  "visual_consistency": {
+   "components": 5,
+   "not_mentioned_in_post": [],
+   "passed": true
+  },
+  "quality": {
+   "passed": true,
+   "reasons": [],
+   "scores": {
+    "facts": 1.0,
+    "originality": 0.75,
+    "technical_depth": 0.85,
+    "readability": 0.9,
+    "experience": 1.0,
+    "injection": 1.0,
+    "visual": 1.0,
+    "confidentiality": 1.0,
+    "mock": 1.0
+   },
+   "evaluator_version": "1"
+  }
+ },
+ "quality": {
+  "passed": true,
+  "reasons": [],
+  "scores": {
+   "facts": 1.0,
+   "originality": 0.75,
+   "technical_depth": 0.85,
+   "readability": 0.9,
+   "experience": 1.0,
+   "injection": 1.0,
+   "visual": 1.0,
+   "confidentiality": 1.0,
+   "mock": 1.0
+  },
+  "dimensions": {
+   "facts": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "citations": 6,
+     "unresolved": [],
+     "bad_quotes": [],
+     "uncited_risky_sentences": 0,
+     "unsupported_numbers": []
+    },
+    "findings": []
+   },
+   "originality": {
+    "score": 0.75,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "max_overlap": 0.006,
+     "worst_source": "S17",
+     "longest_shared_run": 5,
+     "eligible_sentences": 10,
+     "paraphrase_ratio": 0.3,
+     "max_sentence_containment": 1.0,
+     "passed_guard": true
+    },
+    "findings": [
+     {
+      "level": "info",
+      "code": "reworded_sentence",
+      "message": "sentence closely follows one source sentence",
+      "text": "Small chunks help embedding models better reflect meaning."
+     },
+     {
+      "level": "info",
+      "code": "reworded_sentence",
+      "message": "sentence closely follows one source sentence",
+      "text": "2. Parent and child documents are stored in a single collection."
+     },
+     {
+      "level": "info",
+      "code": "reworded_sentence",
+      "message": "sentence closely follows one source sentence",
+      "text": "3. That one collection serves as both the vector store and the document store."
+     }
+    ]
+   },
+   "technical_depth": {
+    "score": 0.85,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "technical_terms": [
+      "LLM",
+      "MongoDB",
+      "RAG",
+      "Vector Search",
+      "chunk(?:s|ing)?",
+      "schema"
+     ],
+     "mechanism_markers": 1,
+     "tradeoff_markers": 3,
+     "version_mentions": 0,
+     "cited_version_mentions": 0
+    },
+    "findings": [
+     {
+      "level": "info",
+      "code": "heuristic",
+      "message": "technical depth is a keyword heuristic, not a correctness check",
+      "text": ""
+     }
+    ]
+   },
+   "readability": {
+    "score": 0.9,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "chars": 1178,
+     "sentences": 13,
+     "avg_sentence_words": 13.9,
+     "median_sentence_words": 13,
+     "max_sentence_words": 29,
+     "paragraphs": 6,
+     "max_paragraph_chars": 366,
+     "flesch_reading_ease": 62.8,
+     "passive_ratio": 0.31,
+     "hedges_per_100_words": 0.0
+    },
+    "findings": [
+     {
+      "level": "warning",
+      "code": "passive_voice",
+      "message": "31% of sentences look passive",
+      "text": ""
+     }
+    ]
+   },
+   "experience": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "experience_claims": 0
+    },
+    "findings": []
+   },
+   "injection": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "injection_sentences": 0,
+     "echoes": 0
+    },
+    "findings": []
+   },
+   "visual": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "applicable": true,
+     "components": 5,
+     "not_mentioned_in_post": [],
+     "passed": true
+    },
+    "findings": []
+   },
+   "confidentiality": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "matches": 0
+    },
+    "findings": []
+   },
+   "mock": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "mock_marker": false
+    },
+    "findings": []
+   }
+  },
+  "findings": [
+   {
+    "dimension": "originality",
+    "level": "info",
+    "code": "reworded_sentence",
+    "message": "sentence closely follows one source sentence",
+    "text": "Small chunks help embedding models better reflect meaning."
+   },
+   {
+    "dimension": "originality",
+    "level": "info",
+    "code": "reworded_sentence",
+    "message": "sentence closely follows one source sentence",
+    "text": "2. Parent and child documents are stored in a single collection."
+   },
+   {
+    "dimension": "originality",
+    "level": "info",
+    "code": "reworded_sentence",
+    "message": "sentence closely follows one source sentence",
+    "text": "3. That one collection serves as both the vector store and the document store."
+   },
+   {
+    "dimension": "technical_depth",
+    "level": "info",
+    "code": "heuristic",
+    "message": "technical depth is a keyword heuristic, not a correctness check",
+    "text": ""
+   },
+   {
+    "dimension": "readability",
+    "level": "warning",
+    "code": "passive_voice",
+    "message": "31% of sentences look passive",
+    "text": ""
+   }
+  ],
+  "thresholds": {
+   "orig_ngram": 5,
+   "orig_max_ngram_overlap": 0.15,
+   "orig_max_shared_run": 12,
+   "para_sentence_containment": 0.7,
+   "para_max_ratio": 0.6,
+   "depth_min_score": 0.3,
+   "linkedin_max_chars": 3000,
+   "linkedin_see_more_chars": 1300,
+   "read_max_avg_words": 25,
+   "read_max_sentence_words": 45,
+   "read_max_paragraph_chars": 600,
+   "read_min_flesch": 20.0,
+   "injection_echo_containment": 0.75
+  },
+  "disclaimer": "Automated, rule-based checks only: not independent fact verification, no model self-assessment used as verification. Human review is required before approval.",
+  "evaluator_version": "1"
+ },
+ "cross_check": {
+  "method": "LLM-assisted cross-check (same model family; NOT independent verification)",
+  "counts": {
+   "partially_supported": 3,
+   "supported": 8,
+   "opinion_or_framing": 7
+  },
+  "sentences": [
+   {
+    "n": 1,
+    "verdict": "partially_supported",
+    "claim_ids": [
+     "C3",
+     "C2"
+    ],
+    "note": "Small chunks embed well is supported by C3; that each gives the LLM little surrounding context is implied by C2's 'broader context' but not stated directly.",
+    "text": "Small chunks embed well, but each one gives an LLM little surrounding context."
+   },
+   {
+    "n": 2,
+    "verdict": "supported",
+    "claim_ids": [
+     "C2"
+    ],
+    "note": "C2 says the parent child retriever improves RAG retrieval by giving the LLM broader context. The 'one way around that' framing is a mild inference.",
+    "text": "[C3] A parent child retriever is one way around that, because it improves RAG retrieval by giving the LLM broader context."
+   },
+   {
+    "n": 3,
+    "verdict": "supported",
+    "claim_ids": [
+     "C1"
+    ],
+    "note": "C1 states MongoDB implemented MongoDBAtlasParentDocumentRetriever in LangChain; 'native' is in the claim.",
+    "text": "[C2] MongoDB implemented a native version in LangChain, called MongoDBAtlasParentDocumentRetriever."
+   },
+   {
+    "n": 4,
+    "verdict": "opinion_or_framing",
+    "claim_ids": [],
+    "note": "Citation-only line with no content to verify.",
+    "text": "[C1]"
+   },
+   {
+    "n": 5,
+    "verdict": "opinion_or_framing",
+    "claim_ids": [],
+    "note": "Transitional heading, not a factual claim.",
+    "text": "How it works:"
+   },
+   {
+    "n": 6,
+    "verdict": "supported",
+    "claim_ids": [
+     "C3"
+    ],
+    "note": "C3 states documents are split into small chunks, each embedded and stored in MongoDB.",
+    "text": "Documents are split into small chunks, and each chunk is embedded and stored in MongoDB."
+   },
+   {
+    "n": 7,
+    "verdict": "supported",
+    "claim_ids": [
+     "C3"
+    ],
+    "note": "Directly matches the C3 quote.",
+    "text": "Small chunks help embedding models better reflect meaning."
+   },
+   {
+    "n": 8,
+    "verdict": "opinion_or_framing",
+    "claim_ids": [],
+    "note": "Citation-only line with no content to verify.",
+    "text": "[C3]"
+   },
+   {
+    "n": 9,
+    "verdict": "supported",
+    "claim_ids": [
+     "C4"
+    ],
+    "note": "C4 says parent and child documents are stored in a single collection.",
+    "text": "Parent and child documents are stored in a single collection."
+   },
+   {
+    "n": 10,
+    "verdict": "supported",
+    "claim_ids": [
+     "C4"
+    ],
+    "note": "C4 says embeddings are computed and indexed only for the chunks.",
+    "text": "Embeddings are computed and indexed only for the chunks."
+   },
+   {
+    "n": 11,
+    "verdict": "opinion_or_framing",
+    "claim_ids": [],
+    "note": "Citation-only line with no content to verify.",
+    "text": "[C4]"
+   },
+   {
+    "n": 12,
+    "verdict": "supported",
+    "claim_ids": [
+     "C1"
+    ],
+    "note": "C1 says one collection persists both vector and document storage.",
+    "text": "That one collection serves as both the vector store and the document store."
+   },
+   {
+    "n": 13,
+    "verdict": "opinion_or_framing",
+    "claim_ids": [],
+    "note": "Citation-only line with no content to verify.",
+    "text": "[C1]"
+   },
+   {
+    "n": 14,
+    "verdict": "supported",
+    "claim_ids": [
+     "C6"
+    ],
+    "note": "C6 supports MongoDBDocStore as a key-value store with insert, update, and delete. 'Supporting piece' is mild framing.",
+    "text": "A supporting piece is MongoDBDocStore, which lets documents be used as a key-value store with insert, update, and delete operations."
+   },
+   {
+    "n": 15,
+    "verdict": "opinion_or_framing",
+    "claim_ids": [],
+    "note": "Citation-only line with no content to verify.",
+    "text": "[C6]"
+   },
+   {
+    "n": 16,
+    "verdict": "partially_supported",
+    "claim_ids": [
+     "C2",
+     "C3"
+    ],
+    "note": "C3 supports reliance on small chunks and C2 supports broader context. The 'trade-off' framing and the claim that the parent step restores context are inferences not explicitly stated.",
+    "text": "Trade-off to keep in mind: the design relies on small chunks for matching, so the parent step is what restores the broader context."
+   },
+   {
+    "n": 17,
+    "verdict": "partially_supported",
+    "claim_ids": [
+     "C5"
+    ],
+    "note": "C5 attributes the no-joins and no-migrations benefit to the source, matching the 'claim from the source' hedge. The advice to test against your own workload is the author's recommendation. The inline C2/C3 citations are not relevant to this sentence.",
+    "text": "[C2][C3] Also, the benefit of avoiding table joins and schema migrations by keeping vectors next to documents is a claim from the source, so test it against your own workload."
+   },
+   {
+    "n": 18,
+    "verdict": "opinion_or_framing",
+    "claim_ids": [],
+    "note": "Citation-only line with no content to verify.",
+    "text": "[C5]"
+   }
+  ]
+ },
+ "runs": [
+  {
+   "at": "2026-12-09T11:53:15",
+   "steps": [
+    {
+     "step": "discover_sources",
+     "seconds": 5.2,
+     "sources": 2,
+     "independent_orgs": 2
+    },
+    {
+     "step": "research_brief",
+     "seconds": 13.9,
+     "claims": 10,
+     "rejected": 0
+    },
+    {
+     "step": "draft",
+     "seconds": 14.6,
+     "chars": 1338
+    },
+    {
+     "step": "cross_check",
+     "seconds": 13.9,
+     "partially_supported": 6,
+     "supported": 8,
+     "opinion_or_framing": 7
+    },
+    {
+     "step": "diagram",
+     "seconds": 6.7,
+     "nodes": 10
+    },
+    {
+     "step": "png",
+     "seconds": 3.8,
+     "bytes": 100542
+    },
+    {
+     "step": "review",
+     "seconds": 0.0,
+     "passed": false
+    },
+    {
+     "step": "quality",
+     "seconds": 0.0,
+     "passed": true
+    },
+    {
+     "step": "translate_zh",
+     "seconds": 10.9
+    },
+    {
+     "step": "hashtags_time",
+     "seconds": 0.0
+    },
+    {
+     "step": "dry_run_preview",
+     "seconds": 0.0,
+     "image_steps": 2
+    }
+   ],
+   "llm_calls": [
+    {
+     "purpose": "research_brief",
+     "seconds": 13.9,
+     "cost_usd": 0.0300587,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "post_draft",
+     "seconds": 14.6,
+     "cost_usd": 0.0175361,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "fact_check",
+     "seconds": 13.9,
+     "cost_usd": 0.0227515,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "diagram_dsl",
+     "seconds": 6.7,
+     "cost_usd": 0.0087344,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "post_translate_zh",
+     "seconds": 10.9,
+     "cost_usd": 0.0131649,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    }
+   ],
+   "cost_usd": 0.09225,
+   "seconds": 69.0
+  },
+  {
+   "at": "2026-12-09T11:59:13",
+   "steps": [
+    {
+     "step": "review",
+     "seconds": 0.0,
+     "passed": false
+    },
+    {
+     "step": "quality",
+     "seconds": 0.0,
+     "passed": true
+    },
+    {
+     "step": "auto_revision",
+     "t0": 1796788753.1431594
+    }
+   ],
+   "llm_calls": [],
+   "cost_usd": 0,
+   "revision_requested": [
+    "Cite a claim for, or remove: \"MongoDB implemented a native version in LangChain, called MongoDBAtlasParentDocumentRetriever.\"",
+    "Too close to the source wording; explain it in your own words and structure: \"It persists one collection for both vector and document storage.\"",
+    "Too close to the source wording; explain it in your own words and structure: \"Small chunks help embedding models better reflect meaning.\"",
+    "Too close to the source wording; explain it in your own words and structure: \"- Parent and child documents are stored in a single collection, but embeddings are computed and indexed only for the chunks.\"",
+    "Too close to the source wording; explain it in your own words and structure: \"It lets documents be used as a key-value store with insert, update, and delete operations.\""
+   ]
+  },
+  {
+   "at": "2026-12-09T12:00:07",
+   "steps": [
+    {
+     "step": "cross_check",
+     "seconds": 13.4,
+     "opinion_or_framing": 6,
+     "partially_supported": 6,
+     "supported": 8
+    },
+    {
+     "step": "diagram",
+     "seconds": 7.0,
+     "nodes": 8
+    },
+    {
+     "step": "png",
+     "seconds": 9.5,
+     "bytes": 82883
+    },
+    {
+     "step": "review",
+     "seconds": 0.0,
+     "passed": false
+    },
+    {
+     "step": "quality",
+     "seconds": 0.0,
+     "passed": false
+    },
+    {
+     "step": "translate_zh",
+     "seconds": 11.3
+    },
+    {
+     "step": "hashtags_time",
+     "seconds": 0.0
+    },
+    {
+     "step": "dry_run_preview",
+     "seconds": 0.0,
+     "image_steps": 2
+    }
+   ],
+   "llm_calls": [
+    {
+     "purpose": "fact_check",
+     "seconds": 13.4,
+     "cost_usd": 0.022405500000000002,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "diagram_dsl",
+     "seconds": 7.0,
+     "cost_usd": 0.0094384,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "post_translate_zh",
+     "seconds": 11.3,
+     "cost_usd": 0.0135969,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    }
+   ],
+   "cost_usd": 0.04544,
+   "seconds": 41.2
+  },
+  {
+   "at": "2026-12-09T15:15:39",
+   "steps": [
+    {
+     "step": "review",
+     "seconds": 0.0,
+     "passed": false
+    },
+    {
+     "step": "quality",
+     "seconds": 0.0,
+     "passed": true
+    },
+    {
+     "step": "auto_revision",
+     "t0": 1796800539.495228
+    }
+   ],
+   "llm_calls": [],
+   "cost_usd": 0,
+   "revision_requested": [
+    "Cite a claim for, or remove: \"A parent child retriever is one way around that, and LangChain now has a MongoDB Atlas version of it.\"",
+    "Cite a claim for, or remove: \"1. Source documents are cut into small child chunks, and each chunk gets an embedding.\"",
+    "Cite a claim for, or remove: \"2. The parents and the children sit together in one MongoDB collection.\""
+   ]
+  },
+  {
+   "at": "2026-12-09T15:16:24",
+   "steps": [
+    {
+     "step": "cross_check",
+     "seconds": 10.7,
+     "partially_supported": 3,
+     "supported": 8,
+     "opinion_or_framing": 7
+    },
+    {
+     "step": "diagram",
+     "seconds": 6.4,
+     "nodes": 8
+    },
+    {
+     "step": "png",
+     "seconds": 3.3,
+     "bytes": 95724
+    },
+    {
+     "step": "review",
+     "seconds": 0.0,
+     "passed": false
+    },
+    {
+     "step": "quality",
+     "seconds": 0.0,
+     "passed": true
+    },
+    {
+     "step": "translate_zh",
+     "seconds": 10.6
+    },
+    {
+     "step": "hashtags_time",
+     "seconds": 0.0
+    },
+    {
+     "step": "dry_run_preview",
+     "seconds": 0.0,
+     "image_steps": 2
+    }
+   ],
+   "llm_calls": [
+    {
+     "purpose": "fact_check",
+     "seconds": 10.7,
+     "cost_usd": 0.0205035,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "diagram_dsl",
+     "seconds": 6.4,
+     "cost_usd": 0.008064400000000001,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "post_translate_zh",
+     "seconds": 10.6,
+     "cost_usd": 0.0122189,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    }
+   ],
+   "cost_usd": 0.04079,
+   "seconds": 31.0
+  },
+  {
+   "at": "2026-12-09T15:17:14",
+   "steps": [
+    {
+     "step": "review",
+     "seconds": 0.0,
+     "passed": true
+    },
+    {
+     "step": "quality",
+     "seconds": 0.0,
+     "passed": true
+    },
+    {
+     "step": "hashtags_time",
+     "seconds": 0.0
+    },
+    {
+     "step": "dry_run_preview",
+     "seconds": 0.0,
+     "image_steps": 2
+    }
+   ],
+   "llm_calls": [],
+   "cost_usd": 0,
+   "seconds": 0.0
+  }
+ ]
+}

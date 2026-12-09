@@ -1,63 +1,54 @@
 # Current State
 
-> 最後更新：2026-12-07（第三輪）｜階段：**Phase 1–5 完成 + Phase 6 擴充（繁中 UI、履歷匯入、選題、圖片貼文、求職信/應徵包、面試教練、洞察、Premium、整合狀態）**｜追蹤：GitHub Issue #2
+> 最後更新：2026-12-09（第四輪）｜階段：**Phase 1–6 + 第四輪（真實文章 E2E、多來源探索、OCR、去重、Master Resume、每日背景流程）**｜追蹤：GitHub Issue #2
 
 ## 一句話
 
-本機 Web 後台（`start.bat`，僅 127.0.0.1，繁體中文介面）涵蓋：知識庫（已用本機解析匯入你的既有履歷，全部待審）、60 家公司 9,114 筆真實職缺與 rubric-v3 匹配、評分校準、職涯洞察與課程推薦、Content Studio（自動選題 → 研究 → 草稿 → 審查 → 核准 → 技術圖/圖片 → hashtags/建議時間/中文對照）、發布（手動/原生排程、dry run 含圖片、click 發布）、履歷/求職信/應徵包、英語面試練習、Premium/InMail 帳本、面試行程 .ics。**預設 AI 仍為 MOCK**（`claude_cli` 已實測可用，只送公開資料）；LinkedIn 未連線；LinkedIn 匯出檔尚未取得（O-01）。
+本機 Web 後台（`start.bat`，僅 127.0.0.1，繁中介面）。Content Studio 可一鍵從主題自動搜尋公開官方來源，再經研究、英文原創稿、查核、技術圖、繁中對照、審查，最後產生**待你核准**的貼文（Claude Code CLI 真實產生 6 篇，只送公開資料）。履歷部分有本機 OCR、中英去重（可復原）、中英 Master Resume DOCX/PDF，並通過 4 種解析器的 ATS 測試。另有 60 家公司 8,964 筆真實職缺搭配 rules:v2 + rubric-v4、每日背景流程（Task Scheduler + pythonw，無視窗），以及集中顯示「真實 / Mock / 未授權 / 待處理」的 `/ops`。LinkedIn 未授權，官方匯出檔仍未取得。
 
 ## 啟動方式
 
-1. 雙擊專案根目錄 `start.bat`（首次自動建立 `.venv` 並安裝套件；`requirements.txt` 變更時自動重裝）。
-2. 瀏覽器自動開啟 <http://127.0.0.1:8000/>；關閉命令視窗即停止。
-3. 命令列：`.venv\Scripts\python -m copilot.cli --help`
-   - `kb import-resumes --dir <資料夾>`、`kb denylist-candidates --dir <專案資料夾>`、`kb import-linkedin --scan-downloads`
-   - `jobs import-watchlist`、`jobs fetch`、`jobs score`；每日排程：`powershell -ExecutionPolicy Bypass -File scripts\install_tasks.ps1`（自行執行）
+1. 雙擊 `start.bat` → <http://127.0.0.1:8000/>；關閉視窗即停止。
+2. 每日流程已註冊：`AI Career Copilot - daily`（每天 08:30，無視窗）；手動：`/ops` 或 `python -m copilot.cli daily`。
+3. 完整操作見 [`OPERATIONS_MANUAL.md`](OPERATIONS_MANUAL.md)。
 
 ## 頁面
 
-儀表板｜知識庫（含 LinkedIn 匯入）｜職缺（評分、篩選、標註、應徵包、面試練習）｜內容（自動選題、貼文工作流）｜應徵紀錄｜履歷｜洞察（技能需求/缺口、課程、校準）｜求職教練｜寄件匣｜Premium｜整合（集中狀態、履歷匯入、denylist 候選、.ics、Gmail mock、RSS、AI 測試）｜設定
+儀表板｜知識庫（去重審核、Master Resume、LinkedIn 匯入）｜職缺｜內容（自動選題＋一鍵產生、背景工作進度）｜應徵紀錄｜履歷｜洞察｜求職教練｜寄件匣｜Premium｜整合｜**營運**（狀態標示、每日流程、日誌、背景工作）｜設定
 
-## 完成度
-
-| 範圍 | 狀態 | 說明 |
-|---|---|---|
-| Phase 1 Foundation & KB | ✅ | + 履歷匯入（DOCX/PDF/TXT/MD，本機）、denylist 候選審閱、migrations 003/004 |
-| Phase 2 Jobs & Matching | ✅ | 60 家（+12 家 live 驗證）；rubric-v3（限定國家的遠端需當地工作權）；標註 + AUC/門檻校準報告；效能索引 |
-| Phase 3 Content | ✅（AI = MOCK 預設） | 自動選題（職缺需求 × MongoDB/AI、RSS）、hashtags、建議時間（經驗法則，標明非官方數據）、中文對照 |
-| Phase 4 Publishing | ◐ | 圖片貼文（SVG→PNG、核准綁定 sha256、dry run 三步驟、MockTransport 測試）；真實 OAuth/發文仍待 O-07 |
-| Phase 5 Application | ✅ | + 求職信（只引用可用紀錄、列缺口、偵測無依據數字/技能）、應徵包 zip（履歷+求職信+檢查清單） |
-| Phase 6+ 擴充 | ✅/◐ | 英語面試（規則式回饋）、課程推薦（官方免費資源）、職涯洞察、Premium/InMail 帳本、.ics 行程、Gmail mock、整合狀態頁、`claude_cli` provider + 成本上限 |
-
-## 真實 vs Mock
+## 真實 vs Mock（2026-12-09）
 
 | 整合 | 狀態 |
 |---|---|
-| Greenhouse / Lever / Ashby 公開 API | **真實**：2026-12-07 60/60 公司成功，9,114 筆開放職缺（5 分 54 秒） |
-| RSS（MongoDB blog、AWS Database blog） | **真實**：18 個題目（8 需求 + 10 RSS） |
-| LLM | 預設 **MOCK**。`claude_cli` **真實測試 1 次**（公開合成句，US$0.000126）；Anthropic API / Ollama adapter 未以真實金鑰/模型呼叫 |
-| LinkedIn 發文 / 圖片上傳 | **未連線**；dry run + MockTransport；從未呼叫 LinkedIn API |
-| LinkedIn 資料匯出 | **尚未取得**（Downloads 與 private/ 皆無） |
-| 既有履歷 | **真實**：6 檔中 5 檔解析、80 筆紀錄（全部未驗證）；1 檔為掃描影像 |
-| Gmail | **Mock**（合成信件）；Calendar 以 .ics 替代（真實可用） |
-| BitLocker | 唯讀檢查：C: 已啟用 |
+| Greenhouse / Lever / Ashby 公開 API | **真實**：60/60 公司，8,964 筆開放職缺（每日流程實測） |
+| 公開來源探索（官方 sitemap、GitHub Releases、arXiv、RSS） | **真實**：SSRF 防護、白名單、獨立性判斷 |
+| 內容產生 LLM（公開資料） | **真實**：`claude_cli`（claude-sonnet-5-5），6 篇共 US$1.16；每月上限 US$5 |
+| 私人資料 LLM（履歷/求職信潤飾） | **MOCK/本機規則**（不送外部 LLM；可選 Ollama，未安裝） |
+| OCR | **真實**：Windows 內建 OCR（本機） |
+| 去重 embedding | **真實**：本機 ONNX 模型（離線） |
+| LinkedIn 發文 / 圖片上傳 | **未授權**；dry run + MockTransport；從未呼叫 LinkedIn API |
+| LinkedIn 資料匯出 | **待處理**（下載資料夾與 private/ 皆無） |
+| Gmail | **Mock**；Calendar 以 .ics（真實可用） |
 
-## 最新測試結果（2026-12-07）
+## 最新測試結果
 
-- `python -m pytest` → **134 passed**（離線、不需金鑰）
-- 實際伺服器 smoke：15 個頁面 200（`/jobs` 0.4 s，加索引前 28 s）；外部 Host 403；跨站 POST 403；`/healthz` → migrations 4
-- Live 職缺：rubric-v3 後 2,149 筆通過硬篩、464 筆 ≥ 60 分
-- 課程連結：34 個中 32 個 HTTP 200（dev.mysql.com、quickstarts.snowflake.com 對腳本回 403，瀏覽器正常）
+詳見 [`TEST_REPORT_R4.md`](TEST_REPORT_R4.md)。
+
+- `pytest` → **208 passed**（第三輪 134）
+- Web smoke：19 頁 200；外部 Host / 跨站 POST 403；migrations 5
+- 每日流程（排程觸發）：271 秒、exit 0；評分後通過硬篩 2,130、≥60 分 441、≥75 分 9
+- 文章 E2E：6 篇，5 篇通過全部自動門檻；3 篇有 2 個獨立組織來源
+- 求職流程 E2E：3 個真實職缺（合成人設），未投遞
+- Master Resume ATS：中英 × 4 解析器全部通過
 
 ## 已知問題
 
-- 匯入的履歷紀錄有中英文重複（已標 `possible_duplicate_of`），需人工合併；`_split_header` 對職稱/公司的切分是啟發式。
-- 技能等級預設 `working + unverified`；年資 5 年為暫定值。
-- 建議發布時間為經驗法則，累積 10 篇以上成效後才改用自己的數據。
-- 中文對照在 MOCK 下只是標示 MOCK 的預留文字；需真實 LLM（公開資料可用 `claude_cli`）。
-- rubric-v3 仍未經 ≥50 筆人工標註校準（T-05）。
-- 部分 JS 渲染的官方價格頁無法以腳本驗證（研究文件已標 UNVERIFIED）。
+- 篇 #4 未通過自動門檻（保留）；篇 #2/#4/#5 只有 MongoDB 官方來源。
+- 去重高信心自動合併 26 組未經你確認（可復原）；13 組待審。
+- Master Resume 全部依未驗證紀錄；年資 6.0 年（全職）為計算值，待你確認。
+- 匹配仍缺你的偏好標註（T-05）；E2E 顯示標題相關性偏弱（客服/帳務類職缺分數偏高）。
+- LLM 交叉查核不是獨立查證；品質評估器以合成資料校準。
 
 ## 下一步
 
-見 [`NEXT_STEPS.md`](NEXT_STEPS.md)；逐項狀態見 [`OPEN_ITEMS.md`](OPEN_ITEMS.md)。
+見 [`NEXT_STEPS.md`](NEXT_STEPS.md)；逐項狀態見 [`OPEN_ITEMS.md`](OPEN_ITEMS.md) §A0。

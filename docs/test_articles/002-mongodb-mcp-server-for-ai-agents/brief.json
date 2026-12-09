@@ -1,0 +1,133 @@
+{
+ "topic": "MongoDB MCP server for AI agents",
+ "claims": [
+  {
+   "id": "C1",
+   "claim": "The MongoDB MCP Server lets users connect to MongoDB from agentic AI tools, assistants, and platforms, and interact with LLMs in natural language to query, explore, and manage data and deployments.",
+   "source_id": "S7",
+   "quote": "The MongoDB MCP Server lets you connect to MongoDB from your agentic AI tools, assistants, and platforms.",
+   "kind": "fact"
+  },
+  {
+   "id": "C2",
+   "claim": "The server supports running CRUD operations and complex aggregations in natural language without writing code.",
+   "source_id": "S7",
+   "quote": "Run CRUD operations in natural language and perform complex aggregations on your data without writing any code.",
+   "kind": "fact"
+  },
+  {
+   "id": "C3",
+   "claim": "The server can manage Atlas organizations, projects, and clusters.",
+   "source_id": "S7",
+   "quote": "Create and manage Atlas organizations, projects, and clusters, and customize access to your data.",
+   "kind": "fact"
+  },
+  {
+   "id": "C4",
+   "claim": "The server can provide context such as schema and data types, which helps generate more accurate queries and application code.",
+   "source_id": "S7",
+   "quote": "Using context from your MongoDB data allows you to generate more accurate MongoDB queries and application code.",
+   "kind": "fact"
+  },
+  {
+   "id": "C5",
+   "claim": "Output from the usage examples varies depending on data, AI client, and LLM, so example responses are not deterministic.",
+   "source_id": "S8",
+   "quote": "The exact output you receive will vary depending on your data, AI client, and the LLM you're using.",
+   "kind": "limitation"
+  },
+  {
+   "id": "C6",
+   "claim": "The atlas-create-cluster tool creates dedicated clusters of M10–M80 sizes; free-tier clusters use a separate tool.",
+   "source_id": "S8",
+   "quote": "Use atlas-create-cluster to create a dedicated Atlas cluster with M10–M80 instance sizes. To create a free-tier cluster instead, use atlas-create-free-cluster.",
+   "kind": "fact"
+  },
+  {
+   "id": "C7",
+   "claim": "The atlas-upgrade-cluster tool supports only three upgrade paths (Free to Flex, Free to M10, Flex to M10), plus scaling dedicated clusters.",
+   "source_id": "S8",
+   "quote": "The atlas-upgrade-cluster tool supports the following upgrade paths:",
+   "kind": "limitation"
+  },
+  {
+   "id": "C8",
+   "claim": "Free and Flex clusters cannot be paused with the pause/resume tool, which works only on dedicated M10+ clusters.",
+   "source_id": "S8",
+   "quote": "The atlas-pause-resume-cluster tool pauses or resumes a dedicated (M10+) Atlas cluster. Free and Flex clusters cannot be paused.",
+   "kind": "limitation"
+  },
+  {
+   "id": "C9",
+   "claim": "The encryption-at-rest option can only select an existing customer-managed key configuration; it cannot create or modify one.",
+   "source_id": "S8",
+   "quote": "The tool selects an existing configuration, it can't create or modify one.",
+   "kind": "limitation"
+  },
+  {
+   "id": "C10",
+   "claim": "Resuming a cluster does not make it immediately available; users must poll until it reaches IDLE.",
+   "source_id": "S8",
+   "quote": "When you resume a cluster, it does not become immediately available for connections. Use atlas-inspect-cluster to poll the cluster state until it reaches IDLE.",
+   "kind": "limitation"
+  },
+  {
+   "id": "C11",
+   "claim": "Multi-region clusters support up to three regions, with the first region holding the primary node.",
+   "source_id": "S8",
+   "quote": "The tool treats the regions as an ordered list: the first region has the highest priority and holds the primary node.",
+   "kind": "fact"
+  },
+  {
+   "id": "C12",
+   "claim": "Release v3.4.0 added support for inferring collection schema from a collection validator.",
+   "source_id": "S5",
+   "quote": "feat: allow collection schema inference from collection validator MCP-603 by @nirinchev in https://github.com/mongodb-js/mongodb-mcp-server/pull/1680",
+   "kind": "fact"
+  },
+  {
+   "id": "C13",
+   "claim": "Release v3.4.0 fixed a safety gap by running the MQL allow-list guard over the update document in update-many, and rejected $out/$merge in explain.",
+   "source_id": "S5",
+   "quote": "fix(tools-mongodb): run the MQL allow-list guard over the update document in update-many MCP-701 by @itssarthak in https://github.com/mongodb-js/mongodb-mcp-server/pull/1715",
+   "kind": "fact"
+  },
+  {
+   "id": "C14",
+   "claim": "Release v3.4.0 documented confirmation prompts for unattended agents.",
+   "source_id": "S5",
+   "quote": "docs: document confirmation prompts for unattended agents MCP-686 by @harishgarg-dev in https://github.com/mongodb-js/mongodb-mcp-server/pull/1691",
+   "kind": "fact"
+  },
+  {
+   "id": "C15",
+   "claim": "Release v3.3.0 added dialing a preconfigured connection on startup and named preconfigured connections.",
+   "source_id": "S6",
+   "quote": "feat: support named preconfigured connections via connectionStrings by @jadehan2 in https://github.com/mongodb-js/mongodb-mcp-server/pull/1593",
+   "kind": "fact"
+  },
+  {
+   "id": "C16",
+   "claim": "Release v3.3.0 fixed generated MCP configs to include the --readOnly flag for all clients.",
+   "source_id": "S6",
+   "quote": "fix(setup): include --readOnly flag in generated MCP configs for all clients MCP-642 by @harishgarg-dev in https://github.com/mongodb-js/mongodb-mcp-server/pull/1669",
+   "kind": "fact"
+  },
+  {
+   "id": "C17",
+   "claim": "Release v3.3.0 exposed process metrics through monitoring features.",
+   "source_id": "S6",
+   "quote": "feat(metrics): expose process metrics through monitoring features by @sanjiv27 in https://github.com/mongodb-js/mongodb-mcp-server/pull/1668",
+   "kind": "fact"
+  }
+ ],
+ "angles": [
+  "Security and safety guardrails (readOnly mode, MQL allow-list, confirmation prompts for unattended agents)",
+  "Release cadence and evolution of the server between v3.3.0 and v3.4.0",
+  "Atlas cluster lifecycle management limits (tiers, pause/resume, upgrade paths)",
+  "Connection management (preconfigured, named connections, session cleanup)",
+  "Non-determinism of LLM-driven tool use and need for human review"
+ ],
+ "rejected": [],
+ "provider": "custom"
+}

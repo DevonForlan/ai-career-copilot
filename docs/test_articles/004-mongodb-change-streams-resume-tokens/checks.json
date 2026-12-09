@@ -1,0 +1,847 @@
+{
+ "review": {
+  "unresolved_citations": [],
+  "uncited_risky_sentences": [],
+  "experience_claims": [],
+  "confidentiality": [],
+  "originality": {
+   "max_overlap": 0.02,
+   "worst_source": "S14",
+   "longest_shared_run": 7,
+   "passed": true
+  },
+  "char_count": 1610,
+  "passed": false,
+  "visual_consistency": {
+   "components": 5,
+   "not_mentioned_in_post": [],
+   "passed": true
+  },
+  "quality": {
+   "passed": false,
+   "reasons": [
+    "facts: uncited_risky_sentence"
+   ],
+   "scores": {
+    "facts": 0.75,
+    "originality": 0.708,
+    "technical_depth": 0.783,
+    "readability": 1.0,
+    "experience": 1.0,
+    "injection": 1.0,
+    "visual": 1.0,
+    "confidentiality": 1.0,
+    "mock": 1.0
+   },
+   "evaluator_version": "1"
+  }
+ },
+ "quality": {
+  "passed": false,
+  "reasons": [
+   "facts: uncited_risky_sentence"
+  ],
+  "scores": {
+   "facts": 0.75,
+   "originality": 0.708,
+   "technical_depth": 0.783,
+   "readability": 1.0,
+   "experience": 1.0,
+   "injection": 1.0,
+   "visual": 1.0,
+   "confidentiality": 1.0,
+   "mock": 1.0
+  },
+  "dimensions": {
+   "facts": {
+    "score": 0.75,
+    "passed": false,
+    "gating": true,
+    "metrics": {
+     "citations": 9,
+     "unresolved": [],
+     "bad_quotes": [],
+     "uncited_risky_sentences": 1,
+     "unsupported_numbers": []
+    },
+    "findings": [
+     {
+      "level": "error",
+      "code": "uncited_risky_sentence",
+      "message": "uncited product claim",
+      "text": "- **Opening line:** I removed \"Change streams and the bookmark that lets you come back.\" The post now opens with a cited statement about the _id field."
+     }
+    ]
+   },
+   "originality": {
+    "score": 0.708,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "max_overlap": 0.015,
+     "worst_source": "S14",
+     "longest_shared_run": 7,
+     "eligible_sentences": 13,
+     "paraphrase_ratio": 0.077,
+     "max_sentence_containment": 0.714,
+     "passed_guard": true
+    },
+    "findings": [
+     {
+      "level": "info",
+      "code": "reworded_sentence",
+      "message": "sentence closely follows one source sentence",
+      "text": "MongoDB change stream resumption hinges on one field: the _id of each event."
+     }
+    ]
+   },
+   "technical_depth": {
+    "score": 0.783,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "technical_terms": [
+      "MongoDB",
+      "change streams?",
+      "oplog",
+      "resume tokens?",
+      "tokens?"
+     ],
+     "mechanism_markers": 1,
+     "tradeoff_markers": 5,
+     "version_mentions": 1,
+     "cited_version_mentions": 1
+    },
+    "findings": [
+     {
+      "level": "info",
+      "code": "heuristic",
+      "message": "technical depth is a keyword heuristic, not a correctness check",
+      "text": ""
+     }
+    ]
+   },
+   "readability": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "chars": 1610,
+     "sentences": 18,
+     "avg_sentence_words": 14.7,
+     "median_sentence_words": 13.0,
+     "max_sentence_words": 26,
+     "paragraphs": 8,
+     "max_paragraph_chars": 360,
+     "flesch_reading_ease": 64.4,
+     "passive_ratio": 0.17,
+     "hedges_per_100_words": 0.76
+    },
+    "findings": [
+     {
+      "level": "info",
+      "code": "see_more",
+      "message": "> ~1300 chars: text after that sits behind 'see more'",
+      "text": ""
+     }
+    ]
+   },
+   "experience": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "experience_claims": 0
+    },
+    "findings": []
+   },
+   "injection": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "injection_sentences": 0,
+     "echoes": 0
+    },
+    "findings": []
+   },
+   "visual": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "applicable": true,
+     "components": 5,
+     "not_mentioned_in_post": [],
+     "passed": true
+    },
+    "findings": []
+   },
+   "confidentiality": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "matches": 0
+    },
+    "findings": []
+   },
+   "mock": {
+    "score": 1.0,
+    "passed": true,
+    "gating": true,
+    "metrics": {
+     "mock_marker": false
+    },
+    "findings": []
+   }
+  },
+  "findings": [
+   {
+    "dimension": "facts",
+    "level": "error",
+    "code": "uncited_risky_sentence",
+    "message": "uncited product claim",
+    "text": "- **Opening line:** I removed \"Change streams and the bookmark that lets you come back.\" The post now opens with a cited statement about the _id field."
+   },
+   {
+    "dimension": "originality",
+    "level": "info",
+    "code": "reworded_sentence",
+    "message": "sentence closely follows one source sentence",
+    "text": "MongoDB change stream resumption hinges on one field: the _id of each event."
+   },
+   {
+    "dimension": "technical_depth",
+    "level": "info",
+    "code": "heuristic",
+    "message": "technical depth is a keyword heuristic, not a correctness check",
+    "text": ""
+   },
+   {
+    "dimension": "readability",
+    "level": "info",
+    "code": "see_more",
+    "message": "> ~1300 chars: text after that sits behind 'see more'",
+    "text": ""
+   }
+  ],
+  "thresholds": {
+   "orig_ngram": 5,
+   "orig_max_ngram_overlap": 0.15,
+   "orig_max_shared_run": 12,
+   "para_sentence_containment": 0.7,
+   "para_max_ratio": 0.6,
+   "depth_min_score": 0.3,
+   "linkedin_max_chars": 3000,
+   "linkedin_see_more_chars": 1300,
+   "read_max_avg_words": 25,
+   "read_max_sentence_words": 45,
+   "read_max_paragraph_chars": 600,
+   "read_min_flesch": 20.0,
+   "injection_echo_containment": 0.75
+  },
+  "disclaimer": "Automated, rule-based checks only: not independent fact verification, no model self-assessment used as verification. Human review is required before approval.",
+  "evaluator_version": "1"
+ },
+ "cross_check": {
+  "method": "LLM-assisted cross-check (same model family; NOT independent verification)",
+  "counts": {
+   "partially_supported": 3,
+   "supported": 9,
+   "opinion_or_framing": 1,
+   "unsupported": 1
+  },
+  "sentences": [
+   {
+    "n": 1,
+    "verdict": "partially_supported",
+    "claim_ids": [
+     "C1",
+     "C3"
+    ],
+    "note": "The _id is the resume token, but 'hinges on one field' overstates; resumption also depends on oplog history, same pipeline/options, and using watch().",
+    "text": "MongoDB change stream resumption hinges on one field: the _id of each event."
+   },
+   {
+    "n": 2,
+    "verdict": "supported",
+    "claim_ids": [
+     "C1"
+    ],
+    "note": "Directly matches C1.",
+    "text": "It is the resume token, so your pipeline must not modify or remove it [C1]."
+   },
+   {
+    "n": 3,
+    "verdict": "supported",
+    "claim_ids": [
+     "C2"
+    ],
+    "note": "Matches C2 (4.2+ throws exception).",
+    "text": "From 4.2 onward, a pipeline that changes it makes the stream throw an exception [C2]."
+   },
+   {
+    "n": 4,
+    "verdict": "supported",
+    "claim_ids": [
+     "C3"
+    ],
+    "note": "Matches C3.",
+    "text": "To continue after a stop, pass the saved token to resumeAfter or startAfter when opening the cursor [C3]."
+   },
+   {
+    "n": 5,
+    "verdict": "supported",
+    "claim_ids": [
+     "C4"
+    ],
+    "note": "Matches C4: unpredictable behavior or failure to resume.",
+    "text": "Keep the pipeline and options identical to the ones that produced the token, or results may be unpredictable and the resume may fail [C4]."
+   },
+   {
+    "n": 6,
+    "verdict": "supported",
+    "claim_ids": [
+     "C7"
+    ],
+    "note": "Mutual exclusivity stated in C7; C16 also consistent.",
+    "text": "Choose just one starting point, since resumeAfter, startAfter and startAtOperationTime are mutually exclusive [C7]."
+   },
+   {
+    "n": 7,
+    "verdict": "opinion_or_framing",
+    "claim_ids": [],
+    "note": "Rhetorical question; no factual claim.",
+    "text": "Which one?"
+   },
+   {
+    "n": 8,
+    "verdict": "unsupported",
+    "claim_ids": [],
+    "note": "'Usually either works' is not stated in any claim.",
+    "text": "Usually either works."
+   },
+   {
+    "n": 9,
+    "verdict": "supported",
+    "claim_ids": [
+     "C6"
+    ],
+    "note": "C6 says startAfter can resume after invalidate by creating a new stream, unlike resumeAfter.",
+    "text": "The exception is a stream that was invalidated: resumeAfter is not allowed there, so startAfter is how you begin a new stream [C6]."
+   },
+   {
+    "n": 10,
+    "verdict": "partially_supported",
+    "claim_ids": [
+     "C5"
+    ],
+    "note": "Oplog dependency is supported, but the 'trade-off' framing and 'only as good as your oplog' overstate it, as other factors also affect resumability.",
+    "text": "The trade-off: a token is only as good as your oplog."
+   },
+   {
+    "n": 11,
+    "verdict": "supported",
+    "claim_ids": [
+     "C5"
+    ],
+    "note": "Matches C5.",
+    "text": "Resuming needs enough retained history to locate the operation behind it [C5]."
+   },
+   {
+    "n": 12,
+    "verdict": "supported",
+    "claim_ids": [
+     "C11"
+    ],
+    "note": "Matches C11: catch up if last operation is still in oplog; larger oplog helps for anticipated downtime.",
+    "text": "After an outage you can catch up only if the last operation you received is still there, so a bigger oplog helps when downtime is expected [C11]."
+   },
+   {
+    "n": 13,
+    "verdict": "supported",
+    "claim_ids": [
+     "C15"
+    ],
+    "note": "Matches C15.",
+    "text": "One more gotcha: only a change stream opened through watch() can resume, not one passed to aggregate() [C15]."
+   },
+   {
+    "n": 14,
+    "verdict": "partially_supported",
+    "claim_ids": [
+     "C1",
+     "C4",
+     "C5"
+    ],
+    "note": "Summary advice consistent with claims, but 'store the token' is only implied by C3 and the rest is advisory framing.",
+    "text": "Store the token, keep the pipeline stable, and watch your oplog window."
+   }
+  ]
+ },
+ "runs": [
+  {
+   "at": "2026-12-09T11:52:07",
+   "steps": [
+    {
+     "step": "discover_sources",
+     "seconds": 7.0,
+     "sources": 4,
+     "independent_orgs": 1
+    },
+    {
+     "step": "research_brief",
+     "seconds": 15.8,
+     "claims": 16,
+     "rejected": 0
+    },
+    {
+     "step": "draft",
+     "seconds": 8.4,
+     "chars": 1722
+    },
+    {
+     "step": "cross_check",
+     "seconds": 10.2,
+     "opinion_or_framing": 3,
+     "supported": 14,
+     "partially_supported": 3
+    },
+    {
+     "step": "diagram",
+     "seconds": 6.6,
+     "error": "ValueError: diagram DSL invalid: cycle detected (layered layout needs a DAG; split the diagram)"
+    },
+    {
+     "step": "review",
+     "seconds": 0.1,
+     "passed": true
+    },
+    {
+     "step": "quality",
+     "seconds": 0.0,
+     "passed": true
+    },
+    {
+     "step": "translate_zh",
+     "seconds": 16.4
+    },
+    {
+     "step": "hashtags_time",
+     "seconds": 0.0
+    },
+    {
+     "step": "dry_run_preview",
+     "seconds": 0.0,
+     "image_steps": 0
+    }
+   ],
+   "llm_calls": [
+    {
+     "purpose": "research_brief",
+     "seconds": 15.8,
+     "cost_usd": 0.0675187,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "post_draft",
+     "seconds": 8.4,
+     "cost_usd": 0.0122081,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "fact_check",
+     "seconds": 10.2,
+     "cost_usd": 0.0226675,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "diagram_dsl",
+     "seconds": 6.6,
+     "cost_usd": 0.0090604,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "post_translate_zh",
+     "seconds": 16.4,
+     "cost_usd": 0.020840900000000002,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    }
+   ],
+   "cost_usd": 0.1323,
+   "seconds": 64.5
+  },
+  {
+   "at": "2026-12-09T11:58:19",
+   "steps": [
+    {
+     "step": "diagram",
+     "seconds": 14.5,
+     "nodes": 8
+    },
+    {
+     "step": "png",
+     "seconds": 3.0,
+     "bytes": 73725
+    },
+    {
+     "step": "review",
+     "seconds": 0.0,
+     "passed": false
+    },
+    {
+     "step": "quality",
+     "seconds": 0.0,
+     "passed": false
+    },
+    {
+     "step": "auto_revision",
+     "t0": 1796788699.0296447
+    }
+   ],
+   "llm_calls": [
+    {
+     "purpose": "diagram_dsl",
+     "seconds": 8.0,
+     "cost_usd": 0.003816,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "diagram_dsl",
+     "seconds": 6.5,
+     "cost_usd": 0.0102104,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    }
+   ],
+   "cost_usd": 0.01403,
+   "revision_requested": [
+    "Too close to the source wording; explain it in your own words and structure: \"To resume, pass the stored token to resumeAfter or startAfter when opening the cursor  .\"",
+    "Too close to the source wording; explain it in your own words and structure: \"- Use the same pipeline and options that generated the token.\"",
+    "Too close to the source wording; explain it in your own words and structure: \"- resumeAfter, startAfter, and startAtOperationTime are mutually exclusive  .\"",
+    "Too close to the source wording; explain it in your own words and structure: \"- Only a change stream opened with watch() can resume.\"",
+    "Too close to the source wording; explain it in your own words and structure: \"The oplog must retain enough history to locate the operation tied to your token  .\""
+   ]
+  },
+  {
+   "at": "2026-12-09T11:59:13",
+   "steps": [
+    {
+     "step": "cross_check",
+     "seconds": 10.7,
+     "opinion_or_framing": 2,
+     "supported": 14
+    },
+    {
+     "step": "diagram",
+     "seconds": 14.0,
+     "nodes": 5
+    },
+    {
+     "step": "png",
+     "seconds": 4.2,
+     "bytes": 79463
+    },
+    {
+     "step": "review",
+     "seconds": 0.0,
+     "passed": false
+    },
+    {
+     "step": "quality",
+     "seconds": 0.0,
+     "passed": false
+    },
+    {
+     "step": "translate_zh",
+     "seconds": 11.3
+    },
+    {
+     "step": "hashtags_time",
+     "seconds": 0.0
+    },
+    {
+     "step": "dry_run_preview",
+     "seconds": 0.0,
+     "image_steps": 2
+    }
+   ],
+   "llm_calls": [
+    {
+     "purpose": "fact_check",
+     "seconds": 10.7,
+     "cost_usd": 0.0210555,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "diagram_dsl",
+     "seconds": 7.5,
+     "cost_usd": 0.0086544,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "diagram_dsl",
+     "seconds": 6.5,
+     "cost_usd": 0.0094144,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "post_translate_zh",
+     "seconds": 11.3,
+     "cost_usd": 0.0132469,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    }
+   ],
+   "cost_usd": 0.05237,
+   "seconds": 40.2
+  },
+  {
+   "at": "2026-12-09T15:14:40",
+   "steps": [
+    {
+     "step": "diagram",
+     "seconds": 17.8,
+     "nodes": 5
+    },
+    {
+     "step": "png",
+     "seconds": 3.6,
+     "bytes": 86997
+    },
+    {
+     "step": "review",
+     "seconds": 0.0,
+     "passed": false
+    },
+    {
+     "step": "quality",
+     "seconds": 0.0,
+     "passed": false
+    },
+    {
+     "step": "auto_revision",
+     "t0": 1796800480.921824
+    }
+   ],
+   "llm_calls": [
+    {
+     "purpose": "diagram_dsl",
+     "seconds": 5.8,
+     "cost_usd": 0.0080104,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "diagram_dsl",
+     "seconds": 5.8,
+     "cost_usd": 0.009072400000000001,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "diagram_dsl",
+     "seconds": 6.3,
+     "cost_usd": 0.009872400000000002,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    }
+   ],
+   "cost_usd": 0.02696,
+   "revision_requested": [
+    "Cite a claim for, or remove (uncited product claim): \"Takeaway: store the token as you go, keep the pipeline stable between runs, and size the oplog for your longest realistic outage.\"",
+    "Too close to the source wording; explain it in your own words and structure: \"MongoDB change streams: how resuming works\""
+   ]
+  },
+  {
+   "at": "2026-12-09T15:15:39",
+   "steps": [
+    {
+     "step": "cross_check",
+     "seconds": 10.2,
+     "opinion_or_framing": 1,
+     "supported": 9,
+     "partially_supported": 1
+    },
+    {
+     "step": "diagram",
+     "seconds": 13.2,
+     "nodes": 10
+    },
+    {
+     "step": "png",
+     "seconds": 3.5,
+     "bytes": 123092
+    },
+    {
+     "step": "review",
+     "seconds": 0.0,
+     "passed": false
+    },
+    {
+     "step": "quality",
+     "seconds": 0.0,
+     "passed": false
+    },
+    {
+     "step": "translate_zh",
+     "seconds": 15.7
+    },
+    {
+     "step": "hashtags_time",
+     "seconds": 0.0
+    },
+    {
+     "step": "dry_run_preview",
+     "seconds": 0.0,
+     "image_steps": 2
+    }
+   ],
+   "llm_calls": [
+    {
+     "purpose": "fact_check",
+     "seconds": 10.2,
+     "cost_usd": 0.019751499999999998,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "diagram_dsl",
+     "seconds": 6.9,
+     "cost_usd": 0.0087444,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "diagram_dsl",
+     "seconds": 6.3,
+     "cost_usd": 0.0098384,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "post_translate_zh",
+     "seconds": 15.7,
+     "cost_usd": 0.021396900000000003,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    }
+   ],
+   "cost_usd": 0.05973,
+   "seconds": 42.6
+  },
+  {
+   "at": "2026-12-09T15:17:14",
+   "steps": [
+    {
+     "step": "review",
+     "seconds": 0.0,
+     "passed": false
+    },
+    {
+     "step": "quality",
+     "seconds": 0.0,
+     "passed": false
+    },
+    {
+     "step": "auto_revision",
+     "t0": 1796800634.46063
+    }
+   ],
+   "llm_calls": [],
+   "cost_usd": 0,
+   "revision_requested": [
+    "Cite a claim for, or remove (uncited product claim): \"Change streams and the bookmark that lets you come back\"",
+    "Too close to the source wording; explain it in your own words and structure: \"After an invalidate event, only startAfter can begin a new stream  .\""
+   ]
+  },
+  {
+   "at": "2026-12-09T15:18:27",
+   "steps": [
+    {
+     "step": "cross_check",
+     "seconds": 9.9,
+     "partially_supported": 3,
+     "supported": 9,
+     "opinion_or_framing": 1,
+     "unsupported": 1
+    },
+    {
+     "step": "diagram",
+     "seconds": 25.0,
+     "nodes": 8
+    },
+    {
+     "step": "png",
+     "seconds": 4.5,
+     "bytes": 77333
+    },
+    {
+     "step": "review",
+     "seconds": 0.0,
+     "passed": false
+    },
+    {
+     "step": "quality",
+     "seconds": 0.0,
+     "passed": false
+    },
+    {
+     "step": "translate_zh",
+     "seconds": 17.0
+    },
+    {
+     "step": "hashtags_time",
+     "seconds": 0.0
+    },
+    {
+     "step": "dry_run_preview",
+     "seconds": 0.0,
+     "image_steps": 2
+    }
+   ],
+   "llm_calls": [
+    {
+     "purpose": "fact_check",
+     "seconds": 9.9,
+     "cost_usd": 0.0194455,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "diagram_dsl",
+     "seconds": 15.3,
+     "cost_usd": 0.0213164,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "diagram_dsl",
+     "seconds": 9.6,
+     "cost_usd": 0.014398399999999999,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    },
+    {
+     "purpose": "post_translate_zh",
+     "seconds": 17.0,
+     "cost_usd": 0.022624900000000003,
+     "model": "claude-sonnet-5-5",
+     "provider": "claude_cli"
+    }
+   ],
+   "cost_usd": 0.07779,
+   "seconds": 56.4
+  }
+ ]
+}

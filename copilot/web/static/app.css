@@ -25,3 +25,4 @@ pre{background:#f2f4f7;padding:10px;border-radius:6px;overflow:auto;font-size:12
 .svgbox{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:auto}.svgbox svg{max-width:100%;height:auto}
 .score{font-weight:600}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:900px){.two{grid-template-columns:1fr}}
 details>summary{cursor:pointer;color:var(--acc)}
+.status-real{background:#d7f5dd}.status-mock{background:#fff1c2}.status-unauthorized{background:#ffd9d9}.status-pending{background:#e6e6e6}

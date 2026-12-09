@@ -100,3 +100,14 @@ LinkedIn 匯出 schema：真實匯出檔到手後在此記錄實際 CSV 檔名�
 - `contact` / `interaction`（Networking CRM，欄位見 NETWORKING_RESEARCH）
 - `learning_item`、`interview_story`（可先用 `kb_item.kind` 承載）
 - FTS5 虛擬表：`kb_fts`、`source_fts`、`job_fts`
+
+## 9. Migration 005 — 可復原的知識庫去重（第四輪）
+
+| 物件 | 用途 |
+|---|---|
+| `kb_item.merged_into` | NULL = 有效紀錄；非 NULL = 此紀錄是重複，指向保留的紀錄。清單、Master Resume、技能佐證預設排除被合併者；資料本身完整保留 |
+| `kb_merge` | 去重稽核與審核佇列：`kept_id`、`merged_id`、`kind`、`score`、`confidence`(high/low)、`method`（如 `rules+embedding:paraphrase-multilingual-MiniLM-L12-v2`）、`reasons`(JSON)、`status`(suggested/applied/undone/rejected)、`decided_by`(system/human)、時間戳；`UNIQUE(kept_id, merged_id)` |
+
+規則：合併不刪除任何列、不改 `verification`；復原只清除指標；被拒絕/復原的組合不會再被建議。被合併經歷底下的成就在 Master Resume 中歸到保留的經歷。
+
+其他第四輪狀態（不在 DB schema 中）：`post.extras` 新增 `discovery`、`cross_check`、`quality`、`runs`（每步耗時/成本/修訂要求）、`versions`（最近 20 版草稿）；每日流程狀態在 `data/ops/state-*.json`。

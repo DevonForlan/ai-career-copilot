@@ -1,0 +1,8 @@
+title: Voyage AI on MongoDB Atlas
+direction: LR
+caption: Automated Embedding or BYOC feeds hybrid search and native reranking in one query.
+collection[collection you already have](store) -> auto[Automated Embedding](service): text field + Voyage model
+byoc[BYOC](source) -> vs[$vectorSearch](service): embeddings you generate
+auto[Automated Embedding](service) -> vs[$vectorSearch](service): Voyage embeddings
+vs[$vectorSearch](service) -> rerank[Native Reranking](ai): filterFields pre-filtering
+rerank[Native Reranking](ai) -> mastra[Mastra v1.28](service): single hybrid query

@@ -36,11 +36,13 @@ SKILL_Q = {
 GENERIC_TECH = "Tell me about your hands-on experience with {skill}. What problem did it solve and what would you do differently?"
 
 FILLERS = re.compile(r"\b(um+|uh+|like,|you know|basically|actually|kind of|sort of)\b", re.I)
-STAR = {
-    "situation": re.compile(r"\b(when|at the time|our (team|customer|client)|the (system|cluster|project)|we had|there was)\b", re.I),
-    "task": re.compile(r"\b(my (role|task|job|responsibility)|i was (asked|responsible)|needed to|the goal)\b", re.I),
-    "action": re.compile(r"\b(i (built|designed|wrote|led|analy[sz]ed|migrated|fixed|implemented|created|tuned|automated|investigated|proposed))\b", re.I),
-    "result": re.compile(r"\b(result(ed)?|as a result|reduced|improved|increased|decreased|saved|cut|so that|which meant|outcome)\b", re.I),
+STAR = {   # rules-v2: explicit "Situation:" style labels count, plus a wider set of first-person verbs
+    "situation": re.compile(r"\bsituation\s*:|\b(when|at the time|our (team|customer|client)|the (system|cluster|project)|we had|there was|a customer)\b", re.I),
+    "task": re.compile(r"\btask\s*:|\b(my (role|task|job|responsibility|goal)|i (was (asked|responsible)|owned|had to)|needed to|the goal)\b", re.I),
+    "action": re.compile(r"\baction\s*:|\b(i (built|designed|wrote|led|analy[sz]ed|migrated|fixed|implemented|created|tuned|automated|"
+                         r"investigated|proposed|reviewed|added|documented|ran|set up|configured|tested|rolled out|introduced|"
+                         r"worked with|coordinated|traced|profiled|benchmarked))\b", re.I),
+    "result": re.compile(r"\bresults?\s*:|\b(result(ed|s)?|as a result|reduced|improved|increased|decreased|saved|cut|dropped|so that|which meant|outcome)\b", re.I),
 }
 
 
@@ -92,7 +94,7 @@ def feedback(question: str, answer: str) -> dict:
     if not tips:
         tips.append("結構完整。下一步：計時口說練習，控制在 2 分鐘內。")
     return {"words": n, "i": i_count, "we": we_count, "star": star, "numbers": numbers[:10], "fillers": len(fillers),
-            "score": max(0, score), "tips": tips, "engine": "rules-v1"}
+            "score": max(0, score), "tips": tips, "engine": "rules-v2"}
 
 
 def save(conn, job_id: int | None, category: str, question: str, answer: str) -> tuple[int, dict]:

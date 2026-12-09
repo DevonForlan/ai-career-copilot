@@ -1,0 +1,135 @@
+{
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://www.mongodb.com/company/blog/innovation/rag-claim-processing-combing-mongodb-atlas-vector-search-llms",
+   "title": "RAG For Claim Processing: Combing MongoDB Atlas Vector Search And LLMs",
+   "fetched_at": "2026-12-09T03:42:23Z",
+   "chars": 6370
+  },
+  {
+   "id": "S2",
+   "url": "https://www.mongodb.com/docs/vector-search/hybrid-search/hybrid-search-overview/",
+   "title": "How to Perform Hybrid Search",
+   "fetched_at": "2026-12-09T03:42:24Z",
+   "chars": 11287
+  },
+  {
+   "id": "S3",
+   "url": "https://arxiv.org/abs/2611.30588v1",
+   "title": "SuSi-RAG: A Hybrid Graph RAG for Equipment Maintenance",
+   "fetched_at": "2026-12-09T03:42:25Z",
+   "chars": 2740
+  },
+  {
+   "id": "S4",
+   "url": "https://arxiv.org/abs/2612.12791v1",
+   "title": "NeuroLens: An Evidence-Grounded, Self-Updating Retrieval-Augmented Generation Workbench for Parkinson's Disease Literature",
+   "fetched_at": "2026-12-09T03:42:25Z",
+   "chars": 3570
+  }
+ ],
+ "discovery": {
+  "keywords": [
+   "mongodb",
+   "atlas",
+   "vector",
+   "search",
+   "hybrid",
+   "rag"
+  ],
+  "candidates": 110,
+  "independence": {
+   "organisations": [
+    "MongoDB",
+    "arXiv authors"
+   ],
+   "independent_orgs": 2,
+   "warning": null
+  },
+  "errors": [],
+  "added": [
+   {
+    "url": "https://www.mongodb.com/company/blog/innovation/rag-claim-processing-combing-mongodb-atlas-vector-search-llms",
+    "title": "rag claim processing combing mongodb atlas vector search llms",
+    "kind": "vendor_blog",
+    "org": "MongoDB",
+    "date": "2026-06-18",
+    "version": "",
+    "score": 0.8,
+    "why": [
+     "slug matches ['vector', 'search', 'rag']",
+     "relevance 0.75, authority 0.75, recency 1.0"
+    ],
+    "versions": [],
+    "page_date": "2024-04-18",
+    "truncated": false,
+    "chars": 6370
+   },
+   {
+    "url": "https://www.mongodb.com/docs/vector-search/hybrid-search/hybrid-search-overview/",
+    "title": "hybrid search overview",
+    "kind": "docs",
+    "org": "MongoDB",
+    "date": "",
+    "version": "",
+    "score": 0.795,
+    "why": [
+     "slug matches ['vector', 'search', 'hybrid']",
+     "relevance 0.75, authority 1.0, recency 0.6"
+    ],
+    "versions": [
+     "8.0",
+     "8.3"
+    ],
+    "page_date": "2026-01-01",
+    "truncated": false,
+    "chars": 11287
+   },
+   {
+    "url": "https://arxiv.org/abs/2611.30588v1",
+    "title": "SuSi-RAG: A Hybrid Graph RAG for Equipment Maintenance",
+    "kind": "paper",
+    "org": "arXiv authors",
+    "date": "2026-11-23",
+    "version": "",
+    "score": 0.72,
+    "why": [
+     "arXiv query ['vector', 'hybrid', 'rag']",
+     "relevance 0.50, authority 0.9, recency 1.0"
+    ],
+    "versions": [
+     "3.75",
+     "44.9",
+     "61.5",
+     "84.1",
+     "96.2",
+     "96.25"
+    ],
+    "page_date": "2026-11-23",
+    "truncated": false,
+    "chars": 2740
+   },
+   {
+    "url": "https://arxiv.org/abs/2612.12791v1",
+    "title": "NeuroLens: An Evidence-Grounded, Self-Updating Retrieval-Augmented Generation Workbench for Parkinson's Disease Literature",
+    "kind": "paper",
+    "org": "arXiv authors",
+    "date": "2026-12-08",
+    "version": "",
+    "score": 0.47,
+    "why": [
+     "arXiv query ['vector', 'hybrid', 'rag']",
+     "relevance 0.00, authority 0.9, recency 1.0"
+    ],
+    "versions": [
+     "0.74",
+     "1.5"
+    ],
+    "page_date": "2026-12-08",
+    "truncated": false,
+    "chars": 3570
+   }
+  ]
+ }
+}

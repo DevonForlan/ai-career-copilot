@@ -1,0 +1,82 @@
+{
+ "sources": [
+  {
+   "id": "S17",
+   "url": "https://www.mongodb.com/company/blog/innovation/checkpointers-native-parent-child-retrievers-with-langchain-mongodb",
+   "title": "Checkpointers And Native Parent Child Retrievers With LangChain And MongoDB",
+   "fetched_at": "2026-12-09T03:52:10Z",
+   "chars": 3572
+  },
+  {
+   "id": "S18",
+   "url": "https://www.mongodb.com/company/blog/product-release-announcements/backend-for-mlflow-store-prompts-experiments-runs-traces-and-more",
+   "title": "MongoDB Backend for MLflow: Store Prompts, Experiments, Runs, Traces, and More in MongoDB",
+   "fetched_at": "2026-12-09T03:52:12Z",
+   "chars": 5618
+  }
+ ],
+ "discovery": {
+  "keywords": [
+   "langchain",
+   "mongodb",
+   "atlas",
+   "vector",
+   "store",
+   "retriever"
+  ],
+  "candidates": 11,
+  "independence": {
+   "organisations": [
+    "GitHub:langchain-ai",
+    "MongoDB"
+   ],
+   "independent_orgs": 2,
+   "warning": null
+  },
+  "errors": [
+   "https://github.com/langchain-ai/langchain-mongodb/releases/tag/libs/langgraph-store-mongodb/v0.4.1: HTTPError: HTTP Error 404: Not Found",
+   "https://github.com/langchain-ai/langchain-mongodb/releases/tag/libs/langchain-mongodb-deepagents-vfs/v0.1.1: HTTPError: HTTP Error 404: Not Found"
+  ],
+  "added": [
+   {
+    "url": "https://www.mongodb.com/company/blog/innovation/checkpointers-native-parent-child-retrievers-with-langchain-mongodb",
+    "title": "checkpointers native parent child retrievers with langchain mongodb",
+    "kind": "vendor_blog",
+    "org": "MongoDB",
+    "date": "2026-04-20",
+    "version": "",
+    "score": 0.635,
+    "why": [
+     "slug matches ['langchain', 'retriever']",
+     "relevance 0.50, authority 0.75, recency 0.8"
+    ],
+    "versions": [],
+    "page_date": "2024-12-16",
+    "truncated": false,
+    "chars": 3572
+   },
+   {
+    "url": "https://www.mongodb.com/company/blog/product-release-announcements/backend-for-mlflow-store-prompts-experiments-runs-traces-and-more",
+    "title": "MongoDB Backend for MLflow: Store Prompts, Experiments, Runs, Traces, and More in MongoDB",
+    "kind": "feed",
+    "org": "MongoDB",
+    "date": "2026-12-08",
+    "version": "",
+    "score": 0.535,
+    "why": [
+     "feed title matches ['store']",
+     "relevance 0.25, authority 0.7, recency 1.0"
+    ],
+    "versions": [
+     "3.11",
+     "3.14",
+     "3.5",
+     "7.0"
+    ],
+    "page_date": "2026-12-08",
+    "truncated": false,
+    "chars": 5618
+   }
+  ]
+ }
+}

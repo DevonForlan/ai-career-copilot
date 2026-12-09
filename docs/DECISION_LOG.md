@@ -112,3 +112,35 @@
 
 ### D-030 Gmail / Calendar 替代方案
 - Calendar：本機 `calendar_entry` + `.ics` 匯出（不需 Google 授權、不發邀請）。Gmail：未連線，合成 mock 信箱走同一規則分類；真實整合時只用唯讀 scope（建議 gmail.metadata，必要時 readonly），永不申請 send/compose/modify，分類結果仍只「提議」。
+
+## 第四輪（2026-12-09）
+
+### D-031 多來源自動探索：只用網站公開給爬蟲的索引與官方 API
+- **決定**：`content/discovery.py` 只用 robots.txt 宣告的官方 sitemap（MongoDB docs/blog）、GitHub Releases REST API、arXiv API、使用者設定的 RSS；不爬搜尋引擎、永不碰 LinkedIn。每次抓取走 `safe_fetch`：https、主機白名單、DNS 必須解析到公網 IP（每次重新導向都重驗）、3 MB 上限、逾時。sitemap 每天快取一次。
+- **獨立性**：依「組織」而非網域計算（`org_of`；vendor 自己的 GitHub org，如 mongodb-js，視為同一組織）。只有單一組織時標 `INSUFFICIENT_INDEPENDENT_SOURCES`，不阻擋但寫入 extras 與匯出檔。
+- **來源中的範例祕密**：官方文件的範例連線字串/金鑰會觸發 EgressGate（正確行為），因此抽取後先以 `<example-…>` 遮蔽再存。
+
+### D-032 內容產生用獨立的「公開資料 gate」
+- **決定**：`content.service.public_gate()`：`providers.content_llm`（預設 `claude_cli`、模型 claude-sonnet-5-5）只處理公開來源；provider 上限仍為 `public`，任何個人資料請求被擋。研究摘要只有在所有來源都是抓取的公開 URL 時才標 `public`；貼上的文字維持 `personal`。私人資料的主 provider 仍是 MOCK/本機。
+- **LLM 交叉查核**標示為「同模型家族、非獨立查證」；決定性檢查（quote 逐字比對、引用、quality.py）才是門檻。
+
+### D-033 rubric-v4：EMEA/Americas 不是「可從台灣遠端」
+- **證據**：JD 標註（Agent A，test split 錯誤分析）指出 `GLOBAL_REMOTE` 含 emea/international。
+- **決定**：只有 anywhere/worldwide/global/APAC/Asia(-Pacific) 視為可從台灣遠端；EMEA、Americas、Europe、international 視同限定國家。這是地理事實修正而非門檻調參，但因為發現來源是 test split，**remote_scope 的 test 指標此後不再是純 held-out**。
+- **結果**（live 8,964 筆）：通過硬篩 2,130、≥60 分 441、≥75 分 9。
+
+### D-034 品質評估器成為審查門檻（T-06）
+- `content/quality.py`（9 個面向、16 組標註對、holdout 52/54）接入 `run_review`：`passed = 基本審查 AND quality`；評估器例外時一律不通過。未通過時 pipeline 依**具體發現**（無引用句、改寫過近、未知引用、經驗宣稱、過長）自動修訂 1 次，不使用模型自評。
+- 修正兩個誤判：編號清單「1.」不是數字主張；圖的組合標籤（`$rankFusion / $scoreFusion`）與單複數（change stream/streams）。
+
+### D-035 知識庫去重：本機多語 embedding + 規則、可復原合併
+- `fastembed` + `paraphrase-multilingual-MiniLM-L12-v2`（Apache-2.0，ONNX，離線；只下載模型，資料不外送）。中英對照實測 0.875 vs 無關 0.189。
+- migration 005：`kb_item.merged_into` + `kb_merge`（理由、分數、信心、狀態、決定者）。高信心（≥0.86 且無數字衝突；經歷需日期相同）自動合併、低信心待審；不刪除、不改驗證狀態；清單與 Master Resume 隱藏被合併者。
+- 實際：39 組（19 組跨語言）→ 自動合併 26、待審 13。
+
+### D-036 OCR 與 ATS 輸出
+- OCR：pypdfium2 渲染 + Windows.Media.Ocr（內建、離線、en-US/zh-Hant-TW）；無信心分數 → 啟發式低信心標記；修正「一」誤讀為破折號、CJK 間空白。
+- ATS：python-docx/docx2txt/pypdf/pdfminer.six 四個擷取器測召回率。發現兩個真實風險並修正：①Edge 以 Microsoft JhengHei 輸出 PDF 時「工、至、小」被映射成康熙部首（U+2F2F…）→ 中文改用 PMingLiU；②Calibri 連字（ﬁ）→ CSS 關閉 ligatures。ATS 報表新增「異體字」檢查。
+
+### D-037 每日背景流程用 pythonw + Task Scheduler
+- `copilot/ops/runner.py`：每步重試、同日續跑、鎖檔防重疊、JSONL 日誌；草稿產生預設關閉、MOCK 時不產生、受每月上限限制。排程改為直接執行 `pythonw.exe`（第三輪的 .bat 會閃出視窗，已移除舊工作）。實測一次：271 秒，exit 0，無視窗。

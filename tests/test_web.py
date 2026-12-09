@@ -108,3 +108,37 @@ def test_settings_save(client):
     assert client.post("/settings/secret", data={"name": "not_a_key", "value": "x"}).url.params.get("err")
     r = client.post("/settings/backup")
     assert "已寫入備份" in unquote(str(r.url))
+
+
+# ---------------------------------------------------------------- round 4 pages
+
+@pytest.mark.parametrize("url", ["/ops", "/kb/dedupe", "/resume/master", "/content/ideas", "/tasks/nope"])
+def test_round4_pages_render(client, url):
+    assert client.get(url).status_code == 200
+
+
+def test_ops_labels_never_claim_linkedin_real_without_token(client):
+    html = client.get("/ops").text
+    assert "未授權" in html and "MOCK" in html
+
+
+def test_one_click_pipeline_runs_in_background_with_mock(client, tmp_path, monkeypatch):
+    import time
+    from copilot import db, settings
+    from copilot.content import discovery as D
+    from copilot.web import r4
+    c = db.connect(tmp_path / "data" / "copilot.db")
+    p = settings.get(c, "providers"); p["content_llm"] = "mock"; settings.put(c, "providers", p); c.commit(); c.close()
+    monkeypatch.setattr(D, "discover", lambda *a, **k: {"keywords": [], "candidates": 0, "picked": [], "errors": [],
+                                                        "independence": {"independent_orgs": 0, "warning": "x"}})
+    r = client.post("/content/auto", data={"topic": "Hybrid search"}, follow_redirects=False)
+    assert r.status_code == 303 and r.headers["location"].startswith("/tasks/")
+    jid = r.headers["location"].split("/tasks/")[1].split("?")[0]
+    for _ in range(50):
+        if r4.JOBS[jid]["state"] != "running":
+            break
+        time.sleep(0.05)
+    job = r4.JOBS[jid]
+    assert job["state"] == "failed" and "no usable public sources" in job["error"]   # honest failure, retry offered
+    assert "重試" in client.get(f"/tasks/{jid}/panel").text
+    assert client.post("/content/auto", data={"topic": ""}, follow_redirects=False).status_code == 303

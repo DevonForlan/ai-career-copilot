@@ -17,8 +17,11 @@ def _row(r: sqlite3.Row) -> dict:
 
 
 def list_items(conn, kind: str | None = None, q: str | None = None, verification: str | None = None,
-               confidentiality: str | None = None, parent_id: int | None = None) -> list[dict]:
+               confidentiality: str | None = None, parent_id: int | None = None,
+               include_merged: bool = False) -> list[dict]:
     sql, args = "SELECT * FROM kb_item WHERE 1=1", []
+    if not include_merged:
+        sql += " AND merged_into IS NULL"          # merged duplicates are hidden, never deleted (migration 005)
     if kind:
         sql += " AND kind=?"; args.append(kind)
     if verification:
@@ -102,13 +105,16 @@ def master_resume(conn, header: dict) -> dict:
     Only resume-allowed, non-confidential records are eligible; tailor() applies the verification filter
     and reports exclusions, so the user sees *why* something was left out.
     """
-    exps = conn.execute("""SELECT * FROM kb_item WHERE kind='experience' AND confidentiality NOT IN ('confidential','secret')
+    exps = conn.execute("""SELECT * FROM kb_item WHERE kind='experience' AND merged_into IS NULL
+                           AND confidentiality NOT IN ('confidential','secret')
                            ORDER BY COALESCE(json_extract(body,'$.start'),'') DESC""").fetchall()
     experience = []
     for e in exps:
         b = json.loads(e["body"])
         bullets = []
-        for a in conn.execute("SELECT * FROM kb_item WHERE parent_id=? AND kind='achievement' ORDER BY id", (e["id"],)):
+        for a in conn.execute("""SELECT * FROM kb_item WHERE kind='achievement' AND merged_into IS NULL AND
+                                 (parent_id=? OR parent_id IN (SELECT id FROM kb_item WHERE merged_into=?)) ORDER BY id""",
+                              (e["id"], e["id"])):
             ab = json.loads(a["body"])
             bullets.append({"id": f"kb:{a['id']}", "text": ab.get("text") or a["title"], "verification": a["verification"],
                             "allowed_for_resume": bool(a["allowed_for_resume"]) and a["confidentiality"] not in ("confidential", "secret")})

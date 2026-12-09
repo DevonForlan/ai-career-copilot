@@ -11,6 +11,7 @@ Modes:
 from __future__ import annotations
 
 import json
+from pathlib import Path
 import secrets as pysecrets
 from datetime import datetime, timedelta, timezone
 
@@ -65,9 +66,14 @@ def mark_published_manually(conn, post_id: int, url: str = "") -> None:
     W.transition(conn, post_id, "published", "human", url or "manual")
 
 
-def dry_run(conn, post_id: int) -> dict:
+def dry_run(conn, post_id: int, preview: bool = False) -> dict:
+    """Show the exact requests live publishing would send. Nothing is sent.
+
+    preview=True works on an UNAPPROVED post (pipeline output) and is labelled as such; it can never publish.
+    """
     post = W.get_post(conn, post_id)
-    W.assert_approved(post)
+    if not preview:
+        W.assert_approved(post)
     tok = secrets.token_info(conn, PROVIDER)
     author = (tok or {}).get("subject") or "urn:li:person:DRY-RUN"
     cfg = S.get(conn, "linkedin")
@@ -75,7 +81,11 @@ def dry_run(conn, post_id: int) -> dict:
     conn.execute("INSERT INTO workflow_event(entity, from_state, to_state, actor, detail) VALUES (?,?,?,?,?)",
                  (f"post:{post_id}", post["state"], post["state"], "human", "dry run (nothing sent)"))
     from copilot.content import extras as X
-    img = X.approved_image(post)
+    if preview and not post["approved_hash"]:
+        meta = X.get(post).get("image")
+        img = (Path(meta["path"]).read_bytes(), meta) if meta and Path(meta["path"]).exists() else None
+    else:
+        img = X.approved_image(post)
     steps = []
     image_urn = None
     if img:
@@ -86,7 +96,9 @@ def dry_run(conn, post_id: int) -> dict:
                  {"method": "PUT", "url": "<uploadUrl returned by step 1>", "bytes": len(data), "sha256": meta["sha256"]}]
     return {"mock": True, "method": "POST", "url": L.POSTS_URL, "headers": headers, "image_steps": steps,
             "body": L.build_post(author, post["draft"], image_urn, (img[1].get("alt") if img else "")),
-            "note": "DRY RUN — nothing was sent to LinkedIn."}
+            "unapproved_preview": bool(preview and not post["approved_hash"]),
+            "note": "DRY RUN — nothing was sent to LinkedIn." + (" UNAPPROVED PREVIEW — needs human approval first."
+                                                                    if preview and not post["approved_hash"] else "")}
 
 
 def publish_live(conn, post_id: int, typed_code: str, transport=None) -> dict:

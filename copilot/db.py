@@ -21,7 +21,7 @@ def connect(path: str | Path = ":memory:", migrate_db: bool = True) -> sqlite3.C
     conn.execute("PRAGMA foreign_keys = ON")
     if str(path) != ":memory:":
         conn.execute("PRAGMA journal_mode = WAL")
-        conn.execute("PRAGMA busy_timeout = 5000")
+        conn.execute("PRAGMA busy_timeout = 30000")
     if migrate_db:
         migrate(conn)
     return conn

@@ -148,7 +148,7 @@ def parse_and_score(conn, job_ids: list[int] | None = None, only_unscored: bool 
     try:
         for j in rows:
             facts = P.parse_job(j["title"], j["description"] or "")
-            conn.execute("DELETE FROM job_fact WHERE job_id=? AND extractor='rules:v1'", (j["id"],))
+            conn.execute("DELETE FROM job_fact WHERE job_id=? AND extractor LIKE 'rules:%'", (j["id"],))
             conn.executemany("INSERT INTO job_fact(job_id, fact_type, value, evidence, extractor) VALUES (?,?,?,?,?)",
                              [(j["id"], f.fact_type, f.value, f.evidence, f.extractor) for f in facts])
             rep = engine.match(dict(j), facts, profile, prefs)
