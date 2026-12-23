@@ -1,60 +1,60 @@
 # Product Requirements
 
-## 1. 產品定位
+## 1. Product Positioning
 
-**AI Career Copilot** 是單一使用者（台灣、Senior Data Engineer / MongoDB DBA 背景）的個人職涯系統，把四件事接成一個資料循環：
+**AI Career Copilot** is a single-user personal career system for a Taiwan-based Senior Data Engineer / MongoDB DBA. It connects four activities into a continuous data cycle:
 
 ```
-真實經歷（知識庫） ──► 技術內容（LinkedIn 英文文章） ──► 專業能見度
-        ▲                         ▲                          │
-        │                         │ 職缺技能需求驅動選題        ▼
-  學習成果回寫 ◄── 技能缺口 ◄── 職缺探索與可解釋匹配 ──► 客製化應徵 ──► 面試
+Verified experience (knowledge base) → Technical content (English LinkedIn articles) → Professional visibility
+         ↑                                 ↑                                        │
+         │                                 │ Job skill demand drives topics         ↓
+ Learning outcomes ← Skill gaps ← Job discovery and explainable matching → Tailored applications → Interviews
 ```
 
-不是：自動投遞機器人、LinkedIn 爬蟲、多使用者 SaaS、代寫虛構經歷的工具。
+It is not an automatic application bot, LinkedIn scraper, multi-user SaaS, or tool for writing fabricated experience.
 
-## 2. 目標使用者與情境
+## 2. Target User and Scenarios
 
-| 情境 | 現況痛點 | 期望 |
+| Scenario | Current Pain Point | Desired Outcome |
 |---|---|---|
-| 想每週發 1–3 篇有深度的英文技術文 | 研究耗時、英文寫作與查證成本高、怕寫錯或洩漏工作機密 | 有來源可追溯的研究摘要 → 英文草稿 → 自動查核 → 我核准後發布 |
-| 想找海外職缺 | LinkedIn 搜尋雜訊多、簽證條件不明、難以比較 | 每天自動從目標公司抓職缺，給出有證據的適配分與簽證狀態 |
-| 每個職缺都要改履歷 | 手動改很慢、怕過度包裝 | 只用已驗證經歷自動排序/挑選，附真實性報告 |
-| 想善用 LinkedIn Premium | 不清楚哪些功能能整合 | 清楚分類哪些只能手動、哪些能自建等效功能 |
+| Publish 1–3 substantive English technical articles per week | Research takes time; English writing and verification are costly; risk of errors or disclosure of work secrets | Traceable research brief → English draft → automated checks → publication after my approval |
+| Find overseas jobs | Noisy LinkedIn search, unclear visa conditions, difficult comparison | Automatically retrieve target-company openings daily, with evidence-backed fit scores and visa status |
+| Tailor a resume to each job | Slow manual editing and risk of overstating qualifications | Automatically rank/select verified experience only, with an authenticity report |
+| Make better use of LinkedIn Premium | Unclear which features can be integrated | Distinguish manual-only features from equivalent capabilities that can be built |
 
-## 3. 成功指標（6 個月）
+## 3. Success Metrics (6 Months)
 
-| 指標 | 目標 | 量測 |
+| Metric | Target | Measurement |
 |---|---|---|
-| 發文節奏 | ≥ 1 篇/週，連續 12 週 | `post.state='published'` |
-| 單篇製作時間 | 從選題到核准 ≤ 90 分鐘 | `workflow_event` 時間差 |
-| 查核品質 | 已發布文章 0 篇事後需更正技術錯誤；0 起機密外洩 | 人工記錄 |
-| 職缺探索 | 每週 ≥ 10 個分數 ≥ 70 且非 hard fail 的職缺 | `job_match` |
-| 應徵效率 | 單一職缺應徵包準備 ≤ 30 分鐘 | `application_event` |
-| 回覆率 | 追蹤並逐月比較（不設絕對目標；樣本小時只做描述） | `v_application_funnel` |
+| Publishing cadence | ≥ 1 article/week for 12 consecutive weeks | `post.state='published'` |
+| Production time per article | ≤ 90 minutes from topic selection to approval | `workflow_event` elapsed time |
+| Verification quality | Zero published articles requiring technical corrections afterward; zero confidentiality incidents | Manual records |
+| Job discovery | ≥ 10 jobs/week with scores ≥ 70 and no hard fail | `job_match` |
+| Application efficiency | ≤ 30 minutes to prepare a package for one opening | `application_event` |
+| Response rate | Track and compare monthly (no absolute target; describe only when samples are small) | `v_application_funnel` |
 
-## 4. 功能需求（摘要；完整清單與優先度見 FEATURE_MATRIX）
+## 4. Functional Requirements (Summary; See FEATURE_MATRIX for Full List and Priorities)
 
-**FR-A 內容**：選題推薦（含理由）、來源管理（白/黑名單、可信度、日期）、research brief（claim↔逐字引文）、13 階段生成、查核（引用/數字/經歷宣稱/機密/原創性）、程式化技術圖、人工核准、官方 API 發布、成效手動輸入。
-**FR-B 職缺**：公開 ATS 抓取、標準化與去重、搜尋條件設定、可解釋評分（rubric + 證據 + 未知項）、簽證/搬遷四態、公司研究。
-**FR-C 應徵**：主履歷（含證據/驗證/可見度）、依 JD 客製化、DOCX/PDF、真實性報告、求職信與訊息草稿、追蹤器、Email 分類（提議式）。
-**FR-D Premium**：方案設定（待確認）、功能分類矩陣、手動輸入表單、InMail 額度帳本與對象排序。
-**FR-E/F/G/H**：學習計畫、面試題庫與模擬、人脈 CRM、職涯分析儀表板。
+**FR-A Content:** Topic recommendations with reasons, source management (allowlist/denylist, credibility, date), research brief (claim ↔ verbatim quotation), 13-stage generation, checks (citations/numbers/experience claims/confidentiality/originality), programmatic technical diagrams, human approval, official API publishing, and manual performance entry.
+**FR-B Jobs:** Public ATS retrieval, normalization and deduplication, configurable search criteria, explainable scoring (rubric + evidence + unknowns), four-state visa/relocation status, and company research.
+**FR-C Applications:** Master resume (evidence/verification/visibility), JD-based tailoring, DOCX/PDF, authenticity reports, cover letter and message drafts, application tracking, and proposed email categorization.
+**FR-D Premium:** Plan settings (pending confirmation), feature classification matrix, manual forms, InMail quota ledger, and recipient prioritization.
+**FR-E/F/G/H:** Learning plans, interview question bank and simulation, networking CRM, and career analytics dashboard.
 
-## 5. 非功能需求
+## 5. Nonfunctional Requirements
 
-| 類別 | 需求 |
+| Category | Requirement |
 |---|---|
-| 平台 | Windows 原生，不需 WSL/Docker；單機 SQLite |
-| 安全 | 機密不進 git、不送外部 LLM（技術強制）；token 加密；所有外部 LLM 呼叫有稽核 |
-| 合規 | 只用官方 API / 官方匯出；所有對外動作需人工核准；不做自動大量互動 |
-| 真實性 | 產出內容只能宣稱已驗證經歷；所有技術主張可追溯來源 |
-| 可靠性 | 對外動作冪等；結果不明時人工對帳；每日備份 |
-| 可替換 | LLM / 搜尋 / 職缺來源 / 圖片皆有 Provider 介面與 Mock |
-| 可測試 | 核心邏輯 100% 可離線測試；CI 不需任何金鑰 |
-| 成本 | 最低方案 ≈ US$0/月（不含 LinkedIn 訂閱）；平衡方案見 COST_ANALYSIS |
-| 語言 | 介面繁中；產出英文（可附中文對照） |
+| Platform | Native Windows, no WSL/Docker required; single-machine SQLite |
+| Security | No confidential data in git or sent to external LLMs (technically enforced); encrypted tokens; audit all external LLM calls |
+| Compliance | Official APIs/exports only; human approval for all external actions; no automated bulk interaction |
+| Authenticity | Outputs may claim only verified experience; all technical claims are traceable to sources |
+| Reliability | Idempotent external actions; human reconciliation for uncertain outcomes; daily backups |
+| Replaceability | LLM/search/job sources/images each have provider interfaces and mocks |
+| Testability | Core logic fully testable offline; CI requires no keys |
+| Cost | Minimum plan ≈ US$0/month (excluding LinkedIn subscription); see COST_ANALYSIS for balanced plan |
+| Language | Traditional Chinese interface; English outputs (optional Chinese reference translation) |
 
-## 6. 明確不做
+## 6. Explicit Exclusions
 
-未經授權的 LinkedIn 爬蟲或瀏覽器自動化、Easy Apply bot、大量自動投遞、自動加好友/訊息/按讚/留言、虛構經歷或 benchmark、面試即時隱藏作弊助手、多使用者帳號系統。
+Unauthorized LinkedIn scraping or browser automation, Easy Apply bots, automated bulk applications, automated connection requests/messages/likes/comments, fabricated experience or benchmarks, hidden real-time interview cheating assistants, and multi-user account systems.
