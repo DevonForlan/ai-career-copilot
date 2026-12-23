@@ -1,24 +1,24 @@
-# LinkedIn Developer App 設定（O-07，選配）
+# LinkedIn Developer App Setup (O-07, Optional)
 
-> 只有要用「一鍵 API 發文」才需要。不設定也能用：核准 → 複製文字 → LinkedIn 發文或原生排程 → 回系統標記已發布。
-> 事實來源與 UNVERIFIED 項目：[`../research/LINKEDIN_PREMIUM_AND_SETUP.md`](../research/LINKEDIN_PREMIUM_AND_SETUP.md)（2026-12-07）。
+> Required only for one-click API publishing. Without setup, you can still approve → copy text → publish or use native LinkedIn scheduling → mark as published in the system.
+> Sources and UNVERIFIED items: [`../research/LINKEDIN_PREMIUM_AND_SETUP.md`](../research/LINKEDIN_PREMIUM_AND_SETUP.md) (2026-12-07).
 
-## 只有你本人能做的步驟（約 15 分鐘）
+## Steps Only You Can Perform (Approximately 15 Minutes)
 
-1. 開 <https://www.linkedin.com/developers/apps> → **Create app**。
-   - App name：任意（例：`Personal Career Copilot`）。
-   - **LinkedIn Page**：必須關聯一個公司頁。建議建立你自己的小型頁面（不要用雇主的頁面；若選了別人管理的頁面，需該頁 super admin 在 30 天內核准）。系統不會替你建立任何公開頁面。
-2. App → **Products**：加入 **Sign In with LinkedIn using OpenID Connect** 與 **Share on LinkedIn**。
-3. App → **Auth** → Authorized redirect URLs 加入（必須完全一致）：
+1. Open <https://www.linkedin.com/developers/apps> → **Create app**.
+   - App name: any name (e.g., `Personal Career Copilot`).
+   - **LinkedIn Page:** A company page is required. Create your own small page rather than using your employer's page. If another person manages the selected page, its super admin must approve within 30 days. The system will not create any public page for you.
+2. App → **Products**: Add **Sign In with LinkedIn using OpenID Connect** and **Share on LinkedIn**.
+3. App → **Auth** → add Authorized redirect URLs (must match exactly):
    `http://127.0.0.1:8000/auth/linkedin/callback`
-   - 若 LinkedIn 不接受 `http://127.0.0.1`（T-02，UNVERIFIED），改用官方 token generator 取得 token，或維持手動發文。
-4. 複製 **Client ID** 與 **Client Secret** → 本系統「設定 → API key 與 app 憑證」貼上（存 Windows Credential Manager；**不要貼到對話或 git**）。
-5. 「設定 → LinkedIn」→ **Connect** → 在 linkedin.com 登入並同意 `openid profile email w_member_social`。
+   - If LinkedIn does not accept `http://127.0.0.1` (T-02, UNVERIFIED), use the official token generator or continue manual posting.
+4. Copy **Client ID** and **Client Secret** into the system's Settings → API keys and app credentials (stored in Windows Credential Manager; **do not paste into chat or git**).
+5. Settings → LinkedIn → **Connect** → sign in at linkedin.com and consent to `openid profile email w_member_social`.
 
-## 系統端已完成
+## Implemented on the System Side
 
-- OAuth：state 單次使用、10 分鐘過期；token Fernet 加密存放；60 天到期前 7 天在儀表板提醒（此層級沒有 refresh token，需重新授權）。
-- Posts API（`/rest/posts`，`LinkedIn-Version` + `X-Restli-Protocol-Version: 2.0.0`）；圖片：`initializeUpload` → PUT → `content.media.id`。
-- 發布需：已核准（文字 hash + 圖片 sha256）+ 重新輸入 6 碼確認碼 + `publish_mode=click`；走 outbox（冪等、逾時進入人工對帳）。
-- **不做**自動/定時 API 發文（API Terms §3.1(26)「automate posting」）。排程請用 LinkedIn 原生排程。
-- `/integrations` 顯示 client id 是否已設定、redirect URI 是否正確。
+- OAuth: single-use state, 10-minute expiry; token storage encrypted with Fernet; dashboard reminder seven days before the 60-day expiry (this tier has no refresh token, so reauthorization is required).
+- Posts API (`/rest/posts`, `LinkedIn-Version` + `X-Restli-Protocol-Version: 2.0.0`); image: `initializeUpload` → PUT → `content.media.id`.
+- Publishing requires approval (text hash + image sha256), re-entry of a six-digit confirmation code, and `publish_mode=click`; uses the outbox (idempotency, manual reconciliation on timeout).
+- **No** automatic/scheduled API publishing (API Terms §3.1(26), "automate posting"). Use native LinkedIn scheduling.
+- `/integrations` shows whether the client ID is configured and the redirect URI is correct.
